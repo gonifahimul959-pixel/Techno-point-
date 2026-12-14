@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Techno Point Guwahati — Flagship Custom PCs, Laptops &amp; IT Hardware</title>
+  <style>
+    :root {
+      --obsidian: #07090E;
+      --slate: #131824;
+      --slate-elevated: #1A2130;
+      --border-dark: rgba(255, 255, 255, 0.09);
+      --alabaster: #F8FAFC;
+      --card-light: #FFFFFF;
+      --border-light: #E2E8F0;
+      --cobalt: #2563EB;
+      --cobalt-deep: #1D4ED8;
+      --cyan: #06B6D4;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --rose: #EF4444;
+      --text-light: #F8FAFC;
+      --text-light-muted: #94A3B8;
+      --text-dark: #0F172A;
+      --text-dark-muted: #475569;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-dark: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --shadow-light: 0 12px 32px rgba(15, 23, 42, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--obsidian);
+      color: var(--text-light);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+    svg, img { display: block; max-width: 100%; }
+
+    .container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 22px; }
+
+    .announcement-bar {
+      background: linear-gradient(90deg, #090D16, #172554, #0E7490);
+      color: #F8FAFC;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(6, 182, 212, 0.16); border: 1px solid rgba(6, 182, 212, 0.45);
+      color: #67E8F9; padding: 2px 9px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #22D3EE; box-shadow: 0 0 8px #22D3EE; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(7, 9, 14, 0.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 16px; }
+    .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; user-select: none; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--cobalt), var(--cyan));
+      display: grid; place-items: center; box-shadow: 0 6px 20px rgba(37, 99, 235, 0.42);
+    }
+    .brand-text strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: 0.05em; color: #FFFFFF; line-height: 1.15; }
+    .brand-text span { display: block; font-size: 10.5px; color: var(--cyan); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; margin-top: 2px; }
+
+    .desktop-nav { display: flex; align-items: center; gap: 22px; }
+    .desktop-nav a { font-size: 13.5px; font-weight: 600; color: var(--text-light-muted); transition: color 0.2s; white-space: nowrap; }
+    .desktop-nav a:hover { color: #FFFFFF; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-box input {
+      width: 210px; height: 40px; background: var(--slate); border: 1px solid var(--border-dark);
+      border-radius: 999px; padding: 0 14px 0 38px; color: #FFFFFF; font-size: 13px; outline: none; transition: border-color 0.2s, width 0.25s;
+    }
+    .search-box input:focus { border-color: var(--cyan); width: 250px; }
+    .search-box svg { position: absolute; left: 13px; color: var(--text-light-muted); pointer-events: none; }
+    .search-dropdown {
+      position: absolute; top: 48px; right: 0; width: 350px; max-width: 90vw;
+      background: var(--slate-elevated); border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-dark); padding: 8px; display: none; z-index: 120;
+    }
+    .search-dropdown.open { display: block; }
+    .search-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px; border-radius: 8px; }
+    .search-item:hover { background: rgba(255, 255, 255, 0.05); }
+
+    .icon-btn {
+      height: 40px; padding: 0 13px; border-radius: 10px; background: var(--slate);
+      border: 1px solid var(--border-dark); color: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      font-size: 13px; font-weight: 700; transition: all 0.2s; white-space: nowrap;
+    }
+    .icon-btn:hover { border-color: var(--cyan); background: var(--slate-elevated); }
+    .cart-badge { background: var(--cobalt); color: #FFFFFF; font-size: 11px; font-weight: 800; min-width: 20px; height: 20px; border-radius: 999px; display: inline-grid; place-items: center; padding: 0 6px; }
+
+    .mobile-menu-btn { display: none; width: 42px; height: 42px; padding: 0; }
+    .mobile-search-bar { display: none; padding: 0 18px 14px; background: var(--obsidian); border-bottom: 1px solid var(--border-dark); }
+    .mobile-search-bar.open { display: block; }
+    .mobile-search-bar input { width: 100%; height: 44px; border-radius: 10px; background: var(--slate); border: 1px solid var(--border-dark); color: #FFFFFF; padding: 0 14px; font-size: 16px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; font-size: 13.5px; font-weight: 700; transition: all 0.2s; min-height: 44px; white-space: nowrap;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--cobalt), var(--cobalt-deep)); color: #FFFFFF; box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(37, 99, 235, 0.5); }
+    .btn-cyan { background: linear-gradient(135deg, var(--cyan), #0891B2); color: #041019; }
+    .btn-wa { background: rgba(37, 211, 102, 0.16); border: 1px solid rgba(37, 211, 102, 0.48); color: #86EFAC; }
+    .btn-wa:hover:not(:disabled) { background: rgba(37, 211, 102, 0.28); }
+    .btn-outline-dark { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+    .btn-outline-dark:hover:not(:disabled) { border-color: var(--cyan); background: rgba(6, 182, 212, 0.1); }
+    .btn-outline-light { background: #FFFFFF; border: 1px solid var(--border-light); color: var(--text-dark); }
+    .btn-outline-light:hover:not(:disabled) { border-color: var(--cobalt); color: var(--cobalt); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
+
+    .hero-section {
+      background: radial-gradient(circle at 82% 22%, rgba(6, 182, 212, 0.16), transparent 44%), radial-gradient(circle at 18% 78%, rgba(37, 99, 235, 0.18), transparent 46%), var(--obsidian);
+      padding: 60px 0 72px; border-bottom: 1px solid var(--border-dark);
+    }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 44px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
+      background: rgba(37, 99, 235, 0.15); border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93C5FD; font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .hero-title { font-size: clamp(2.15rem, 4.3vw, 3.55rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .hero-title span { background: linear-gradient(90deg, #60A5FA, #22D3EE); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { color: var(--text-light-muted); font-size: 15.5px; max-width: 550px; margin-bottom: 24px; }
+    .hero-rig-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .rig-tab { padding: 9px 14px; border-radius: 10px; background: var(--slate); border: 1px solid var(--border-dark); color: var(--text-light-muted); font-size: 12.5px; font-weight: 700; }
+    .rig-tab.active { background: rgba(37, 99, 235, 0.22); border-color: var(--cyan); color: #FFFFFF; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 22px; border-top: 1px solid var(--border-dark); }
+    .hero-stat strong { display: block; font-size: 19px; font-weight: 800; color: #FFFFFF; }
+    .hero-stat span { display: block; font-size: 12px; color: var(--text-light-muted); }
+
+    .hero-stage-card {
+      background: linear-gradient(160deg, var(--slate-elevated), var(--slate));
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-dark);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .hero-stage-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .hero-svg-wrap { height: 240px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(37, 99, 235, 0.14), transparent 70%); border-radius: 12px; overflow: hidden; padding: 10px; }
+    .hero-rig-meta { background: rgba(7, 9, 14, 0.72); border: 1px solid var(--border-dark); border-radius: 12px; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+    .light-section { background: var(--alabaster); color: var(--text-dark); padding: 76px 0; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 34px; }
+    .section-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; color: var(--cobalt); margin-bottom: 6px; }
+    .section-title { font-size: clamp(1.65rem, 3vw, 2.35rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+
+    .prebuilt-grid, .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+    .product-card {
+      background: var(--card-light); border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+      padding: 22px; box-shadow: var(--shadow-light); display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .card-badges { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .badge { font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.04em; display: inline-block; white-space: nowrap; }
+    .badge-cobalt { background: #DBEAFE; color: #1E40AF; }
+    .badge-cyan { background: #CFFAFE; color: #155E75; }
+    .badge-stock-ok { background: #DCFCE7; color: #166534; }
+    .badge-stock-low { background: #FEF3C7; color: #92400E; }
+    .badge-stock-out { background: #FEE2E2; color: #991B1B; }
+
+    .card-art { height: 155px; background: linear-gradient(145deg, #0B1120, #1E293B); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; padding: 12px; overflow: hidden; }
+    .card-cat { font-size: 11px; font-weight: 800; color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .card-title { font-size: 17px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px; line-height: 1.3; }
+    .card-specs { font-size: 13px; color: var(--text-dark-muted); margin-bottom: 12px; }
+    .variant-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .variant-pill { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border-light); background: var(--alabaster); color: var(--text-dark-muted); }
+    .variant-pill.active { border-color: var(--cobalt); background: #EFF6FF; color: var(--cobalt); }
+    .price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+    .price-now { font-size: 21px; font-weight: 800; color: var(--text-dark); }
+    .price-mrp { font-size: 13px; color: #94A3B8; text-decoration: line-through; }
+    .price-off { font-size: 11.5px; font-weight: 800; color: var(--emerald); }
+    .emi-note { font-size: 12px; color: var(--text-dark-muted); margin-bottom: 14px; }
+    .card-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+
+    .builder-section { background: var(--obsidian); color: var(--text-light); padding: 76px 0; border-top: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark); }
+    .lock-toggle { display: inline-flex; align-items: center; gap: 10px; padding: 9px 15px; border-radius: 999px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #6EE7B7; font-size: 12.5px; font-weight: 700; }
+    .lock-toggle.off { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #FCD34D; }
+    .sync-banner { background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(6, 182, 212, 0.38); color: #CFFAFE; padding: 12px 16px; border-radius: 12px; font-size: 13px; margin-bottom: 20px; display: none; align-items: center; justify-content: space-between; gap: 12px; }
+    .sync-banner.visible { display: flex; }
+
+    .builder-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 26px; align-items: start; }
+
+    .dropdown-grid {
+      background: var(--slate); border: 1px solid var(--border-dark); border-radius: var(--radius-lg); padding: 22px; display: grid; gap: 16px;
+    }
+
+    .dd-row { background: var(--obsidian); border: 1px solid var(--border-dark); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; }
+    .dd-row-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .dd-label { font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cyan); }
+    .dd-meta { font-size: 11.5px; font-family: var(--font-mono); color: #6EE7B7; }
+    .dd-select {
+      width: 100%; min-height: 46px; background: var(--slate-elevated); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px; color: #FFFFFF; padding: 10px 14px; font-size: 14px; font-weight: 600; outline: none; cursor: pointer;
+    }
+    .dd-select:focus { border-color: var(--cyan); }
+    .dd-select optgroup { background: var(--obsidian); color: #93C5FD; font-weight: 700; }
+    .dd-select option { background: var(--slate); color: #FFFFFF; padding: 6px; }
+    .dd-sub { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--text-light-muted); }
+
+    .builder-summary-card {
+      background: var(--slate-elevated); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius-lg); padding: 22px; position: sticky; top: 90px;
+    }
+
+    .telemetry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+    .telemetry-box { background: var(--obsidian); border: 1px solid var(--border-dark); border-radius: 10px; padding: 11px 12px; }
+    .telemetry-box span { display: block; font-size: 11px; color: var(--text-light-muted); }
+    .telemetry-box strong { font-size: 15px; color: var(--cyan); }
+
+    .fps-bars { display: grid; gap: 9px; margin: 14px 0 18px; }
+    .fps-row { font-size: 12px; }
+    .fps-row-top { display: flex; justify-content: space-between; margin-bottom: 4px; color: #CBD5E1; }
+    .fps-track { height: 7px; background: var(--obsidian); border-radius: 999px; overflow: hidden; }
+    .fps-fill { height: 100%; background: linear-gradient(90deg, var(--cobalt), var(--cyan)); border-radius: 999px; }
+
+    .manifest-list {
+      border-top: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark);
+      padding: 12px 0; margin-bottom: 16px; display: grid; gap: 8px; font-size: 12.5px;
+    }
+    .manifest-item { display: flex; justify-content: space-between; gap: 10px; color: #CBD5E1; }
+
+    .catalog-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 24px; }
+    .cat-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; max-width: 100%; }
+    .cat-pill { padding: 9px 15px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--border-light); color: var(--text-dark-muted); font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .cat-pill.active { background: var(--obsidian); color: #FFFFFF; border-color: var(--obsidian); }
+    .sort-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .sort-select { height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border-light); background: #FFFFFF; color: var(--text-dark); font-size: 13px; font-weight: 600; }
+    .stock-check { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--text-dark); background: #FFFFFF; border: 1px solid var(--border-light); padding: 8px 13px; border-radius: 10px; cursor: pointer; }
+
+    .security-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 48px; }
+    .sec-card { background: var(--slate); border: 1px solid var(--border-dark); border-radius: 14px; padding: 20px; }
+    .sec-card h3 { font-size: 15.5px; margin: 12px 0 6px; }
+    .sec-card p { font-size: 13px; color: var(--text-light-muted); }
+
+    .showroom-card {
+      background: linear-gradient(145deg, var(--slate-elevated), var(--slate));
+      border: 1px solid var(--border-dark); border-radius: var(--radius-lg); padding: 28px;
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 28px; align-items: center;
+    }
+    .map-box { background: #060911; border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 14px; padding: 16px; }
+
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(3, 5, 10, 0.76); backdrop-filter: blur(6px);
+      z-index: 150; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s;
+    }
+    .backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+    .drawer {
+      position: fixed; top: 0; right: 0; width: 440px; max-width: 100vw; height: 100dvh;
+      background: var(--slate); color: var(--text-light); border-left: 1px solid var(--border-dark);
+      z-index: 160; display: flex; flex-direction: column;
+      transform: translateX(100%); visibility: hidden; pointer-events: none; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer.left { right: auto; left: 0; width: 310px; border-left: none; border-right: 1px solid var(--border-dark); transform: translateX(-100%); }
+    .drawer.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
+    .drawer-head { padding: 18px 20px; border-bottom: 1px solid var(--border-dark); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .drawer-body { flex: 1 1 auto; overflow-y: auto; padding: 18px 20px; min-height: 120px; }
+    .drawer-foot { padding: 16px 20px; border-top: 1px solid var(--border-dark); background: var(--obsidian); flex-shrink: 0; }
+
+    .cart-item { background: var(--obsidian); border: 1px solid var(--border-dark); border-radius: 12px; padding: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; gap: 12px; }
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 10px; background: var(--slate); border: 1px solid var(--border-dark); border-radius: 8px; padding: 3px 9px; margin-top: 8px; }
+    .qty-ctrl button { color: #FFFFFF; font-weight: 800; width: 24px; height: 24px; }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 180; display: flex; align-items: center; justify-content: center;
+      padding: 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.22s;
+    }
+    .modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .modal-dialog {
+      width: 100%; max-width: 680px; max-height: 92dvh; overflow-y: auto;
+      background: var(--slate); color: var(--text-light); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-dark);
+    }
+    .modal-dialog.light { background: #FFFFFF; color: var(--text-dark); }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-light-muted); margin-bottom: 5px; }
+    .field input { width: 100%; min-height: 42px; background: var(--obsidian); border: 1px solid var(--border-dark); border-radius: 9px; color: #FFFFFF; padding: 8px 12px; font-size: 14px; }
+    .pay-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+    .pay-tab { padding: 10px 8px; border-radius: 9px; background: var(--obsidian); border: 1px solid var(--border-dark); color: var(--text-light-muted); font-size: 12px; font-weight: 700; }
+    .pay-tab.active { border-color: var(--cobalt); background: rgba(37, 99, 235, 0.2); color: #FFFFFF; }
+
+    .verify-box {
+      background: var(--obsidian); border: 1px solid var(--border-dark); border-radius: 12px;
+      padding: 14px; margin-bottom: 16px; font-size: 13px; display: grid; gap: 12px;
+    }
+    .upi-qr-row {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(6, 182, 212, 0.28);
+      border-radius: 10px; padding: 12px;
+    }
+    .upi-qr-frame {
+      width: 124px; height: 124px; background: #FFFFFF; border-radius: 8px; padding: 6px;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .verify-status-ok { color: #6EE7B7; font-weight: 700; font-size: 12px; }
+    .verify-status-warn { color: #FCD34D; font-weight: 700; font-size: 12px; }
+
+    .tracker-card {
+      background: var(--obsidian); border: 1px solid var(--border-dark); border-radius: 12px;
+      padding: 16px; margin-top: 14px; display: grid; gap: 10px;
+    }
+    .tracker-steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px;
+    }
+    .t-step {
+      padding: 8px 10px; border-radius: 8px; background: var(--slate); border: 1px solid var(--border-dark);
+      font-size: 11.5px; font-weight: 700; text-align: center; color: var(--text-light-muted);
+    }
+    .t-step.done { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); color: #6EE7B7; }
+    .t-step.rejected { border-color: var(--rose); background: rgba(239, 68, 68, 0.16); color: #FCA5A5; }
+
+    .mobile-bottom-bar {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 85;
+      background: rgba(7, 9, 14, 0.94); backdrop-filter: blur(16px); border-top: 1px solid var(--border-dark);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); grid-template-columns: repeat(4, 1fr); gap: 6px;
+    }
+    .bottom-nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--text-light-muted); font-size: 11px; font-weight: 700; min-height: 44px; position: relative; }
+    .bottom-nav-item span.mini-badge { position: absolute; top: 2px; right: 22%; background: var(--cobalt); color: #FFFFFF; font-size: 10px; padding: 1px 5px; border-radius: 999px; }
+
+    .toast {
+      position: fixed; bottom: 78px; right: 18px; z-index: 250; background: var(--slate-elevated);
+      border: 1px solid var(--cyan); color: #FFFFFF; padding: 12px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-dark);
+      transform: translateY(24px); opacity: 0; pointer-events: none; transition: all 0.25s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .builder-layout, .showroom-card { grid-template-columns: 1fr; }
+      .prebuilt-grid, .catalog-grid, .security-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .builder-summary-card { position: static; }
+    }
+    @media (max-width: 860px) {
+      .desktop-nav, .search-box { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+    @media (max-width: 680px) {
+      body { padding-bottom: 76px; }
+      .mobile-bottom-bar { display: grid; }
+      .prebuilt-grid, .catalog-grid, .security-grid, .form-grid, .tracker-steps { grid-template-columns: 1fr; }
+      .pay-tabs { grid-template-columns: 1fr; }
+      .hero-rig-meta { flex-direction: column; align-items: flex-start; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #invoicePrintable, #invoicePrintable * { visibility: visible; }
+      #invoicePrintable { position: fixed; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement-bar">
+    <span class="live-pill"><span class="live-dot"></span> Paltan Bazaar Flagship</span>
+    <span>Same-Day Guwahati Delivery &amp; Direct UPI / WhatsApp Booking on RTX 5090 / 4080 Super Rigs</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button class="icon-btn mobile-menu-btn" data-action="open-mobile-nav" aria-label="Open Navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <a href="#top" class="brand" id="stealthBrandTrigger">
+          <div class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.3">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <strong>TECHNO POINT</strong>
+            <span>Guwahati Flagship</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="desktop-nav">
+        <a href="#prebuilts">Prebuilts</a>
+        <a href="#builder">Custom PC Studio</a>
+        <a href="#catalog">Hardware Catalog</a>
+        <a href="#security">Security</a>
+        <a href="#showroom">Showroom</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="desktopSearchInput" placeholder="Search RTX 5090, Ryzen, Laptops..." autocomplete="off" />
+          <div class="search-dropdown" id="desktopSearchDropdown"></div>
+        </div>
+
+        <button class="icon-btn" data-action="open-tracker" aria-label="Track Order">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>Track Order</span>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" data-action="toggle-mobile-search" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <button class="icon-btn" data-action="open-cart" aria-label="Open Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" id="headerCartBadge">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-search-bar" id="mobileSearchBar">
+      <input type="search" id="mobileSearchInput" placeholder="Search products, GPUs, laptops, printers..." />
+    </div>
+  </header>
+
+  <section class="hero-section" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Paltan Bazaar • G.S. Road • Est. 2017</div>
+        <h1 class="hero-title">Precision Engineered <span>Custom Rigs</span> &amp; Pro Hardware.</h1>
+        <p class="hero-sub">Built, stress-tested, and benchmarked in Guwahati. Configure your workstation with our live Cascading Smart Compatibility Engine or pick up ready-to-deploy RTX systems today.</p>
+
+        <div class="hero-rig-tabs" id="heroRigTabs"></div>
+
+        <div class="hero-cta-row">
+          <button class="btn btn-primary" data-action="add-hero-rig">Add Active Rig to Cart</button>
+          <a href="#builder" class="btn btn-outline-dark">Launch 7-Stage PC Studio</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>48-Hr</strong><span>Thermal Burn-In Test</span></div>
+          <div class="hero-stat"><strong>100%</strong><span>Socket &amp; TDP Verified</span></div>
+          <div class="hero-stat"><strong>Same-Day</strong><span>Guwahati Express</span></div>
+        </div>
+      </div>
+
+      <div class="hero-stage-card" id="heroStageCard">
+        <div class="hero-stage-top">
+          <span class="badge badge-cyan" id="heroRigBadge">RTX 5090 FLAGSHIP</span>
+          <span style="font-size:12px;color:var(--text-light-muted);">4K Ultra • 240+ FPS</span>
+        </div>
+        <div class="hero-svg-wrap" id="heroSvgContainer"></div>
+        <div class="hero-rig-meta">
+          <div>
+            <h3 style="font-size:17px;font-weight:800;" id="heroRigTitle">Techno Founders RTX 5090 Obsidian</h3>
+            <p style="font-size:12.5px;color:var(--text-light-muted);" id="heroRigSpecs">Ryzen 9 9950X3D • RTX 5090 32GB GDDR7 • 64GB DDR5 • 4TB Gen5 NVMe</p>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <div style="font-size:20px;font-weight:800;color:var(--cyan);" id="heroRigPrice">₹3,49,990</div>
+            <div style="font-size:11px;color:var(--text-light-muted);" id="heroRigStock">In Stock</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light-section" id="prebuilts">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Benchmarked &amp; Ready</div>
+          <h2 class="section-title">Signature Prebuilt Desktops</h2>
+        </div>
+        <p style="color:var(--text-dark-muted);font-size:14px;max-width:420px;">Zero bloatware, XMP/EXPO tuned in BIOS, and backed by 3-year local warranty support at Kejriwal Bhawan, Paltan Bazaar.</p>
+      </div>
+      <div class="prebuilt-grid" id="prebuiltGrid"></div>
+    </div>
+  </section>
+
+  <section class="builder-section" id="builder">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" style="color:var(--cyan);">Global Dropdowns + Cascading Compatibility Engine</div>
+          <h2 class="section-title">7-Stage Custom PC Studio</h2>
+        </div>
+        <button class="lock-toggle" id="compatLockBtn" data-action="toggle-compat-lock">
+          <span>● Smart Compatibility Lock: ON</span>
+        </button>
+      </div>
+
+      <div class="sync-banner" id="syncBanner">
+        <span id="syncBannerText">Cascading Sync active.</span>
+        <button style="color:#67E8F9;font-weight:800;font-size:12px;" data-action="dismiss-sync">Dismiss</button>
+      </div>
+
+      <div class="builder-layout">
+        <div class="dropdown-grid" id="builderDropdownGrid"></div>
+
+        <aside class="builder-summary-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <span class="badge badge-cyan">LIVE TELEMETRY</span>
+            <span style="font-size:12px;color:#6EE7B7;font-weight:700;">✓ 100% Fit Verified</span>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-box"><span>Estimated Load</span><strong id="builderWattage">685W / 1000W</strong></div>
+            <div class="telemetry-box"><span>Platform Bus</span><strong id="builderPlatform">AM5 • DDR5</strong></div>
+          </div>
+
+          <div class="fps-bars">
+            <div class="fps-row">
+              <div class="fps-row-top"><span>1080p Competitive</span><strong id="fps1080">360 FPS</strong></div>
+              <div class="fps-track"><div class="fps-fill" id="bar1080" style="width:98%;"></div></div>
+            </div>
+            <div class="fps-row">
+              <div class="fps-row-top"><span>1440p Ultra RT</span><strong id="fps1440">240 FPS</strong></div>
+              <div class="fps-track"><div class="fps-fill" id="bar1440" style="width:92%;"></div></div>
+            </div>
+            <div class="fps-row">
+              <div class="fps-row-top"><span>4K Native / DLSS 4</span><strong id="fps4k">165 FPS</strong></div>
+              <div class="fps-track"><div class="fps-fill" id="bar4k" style="width:86%;"></div></div>
+            </div>
+          </div>
+
+          <div class="manifest-list" id="builderManifest"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px;">
+            <span style="font-size:13px;color:var(--text-light-muted);">Complete Rig Total (Incl. GST)</span>
+            <strong style="font-size:24px;color:#FFFFFF;" id="builderTotalPrice">₹0</strong>
+          </div>
+
+          <div style="display:grid;gap:10px;">
+            <button class="btn btn-primary" data-action="add-custom-rig">Add Custom Rig to Cart</button>
+            <button class="btn btn-wa" data-action="whatsapp-quote">Send Build Quote on WhatsApp</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="light-section" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Real-Time Inventory</div>
+          <h2 class="section-title">Complete Hardware Catalog</h2>
+        </div>
+        <span style="font-size:13px;color:var(--text-dark-muted);font-weight:600;" id="catalogResultCount">Showing all items</span>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="cat-pills" id="catalogCatPills"></div>
+        <div class="sort-bar">
+          <label class="stock-check"><input type="checkbox" id="inStockOnlyToggle" /><span>In-Stock Only</span></label>
+          <select class="sort-select" id="catalogSortSelect" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="discount">Biggest Discount</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <section class="builder-section" id="security">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" style="color:var(--cyan);">Enterprise Protection</div>
+          <h2 class="section-title">Web Security &amp; Buyer Assurance</h2>
+        </div>
+      </div>
+
+      <div class="security-grid">
+        <div class="sec-card"><span class="badge badge-cyan">UTR VERIFIED</span><h3>Direct UPI QR &amp; Bank Gateway</h3><p>Scan dynamic UPI QR or pay via IMPS/NEFT and verify your payment reference ID directly on your order.</p></div>
+        <div class="sec-card"><span class="badge badge-cobalt">GST VERIFIED</span><h3>Instant Input-Tax Invoices</h3><p>Automated GSTIN-compliant tax invoices with serial-number hardware tracking for corporate and individual buyers.</p></div>
+        <div class="sec-card"><span class="badge badge-cyan">SEALED OEM</span><h3>100% Genuine Brand Warranty</h3><p>Authorized Assam channel stock from NVIDIA, AMD, Intel, ASUS, MSI, HP, Canon &amp; Hikvision.</p></div>
+        <div class="sec-card"><span class="badge badge-cobalt">LOCAL LAB</span><h3>Guwahati On-Site &amp; Bench Care</h3><p>Dedicated diagnostic &amp; CCTV deployment engineers in Paltan Bazaar for rapid replacement support.</p></div>
+      </div>
+
+      <div class="showroom-card" id="showroom">
+        <div>
+          <span class="eyebrow" style="margin-bottom:12px;">Flagship Experience Center</span>
+          <h2 style="font-size:26px;font-weight:800;margin-bottom:10px;">Techno Point — Paltan Bazaar, Guwahati</h2>
+          <p style="color:var(--text-light-muted);font-size:14.5px;margin-bottom:16px;">Kejriwal Bhawan, Opposite ICICI Bank, G.S. Road, Paltan Bazaar, Guwahati, Assam 781008</p>
+          <div style="display:grid;gap:8px;font-size:13.5px;color:#CBD5E1;margin-bottom:20px;">
+            <div><strong>Hours:</strong> Mon–Sat 10:00 AM – 8:00 PM • Sun 10:00 AM – 6:00 PM</div>
+            <div><strong>Helpline &amp; WhatsApp:</strong> +91 94768 52503 / +91 91012 43029</div>
+            <div><strong>Email:</strong> technopointghy@gmail.com</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="https://maps.app.goo.gl/ArYodJC1QPNBQxsp6?g_st=ac" target="_blank" rel="noopener" class="btn btn-primary">Open in Google Maps</a>
+            <button class="btn btn-outline-dark" data-action="open-tracker">Track Live Order</button>
+          </div>
+        </div>
+        <div class="map-box">
+          <svg viewBox="0 0 420 220" width="100%" height="210" style="border-radius:10px;">
+            <rect width="420" height="220" fill="#0B1120"/>
+            <path d="M0 55 H420 M0 115 H420 M0 175 H420 M85 0 V220 M210 0 V220 M335 0 V220" stroke="#1E293B" stroke-width="2"/>
+            <path d="M20 195 L165 115 L400 35" stroke="#2563EB" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M20 195 L165 115 L400 35" stroke="#38BDF8" stroke-width="2" stroke-dasharray="8 6" fill="none"/>
+            <circle cx="210" cy="100" r="24" fill="rgba(6,182,212,0.18)"/>
+            <circle cx="210" cy="100" r="9" fill="#06B6D4" stroke="#FFFFFF" stroke-width="2.5"/>
+            <rect x="130" y="42" width="160" height="36" rx="8" fill="#121620" stroke="#38BDF8" stroke-width="1.2"/>
+            <text x="210" y="64" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700" font-family="sans-serif">TECHNO POINT • G.S. ROAD</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="mobile-bottom-bar" aria-label="Quick Mobile Navigation">
+    <a href="#top" class="bottom-nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Studio</span>
+    </a>
+    <a href="#builder" class="bottom-nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+      <span>PC Builder</span>
+    </a>
+    <button class="bottom-nav-item" data-action="open-tracker">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <span>Track</span>
+    </button>
+    <button class="bottom-nav-item" data-action="open-cart">
+      <span class="mini-badge" id="bottomCartBadge">0</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>Cart</span>
+    </button>
+  </nav>
+
+  <div class="backdrop" id="globalBackdrop" data-action="close-all"></div>
+
+  <aside class="drawer left" id="mobileNavDrawer" aria-label="Mobile Menu">
+    <div class="drawer-head">
+      <strong>TECHNO POINT</strong>
+      <button class="icon-btn" data-action="close-all" style="width:40px;padding:0;">✕</button>
+    </div>
+    <div class="drawer-body" style="display:grid;gap:10px;align-content:start;">
+      <a href="#prebuilts" class="btn btn-outline-dark" data-action="close-all">Signature Prebuilts</a>
+      <a href="#builder" class="btn btn-outline-dark" data-action="close-all">7-Stage PC Studio</a>
+      <a href="#catalog" class="btn btn-outline-dark" data-action="close-all">Hardware Catalog</a>
+      <button class="btn btn-cyan" data-action="open-tracker">Track Live Order</button>
+      <a href="#showroom" class="btn btn-outline-dark" data-action="close-all">Paltan Bazaar Showroom</a>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-head">
+      <div>
+        <strong style="font-size:16px;">Your Hardware Cart</strong>
+        <div style="font-size:12px;color:var(--text-light-muted);" id="cartItemCountLabel">0 items</div>
+      </div>
+      <button class="icon-btn" data-action="close-all" style="width:40px;padding:0;">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-foot">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <button class="pay-tab active" id="fulfillPickupBtn" data-action="set-fulfillment" data-mode="pickup">Store Pickup (Free)</button>
+        <button class="pay-tab" id="fulfillDeliveryBtn" data-action="set-fulfillment" data-mode="delivery">Guwahati Express (₹199)</button>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input type="text" id="couponInput" placeholder="Promo: TECHNO1000 / GUWAHATI500" style="flex:1;height:40px;background:var(--slate);border:1px solid var(--border-dark);border-radius:8px;padding:0 10px;color:#fff;font-size:13px;" />
+        <button class="btn btn-outline-dark" style="padding:0 14px;min-height:40px;" data-action="apply-coupon">Apply</button>
+      </div>
+
+      <div style="display:grid;gap:4px;font-size:13px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;color:var(--text-light-muted);"><span>Subtotal</span><span id="cartSubtotalText">₹0</span></div>
+        <div style="display:flex;justify-content:space-between;color:#6EE7B7;"><span>Promo Savings</span><span id="cartDiscountText">-₹0</span></div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-light-muted);"><span>Fulfillment</span><span id="cartShippingText">FREE</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding-top:6px;border-top:1px solid var(--border-dark);"><span>Total Payable</span><span id="cartTotalText">₹0</span></div>
+      </div>
+
+      <div style="display:grid;gap:8px;">
+        <button class="btn btn-primary" style="width:100%;" id="proceedCheckoutBtn" data-action="open-checkout">Proceed to Direct Checkout</button>
+        <button class="btn btn-wa" style="width:100%;" id="cartWhatsappFallbackBtn" data-action="whatsapp-cart-booking">Book Directly on WhatsApp (Fallback)</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal" id="quickViewModal">
+    <div class="modal-dialog">
+      <div class="drawer-head">
+        <strong id="qvTitle">Product Details</strong>
+        <button class="icon-btn" data-action="close-all" style="width:40px;padding:0;">✕</button>
+      </div>
+      <div style="padding:22px;" id="qvBody"></div>
+    </div>
+  </div>
+
+  <!-- Customer Live Order Status Tracker Modal -->
+  <div class="modal" id="trackerModal">
+    <div class="modal-dialog">
+      <div class="drawer-head">
+        <div>
+          <strong style="font-size:16px;">Live Order Status Tracker</strong>
+          <div style="font-size:12px;color:var(--text-light-muted);">Check real-time order &amp; payment verification status</div>
+        </div>
+        <button class="icon-btn" data-action="close-all" style="width:40px;padding:0;">✕</button>
+      </div>
+      <div style="padding:22px;">
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="trackOrderIdInput">Order ID *</label>
+            <input type="text" id="trackOrderIdInput" placeholder="e.g. TP-GHY-4821" />
+          </div>
+          <div class="field">
+            <label for="trackPhoneInput">Registered Mobile Number *</label>
+            <input type="tel" id="trackPhoneInput" placeholder="e.g. 98640XXXXX" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" id="runTrackOrderBtn" data-action="track-order-submit">Track Order Live</button>
+        <div id="trackerResultBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Techno Point Direct Payment, UPI QR & Reference Verification Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-dialog">
+      <div style="background:linear-gradient(135deg,#0B132B,#1E3A8A);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.12);">
+        <div>
+          <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#93C5FD;font-weight:700;">Techno Point Direct Gateway</div>
+          <strong style="font-size:17px;">UPI QR, Reference Verification &amp; Booking</strong>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px;color:#CBD5E1;">Payable Amount</div>
+          <strong style="font-size:20px;color:#22D3EE;" id="payModalAmount">₹0</strong>
+        </div>
+      </div>
+
+      <div style="padding:20px 22px;">
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="field"><label>Customer Full Name *</label><input type="text" id="custName" placeholder="e.g. Rohan Sharma" /></div>
+          <div class="field"><label>Mobile Number (WhatsApp) *</label><input type="tel" id="custPhone" placeholder="+91 98640 XXXXX" /></div>
+          <div class="field"><label>Guwahati Delivery Address / Area</label><input type="text" id="custAddress" placeholder="Zoo Road / Beltola / Paltan Bazaar Pickup" /></div>
+          <div class="field"><label>GSTIN (Optional for Tax Credit)</label><input type="text" id="custGstin" placeholder="18AABCT1234F1Z5" /></div>
+        </div>
+
+        <div style="font-size:12px;font-weight:700;color:var(--text-light-muted);">Select Payment Channel</div>
+        <div class="pay-tabs">
+          <button class="pay-tab active" data-action="set-pay-method" data-method="UPI">UPI / Scan QR</button>
+          <button class="pay-tab" data-action="set-pay-method" data-method="Bank Transfer">IMPS / NEFT</button>
+          <button class="pay-tab" data-action="set-pay-method" data-method="Showroom">Showroom Pay</button>
+        </div>
+
+        <div class="verify-box">
+          <div id="payChannelDetails"></div>
+          <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
+            <div class="field" style="flex:1;min-width:200px;">
+              <label>Payment Reference / UTR / Receipt ID *</label>
+              <input type="text" id="paymentRefInput" placeholder="e.g. 534819204112 or TP-REF-1029" />
+            </div>
+            <button class="btn btn-cyan" style="min-height:42px;padding:0 16px;" data-action="verify-payment-ref">Verify Reference</button>
+          </div>
+          <div id="paymentVerifyFeedback" class="verify-status-warn">Enter your UTR / Bank Reference ID and click Verify Reference before submitting.</div>
+        </div>
+
+        <div style="display:grid;gap:10px;">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-outline-dark" data-action="close-all">Cancel</button>
+            <button class="btn btn-primary" style="flex:1;" id="completePayBtn" data-action="complete-payment">Submit Verified Order &amp; Print GST Bill</button>
+          </div>
+          <button class="btn btn-wa" style="width:100%;" data-action="whatsapp-cart-booking">Prefer Offline Confirmation? Book via WhatsApp Instead</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="invoiceModal">
+    <div class="modal-dialog light" id="invoicePrintable">
+      <div style="padding:24px;" id="invoiceContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <!-- Firebase Firestore Sync & Automatic Stock Deduction (Project: techno-point-d24fc) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      increment,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBeOE9XHyNdmc-u2Tdvewca12lvEzhXaRc",
+      authDomain: "techno-point-d24fc.firebaseapp.com",
+      projectId: "techno-point-d24fc",
+      storageBucket: "techno-point-d24fc.firebasestorage.app",
+      messagingSenderId: "1015975457808",
+      appId: "1:1015975457808:web:489cd226735dee6ff84695"
+    };
+
+    let activeTrackerUnsub = null;
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      window.tpCloud = {
+        async saveOrderAndDeductStock(order) {
+          await setDoc(doc(db, "orders", order.id), order);
+          for (const item of order.lineItems || []) {
+            if (!item.id || String(item.id).startsWith("custom-")) continue;
+            try {
+              const prodRef = doc(db, "products", item.id);
+              const snap = await getDoc(prodRef);
+              if (snap.exists()) {
+                const currentStock = Number(snap.data().stock) || 0;
+                const deduct = Math.min(currentStock, Number(item.qty) || 1);
+                if (deduct > 0) {
+                  await updateDoc(prodRef, { stock: increment(-deduct) });
+                }
+              }
+            } catch (stockErr) {
+              console.warn("Stock sync skipped for item:", item.id, stockErr);
+            }
+          }
+        },
+
+        subscribeOrderStatus(orderId, onUpdate, onError) {
+          if (activeTrackerUnsub) {
+            activeTrackerUnsub();
+            activeTrackerUnsub = null;
+          }
+          activeTrackerUnsub = onSnapshot(
+            doc(db, "orders", orderId),
+            (snap) => {
+              onUpdate(snap.exists() ? snap.data() : null);
+            },
+            (err) => {
+              if (onError) onError(err);
+            }
+          );
+        }
+      };
+
+      onSnapshot(collection(db, "products"), (snap) => {
+        if (window.applyCloudProducts) {
+          const list = snap.docs
+            .map((d) => d.data())
+            .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+          window.applyCloudProducts(list);
+        }
+      });
+    } catch (err) {
+      console.warn("Firestore init fallback:", err);
+    }
+  </script>
+
+  <!-- Stealth Access Triggers (Zero Visible UI Elements) -->
+  <script>
+    (function () {
+      const ADMIN_PAGE = "admin.html";
+      const STUDIO_PAGE = "studio.html";
+      let logoTaps = 0;
+      let tapTimer = null;
+      let keyBuffer = "";
+
+      const brandEl = document.getElementById("stealthBrandTrigger");
+      if (brandEl) {
+        brandEl.addEventListener("click", (e) => {
+          logoTaps += 1;
+          clearTimeout(tapTimer);
+          if (logoTaps >= 5) {
+            e.preventDefault();
+            logoTaps = 0;
+            window.location.href = ADMIN_PAGE;
+            return;
+          }
+          tapTimer = setTimeout(() => { logoTaps = 0; }, 2000);
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
+          e.preventDefault();
+          window.location.href = ADMIN_PAGE;
+          return;
+        }
+
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "s") {
+          e.preventDefault();
+          window.location.href = STUDIO_PAGE;
+          return;
+        }
+
+        if (e.key.length === 1) {
+          keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-6);
+          if (keyBuffer.endsWith("admin")) {
+            keyBuffer = "";
+            window.location.href = ADMIN_PAGE;
+          } else if (keyBuffer.endsWith("studio")) {
+            keyBuffer = "";
+            window.location.href = STUDIO_PAGE;
+          }
+        }
+      });
+    })();
+  </script>
+
+  <!-- Storefront, Global Dropdown Builder, UPI QR & Live Order Tracker -->
+  <script>
+    (function () {
+      const STORAGE_KEY = "technopoint_ghy_orders_v2";
+      const STORE_UPI_ID = "technopointghy@okicici";
+      const STORE_WHATSAPP = "919476852503";
+
+      const SVG_ART = {
+        rigWhite: `<svg viewBox="0 0 220 180" width="190" height="155"><rect x="48" y="14" width="124" height="152" rx="14" fill="#F8FAFC" stroke="#38BDF8" stroke-width="2.5"/><rect x="60" y="26" width="76" height="122" rx="8" fill="#0F172A"/><circle cx="152" cy="48" r="11" fill="none" stroke="#06B6D4" stroke-width="3"/><circle cx="152" cy="84" r="11" fill="none" stroke="#3B82F6" stroke-width="3"/><circle cx="152" cy="120" r="11" fill="none" stroke="#06B6D4" stroke-width="3"/><rect x="70" y="42" width="54" height="16" rx="4" fill="#1E293B" stroke="#38BDF8"/><rect x="70" y="76" width="56" height="14" rx="4" fill="#2563EB"/><circle cx="96" cy="50" r="5" fill="#22D3EE"/></svg>`,
+        rigDark: `<svg viewBox="0 0 220 180" width="190" height="155"><rect x="48" y="14" width="124" height="152" rx="14" fill="#111827" stroke="#2563EB" stroke-width="2.5"/><rect x="60" y="26" width="76" height="122" rx="8" fill="#030712"/><circle cx="152" cy="48" r="11" fill="none" stroke="#2563EB" stroke-width="3"/><circle cx="152" cy="84" r="11" fill="none" stroke="#06B6D4" stroke-width="3"/><circle cx="152" cy="120" r="11" fill="none" stroke="#2563EB" stroke-width="3"/><rect x="68" y="74" width="60" height="16" rx="4" fill="#06B6D4"/><circle cx="96" cy="48" r="12" fill="none" stroke="#60A5FA" stroke-width="2.5"/></svg>`,
+        laptop: `<svg viewBox="0 0 220 160" width="180" height="135"><rect x="42" y="22" width="136" height="86" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/><path d="M56 88 L96 48 L128 74 L164 38" stroke="#22D3EE" stroke-width="3" fill="none"/><path d="M24 112 H196 L184 128 H36 Z" fill="#334155"/></svg>`,
+        gpu: `<svg viewBox="0 0 220 150" width="180" height="125"><rect x="24" y="34" width="172" height="78" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2.2"/><circle cx="66" cy="73" r="22" fill="#0F172A" stroke="#06B6D4" stroke-width="2.5"/><circle cx="116" cy="73" r="22" fill="#0F172A" stroke="#3B82F6" stroke-width="2.5"/><circle cx="164" cy="73" r="18" fill="#0F172A" stroke="#06B6D4" stroke-width="2.5"/></svg>`,
+        printer: `<svg viewBox="0 0 220 150" width="180" height="125"><rect x="58" y="20" width="104" height="32" rx="4" fill="#CBD5E1"/><rect x="34" y="48" width="152" height="62" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/><rect x="62" y="92" width="96" height="36" rx="4" fill="#F8FAFC"/><circle cx="166" cy="64" r="5" fill="#22D3EE"/></svg>`,
+        cctv: `<svg viewBox="0 0 220 150" width="180" height="125"><path d="M52 54 L154 34 L166 84 L64 104 Z" fill="#F8FAFC" stroke="#38BDF8" stroke-width="2.2"/><circle cx="158" cy="60" r="16" fill="#0F172A" stroke="#06B6D4" stroke-width="3"/><circle cx="158" cy="60" r="6" fill="#22D3EE"/><path d="M84 98 L72 132 H104" stroke="#94A3B8" stroke-width="4" fill="none"/></svg>`
+      };
+
+      const BUILDER_CATALOG = {
+        cpu: [
+          { id: "cpu-9950x3d", name: "AMD Ryzen 9 9950X3D (16C/32T, 144MB 3D V-Cache)", group: "AMD Ryzen 9000X3D & 9000 (AM5)", price: 67990, tdp: 170, socket: "AM5", memType: "DDR5", score: 100 },
+          { id: "cpu-9900x3d", name: "AMD Ryzen 9 9900X3D (12C/24T, 140MB 3D V-Cache)", group: "AMD Ryzen 9000X3D & 9000 (AM5)", price: 56990, tdp: 120, socket: "AM5", memType: "DDR5", score: 97 },
+          { id: "cpu-9800x3d", name: "AMD Ryzen 7 9800X3D (8C/16T, 104MB 3D V-Cache)", group: "AMD Ryzen 9000X3D & 9000 (AM5)", price: 47990, tdp: 120, socket: "AM5", memType: "DDR5", score: 98 },
+          { id: "cpu-9950x", name: "AMD Ryzen 9 9950X (16C/32T, up to 5.7GHz)", group: "AMD Ryzen 9000X3D & 9000 (AM5)", price: 58990, tdp: 170, socket: "AM5", memType: "DDR5", score: 99 },
+          { id: "cpu-9900x", name: "AMD Ryzen 9 9900X (12C/24T, up to 5.6GHz)", group: "AMD Ryzen 9000X3D & 9000 (AM5)", price: 42990, tdp: 120, socket: "AM5", memType: "DDR5", score: 94 },
+          { id: "cpu-9700x", name: "AMD Ryzen 7 9700X (8C/16T, up to 5.5GHz)", group: "AMD Ryzen 9000X3D & 9000 (AM5)", price: 33990, tdp: 65, socket: "AM5", memType: "DDR5", score: 89 },
+          { id: "cpu-9600x", name: "AMD Ryzen 5 9600X (6C/12T, up to 5.4GHz)", group: "AMD Ryzen 9000X3D & 9000 (AM5)", price: 22990, tdp: 65, socket: "AM5", memType: "DDR5", score: 84 },
+          { id: "cpu-7950x3d", name: "AMD Ryzen 9 7950X3D (16C/32T, 144MB Cache)", group: "AMD Ryzen 8000G & 7000 (AM5)", price: 54990, tdp: 120, socket: "AM5", memType: "DDR5", score: 96 },
+          { id: "cpu-7800x3d", name: "AMD Ryzen 7 7800X3D (8C/16T, 96MB 3D V-Cache)", group: "AMD Ryzen 8000G & 7000 (AM5)", price: 37490, tdp: 120, socket: "AM5", memType: "DDR5", score: 95 },
+          { id: "cpu-8700g", name: "AMD Ryzen 7 8700G (8C/16T, Radeon 780M iGPU)", group: "AMD Ryzen 8000G & 7000 (AM5)", price: 27990, tdp: 65, socket: "AM5", memType: "DDR5", score: 82 },
+          { id: "cpu-7600x", name: "AMD Ryzen 5 7600X (6C/12T, up to 5.3GHz)", group: "AMD Ryzen 8000G & 7000 (AM5)", price: 20490, tdp: 105, socket: "AM5", memType: "DDR5", score: 81 },
+          { id: "cpu-5700x3d", name: "AMD Ryzen 7 5700X3D (8C/16T, 96MB 3D V-Cache)", group: "AMD Ryzen 5000 (AM4)", price: 21490, tdp: 105, socket: "AM4", memType: "DDR4", score: 83 },
+          { id: "cpu-5800x", name: "AMD Ryzen 7 5800X (8C/16T, up to 4.7GHz)", group: "AMD Ryzen 5000 (AM4)", price: 18490, tdp: 105, socket: "AM4", memType: "DDR4", score: 77 },
+          { id: "cpu-5600x", name: "AMD Ryzen 5 5600X (6C/12T, up to 4.6GHz)", group: "AMD Ryzen 5000 (AM4)", price: 12990, tdp: 65, socket: "AM4", memType: "DDR4", score: 70 },
+          { id: "cpu-u9-285k", name: "Intel Core Ultra 9 285K (24C/24T, up to 5.7GHz)", group: "Intel Core Ultra 200S / 200S Plus (LGA 1851)", price: 59990, tdp: 250, socket: "LGA1851", memType: "DDR5", score: 98 },
+          { id: "cpu-u7-265k", name: "Intel Core Ultra 7 265K (20C/20T, up to 5.5GHz)", group: "Intel Core Ultra 200S / 200S Plus (LGA 1851)", price: 38990, tdp: 182, socket: "LGA1851", memType: "DDR5", score: 92 },
+          { id: "cpu-u5-245k", name: "Intel Core Ultra 5 245K (14C/14T, up to 5.2GHz)", group: "Intel Core Ultra 200S / 200S Plus (LGA 1851)", price: 28990, tdp: 159, socket: "LGA1851", memType: "DDR5", score: 84 },
+          { id: "cpu-14900k", name: "Intel Core i9-14900K (24C/32T, up to 6.0GHz)", group: "Intel Core 14th / 13th / 12th Gen (LGA 1700)", price: 54990, tdp: 253, socket: "LGA1700", memType: "DDR5", score: 96 },
+          { id: "cpu-14700k", name: "Intel Core i7-14700K (20C/28T, up to 5.6GHz)", group: "Intel Core 14th / 13th / 12th Gen (LGA 1700)", price: 38990, tdp: 190, socket: "LGA1700", memType: "DDR5", score: 93 },
+          { id: "cpu-14600k", name: "Intel Core i5-14600K (14C/20T, up to 5.3GHz)", group: "Intel Core 14th / 13th / 12th Gen (LGA 1700)", price: 27990, tdp: 181, socket: "LGA1700", memType: "DDR5", score: 85 },
+          { id: "cpu-14400f", name: "Intel Core i5-14400F (10C/16T, up to 4.7GHz)", group: "Intel Core 14th / 13th / 12th Gen (LGA 1700)", price: 18490, tdp: 95, socket: "LGA1700", memType: "DDR4", score: 76 }
+        ],
+        mobo: [
+          { id: "mb-x870e-godlike", name: "MSI MEG X870E GODLIKE (ATX, DDR5, PCIe 5.0)", group: "AM5 Chipsets (X870E / X870 / X670E / B650)", price: 79990, tdp: 55, socket: "AM5", memType: "DDR5", formFactor: "ATX", pcieGen: 5 },
+          { id: "mb-x870e-hero", name: "ASUS ROG Crosshair X870E Hero (ATX, DDR5, PCIe 5.0)", group: "AM5 Chipsets (X870E / X870 / X670E / B650)", price: 68990, tdp: 50, socket: "AM5", memType: "DDR5", formFactor: "ATX", pcieGen: 5 },
+          { id: "mb-x870-aorus", name: "Gigabyte X870 AORUS ELITE WIFI7 (ATX, DDR5, PCIe 5.0)", group: "AM5 Chipsets (X870E / X870 / X670E / B650)", price: 32990, tdp: 45, socket: "AM5", memType: "DDR5", formFactor: "ATX", pcieGen: 5 },
+          { id: "mb-x670e-pro", name: "ASUS TUF Gaming X670E-Plus WiFi (ATX, DDR5, PCIe 5.0)", group: "AM5 Chipsets (X870E / X870 / X670E / B650)", price: 29490, tdp: 45, socket: "AM5", memType: "DDR5", formFactor: "ATX", pcieGen: 5 },
+          { id: "mb-b650-gaming", name: "MSI B650 Gaming Plus WiFi (ATX, DDR5, PCIe 4.0)", group: "AM5 Chipsets (X870E / X870 / X670E / B650)", price: 16990, tdp: 35, socket: "AM5", memType: "DDR5", formFactor: "ATX", pcieGen: 4 },
+          { id: "mb-b650m-mortar", name: "MSI MAG B650M Mortar WiFi (mATX, DDR5, PCIe 4.0)", group: "AM5 Chipsets (X870E / X870 / X670E / B650)", price: 19490, tdp: 35, socket: "AM5", memType: "DDR5", formFactor: "mATX", pcieGen: 4 },
+          { id: "mb-z890-hero", name: "ASUS ROG Maximus Z890 Hero (ATX, DDR5, PCIe 5.0)", group: "LGA 1851 Chipsets (Z890 / B860)", price: 66990, tdp: 50, socket: "LGA1851", memType: "DDR5", formFactor: "ATX", pcieGen: 5 },
+          { id: "mb-z890-tomahawk", name: "MSI MAG Z890 TOMAHAWK WIFI (ATX, DDR5, PCIe 5.0)", group: "LGA 1851 Chipsets (Z890 / B860)", price: 33490, tdp: 45, socket: "LGA1851", memType: "DDR5", formFactor: "ATX", pcieGen: 5 },
+          { id: "mb-b860m-pro", name: "ASRock B860M Pro RS WiFi (mATX, DDR5, PCIe 4.0)", group: "LGA 1851 Chipsets (Z890 / B860)", price: 15990, tdp: 35, socket: "LGA1851", memType: "DDR5", formFactor: "mATX", pcieGen: 4 },
+          { id: "mb-z790-aorus", name: "Gigabyte Z790 AORUS Elite AX (ATX, DDR5, PCIe 5.0)", group: "LGA 1700 Chipsets (Z790 / B760)", price: 26990, tdp: 45, socket: "LGA1700", memType: "DDR5", formFactor: "ATX", pcieGen: 5 },
+          { id: "mb-b760m-d4", name: "Gigabyte B760M DS3H DDR4 (mATX, DDR4, PCIe 4.0)", group: "LGA 1700 Chipsets (Z790 / B760)", price: 11490, tdp: 30, socket: "LGA1700", memType: "DDR4", formFactor: "mATX", pcieGen: 4 },
+          { id: "mb-b550-f", name: "ASUS ROG Strix B550-F Gaming WiFi II (ATX, DDR4, PCIe 4.0)", group: "AM4 Chipsets (X570 / B550)", price: 17490, tdp: 35, socket: "AM4", memType: "DDR4", formFactor: "ATX", pcieGen: 4 },
+          { id: "mb-b550m-vdh", name: "MSI B550M PRO-VDH WiFi (mATX, DDR4, PCIe 4.0)", group: "AM4 Chipsets (X570 / B550)", price: 9690, tdp: 30, socket: "AM4", memType: "DDR4", formFactor: "mATX", pcieGen: 4 }
+        ],
+        gpu: [
+          { id: "gpu-5090", name: "NVIDIA GeForce RTX 5090 Founders Edition 32GB GDDR7", group: "NVIDIA GeForce RTX 50 Series (Blackwell)", price: 214990, tdp: 575, recPsu: 1000, lengthMm: 336, score: 100 },
+          { id: "gpu-5080", name: "NVIDIA GeForce RTX 5080 16GB GDDR7 OC", group: "NVIDIA GeForce RTX 50 Series (Blackwell)", price: 119990, tdp: 360, recPsu: 850, lengthMm: 315, score: 93 },
+          { id: "gpu-5070ti", name: "NVIDIA GeForce RTX 5070 Ti 16GB GDDR7 Triple Fan", group: "NVIDIA GeForce RTX 50 Series (Blackwell)", price: 84990, tdp: 300, recPsu: 750, lengthMm: 298, score: 88 },
+          { id: "gpu-5070", name: "NVIDIA GeForce RTX 5070 12GB GDDR7 Dual OC", group: "NVIDIA GeForce RTX 50 Series (Blackwell)", price: 59990, tdp: 250, recPsu: 650, lengthMm: 265, score: 82 },
+          { id: "gpu-5060ti", name: "NVIDIA GeForce RTX 5060 Ti 16GB GDDR7", group: "NVIDIA GeForce RTX 50 Series (Blackwell)", price: 44990, tdp: 180, recPsu: 550, lengthMm: 242, score: 75 },
+          { id: "gpu-9070xt", name: "Sapphire NITRO+ Radeon RX 9070 XT 16GB GDDR6", group: "AMD Radeon RX 9000 Series (RDNA 4)", price: 66990, tdp: 304, recPsu: 750, lengthMm: 320, score: 89 },
+          { id: "gpu-9070", name: "PowerColor Hellhound Radeon RX 9070 16GB GDDR6", group: "AMD Radeon RX 9000 Series (RDNA 4)", price: 57990, tdp: 220, recPsu: 650, lengthMm: 288, score: 83 },
+          { id: "gpu-9060xt", name: "ASUS Dual Radeon RX 9060 XT 8GB GDDR6", group: "AMD Radeon RX 9000 Series (RDNA 4)", price: 32990, tdp: 150, recPsu: 550, lengthMm: 235, score: 71 },
+          { id: "gpu-4080s", name: "NVIDIA GeForce RTX 4080 Super 16GB GDDR6X", group: "NVIDIA RTX 40 / 30 & AMD RX 7000", price: 104990, tdp: 320, recPsu: 850, lengthMm: 336, score: 92 },
+          { id: "gpu-7900xt", name: "AMD Radeon RX 7900 XT 20GB GDDR6 Pulse", group: "NVIDIA RTX 40 / 30 & AMD RX 7000", price: 74990, tdp: 315, recPsu: 750, lengthMm: 313, score: 87 },
+          { id: "gpu-4070s", name: "NVIDIA GeForce RTX 4070 Super 12GB Dual OC", group: "NVIDIA RTX 40 / 30 & AMD RX 7000", price: 61990, tdp: 220, recPsu: 650, lengthMm: 268, score: 84 },
+          { id: "gpu-4060", name: "NVIDIA GeForce RTX 4060 8GB Twin Edge OC", group: "NVIDIA RTX 40 / 30 & AMD RX 7000", price: 29490, tdp: 115, recPsu: 550, lengthMm: 225, score: 68 }
+        ],
+        ram: [
+          { id: "ram-128-d5", name: "Corsair Dominator Titanium 128GB (4x32GB) DDR5 6000MHz", group: "DDR5 Desktop Kits", price: 42990, tdp: 20, memType: "DDR5" },
+          { id: "ram-64-d5-7200", name: "G.Skill Trident Z5 RGB 64GB (2x32GB) DDR5 7200MHz CL34", group: "DDR5 Desktop Kits", price: 24990, tdp: 15, memType: "DDR5" },
+          { id: "ram-64-d5", name: "G.Skill Trident Z5 RGB 64GB (2x32GB) DDR5 6400MHz CL32", group: "DDR5 Desktop Kits", price: 21490, tdp: 14, memType: "DDR5" },
+          { id: "ram-32-d5", name: "Corsair Vengeance 32GB (2x16GB) DDR5 6000MHz CL30", group: "DDR5 Desktop Kits", price: 10890, tdp: 10, memType: "DDR5" },
+          { id: "ram-16-d5", name: "Crucial 16GB (1x16GB) DDR5 5600MHz Desktop RAM", group: "DDR5 Desktop Kits", price: 4990, tdp: 6, memType: "DDR5" },
+          { id: "ram-64-d4", name: "Corsair Vengeance LPX 64GB (2x32GB) DDR4 3200MHz", group: "DDR4 Desktop Kits", price: 12990, tdp: 14, memType: "DDR4" },
+          { id: "ram-32-d4", name: "Corsair Vengeance LPX 32GB (2x16GB) DDR4 3600MHz", group: "DDR4 Desktop Kits", price: 6890, tdp: 10, memType: "DDR4" },
+          { id: "ram-16-d4", name: "Kingston Fury Beast 16GB (2x8GB) DDR4 3200MHz", group: "DDR4 Desktop Kits", price: 3990, tdp: 8, memType: "DDR4" }
+        ],
+        storage: [
+          { id: "ssd-4tb-g5", name: "Crucial T705 4TB PCIe 5.0 NVMe M.2 (14,500MB/s)", group: "PCIe Gen5 NVMe M.2 SSDs", price: 46990, tdp: 12, pcieGen: 5 },
+          { id: "ssd-2tb-g5", name: "Crucial T700 2TB PCIe 5.0 NVMe M.2 (12,400MB/s)", group: "PCIe Gen5 NVMe M.2 SSDs", price: 25990, tdp: 11, pcieGen: 5 },
+          { id: "ssd-4tb-g4", name: "Samsung 990 PRO 4TB PCIe 4.0 NVMe M.2 (7450MB/s)", group: "PCIe Gen4 NVMe M.2 SSDs", price: 31990, tdp: 9, pcieGen: 4 },
+          { id: "ssd-2tb-g4", name: "Samsung 990 PRO 2TB PCIe 4.0 NVMe M.2 (7450MB/s)", group: "PCIe Gen4 NVMe M.2 SSDs", price: 16490, tdp: 8, pcieGen: 4 },
+          { id: "ssd-1tb-g4", name: "WD Black SN850X 1TB PCIe 4.0 NVMe M.2 (7300MB/s)", group: "PCIe Gen4 NVMe M.2 SSDs", price: 8990, tdp: 7, pcieGen: 4 },
+          { id: "ssd-2tb-sata", name: "Samsung 870 EVO 2TB 2.5-inch SATA III SSD", group: "2.5-inch SATA SSDs", price: 13990, tdp: 4, pcieGen: 3 }
+        ],
+        psu: [
+          { id: "psu-1200", name: "Corsair HX1200i 1200W 80+ Platinum ATX 3.1 Modular", group: "High-Wattage ATX 3.1 / 3.0 PSUs", price: 24990, watts: 1200 },
+          { id: "psu-1000", name: "MSI MPG A1000G PCIE5 1000W 80+ Gold ATX 3.1", group: "High-Wattage ATX 3.1 / 3.0 PSUs", price: 15490, watts: 1000 },
+          { id: "psu-850", name: "Corsair RM850e 850W ATX 3.0 80+ Gold Modular", group: "Mainstream Gold PSUs", price: 10990, watts: 850 },
+          { id: "psu-750", name: "DeepCool PM750D 750W 80+ Gold", group: "Mainstream Gold PSUs", price: 7890, watts: 750 },
+          { id: "psu-650", name: "Cooler Master MWE 650W V2 80+ Bronze", group: "Value Bronze PSUs", price: 5490, watts: 650 }
+        ],
+        cabinet: [
+          { id: "case-o11", name: "Lian Li O11 Vision White Tempered Glass (ATX • up to 455mm GPU)", group: "Panoramic & Full ATX Towers", price: 12990, supportsAtx: true, maxGpuLengthMm: 455 },
+          { id: "case-nv7", name: "Phanteks NV7 Full-Tower Showcase (ATX • up to 450mm GPU)", group: "Panoramic & Full ATX Towers", price: 18490, supportsAtx: true, maxGpuLengthMm: 450 },
+          { id: "case-4000d", name: "Corsair 4000D Airflow Black Mid-Tower (ATX • up to 360mm GPU)", group: "Airflow Mid-Towers", price: 6990, supportsAtx: true, maxGpuLengthMm: 360 },
+          { id: "case-h6", name: "NZXT H6 Flow Dual-Chamber ATX Case (ATX • up to 365mm GPU)", group: "Airflow Mid-Towers", price: 10490, supportsAtx: true, maxGpuLengthMm: 365 },
+          { id: "case-matx", name: "DeepCool CH370 Micro-ATX Compact Mesh Tower (mATX • up to 320mm GPU)", group: "Compact Micro-ATX Towers", price: 4790, supportsAtx: false, maxGpuLengthMm: 320 }
+        ]
+      };
+
+      const STAGE_META = [
+        { key: "cpu", label: "01. Processor (CPU)" },
+        { key: "mobo", label: "02. Motherboard" },
+        { key: "gpu", label: "03. Graphics Card (GPU)" },
+        { key: "ram", label: "04. Memory (RAM)" },
+        { key: "storage", label: "05. Storage (SSD)" },
+        { key: "psu", label: "06. Power Supply (PSU)" },
+        { key: "cabinet", label: "07. Cabinet (Case)" }
+      ];
+
+      const DEFAULT_PRODUCTS = [
+        { id: "rig-5090", name: "Techno Founders RTX 5090 Obsidian", category: "Prebuilt PCs", price: 349990, mrp: 389990, stock: 3, badge: "RTX 5090 FLAGSHIP", featured: true, svgKey: "rigDark", imageUrl: "", specs: "Ryzen 9 9950X3D • RTX 5090 32GB GDDR7 • 64GB DDR5 • 4TB Gen5 NVMe", variants: ["64GB / 4TB", "128GB / 8TB (+₹45k)"] },
+        { id: "rig-valkyrie", name: "Techno Valkyrie RTX 4080 Super White", category: "Prebuilt PCs", price: 184990, mrp: 204990, stock: 4, badge: "STUDIO WHITE", featured: true, svgKey: "rigWhite", imageUrl: "", specs: "Ryzen 7 7800X3D • RTX 4080 Super 16GB • 32GB DDR5 • 2TB Gen4 NVMe", variants: ["32GB / 2TB", "64GB / 4TB (+₹24k)"] },
+        { id: "rig-titan", name: "Techno Titan RTX 4070 Super Esports", category: "Prebuilt PCs", price: 118990, mrp: 131990, stock: 8, badge: "BESTSELLER", featured: true, svgKey: "rigDark", imageUrl: "", specs: "Ryzen 5 7600X • RTX 4070 Super 12GB • 32GB DDR5 • 1TB Gen4 NVMe", variants: ["1TB NVMe", "2TB NVMe (+₹7k)"] },
+        { id: "lap-rog-g16", name: "ASUS ROG Strix G16 (2026) RTX 4070", category: "Laptops", price: 139990, mrp: 158990, stock: 5, badge: "240HZ NEBULA", featured: false, svgKey: "laptop", imageUrl: "", specs: "Intel Core i9-14900HX • RTX 4070 8GB • 16GB DDR5 • 1TB SSD", variants: ["16GB RAM", "32GB RAM (+₹8k)"] },
+        { id: "lap-lenovo-loq", name: "Lenovo LOQ 15 Gen 9 RTX 4060 Gaming", category: "Laptops", price: 84990, mrp: 98990, stock: 9, badge: "STUDENT DEAL", featured: false, svgKey: "laptop", imageUrl: "", specs: "Ryzen 7 7435HS • RTX 4060 8GB (115W) • 24GB DDR5 • 512GB SSD", variants: ["512GB SSD", "1TB SSD (+₹4.5k)"] },
+        { id: "prt-epson-l3250", name: "Epson EcoTank L3250 Wi-Fi All-in-One", category: "Printers & Scanners", price: 14490, mrp: 17999, stock: 14, badge: "INK TANK", featured: false, svgKey: "printer", imageUrl: "", specs: "Print, Scan, Copy • Wireless Direct • Ultra-Low 9 Paise/Page Cost", variants: ["Standard Ink Set", "Extra Black Bottle (+₹450)"] },
+        { id: "gpu-rtx4070s", name: "ASUS Dual GeForce RTX 4070 Super OC 12GB", category: "Components", price: 61990, mrp: 69500, stock: 7, badge: "DLSS 3.5", featured: false, svgKey: "gpu", imageUrl: "", specs: "12GB GDDR6X • Axial-Tech Fans • 2.56-Slot Design • 3-Yr Warranty", variants: ["12GB OC Edition"] },
+        { id: "cctv-hik-4ch", name: "Hikvision 4-Channel 5MP ColorVu CCTV Kit", category: "CCTV & Security", price: 13990, mrp: 18500, stock: 11, badge: "FREE INSTALL GHY", featured: false, svgKey: "cctv", imageUrl: "", specs: "4x 5MP Night-Color Cameras • 1TB Surveillance HDD • Mobile Live View", variants: ["4-Cam Kit (1TB)", "8-Cam Kit (2TB) (+₹9.5k)"] }
+      ];
+
+      const COUPONS = [
+        { code: "TECHNO1000", type: "flat", value: 1000, minOrder: 15000 },
+        { code: "GUWAHATI500", type: "flat", value: 500, minOrder: 5000 },
+        { code: "APEX5", type: "percent", value: 5, minOrder: 25000 }
+      ];
+
+      function loadState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (saved && Array.isArray(saved.products) && Array.isArray(saved.orders)) return saved;
+        } catch (e) {}
+        return { products: DEFAULT_PRODUCTS, orders: [] };
+      }
+
+      let Store = loadState();
+      let activeHeroIndex = 0;
+      let compatLock = true;
+      let selectedBuild = {
+        cpu: BUILDER_CATALOG.cpu[0],
+        mobo: BUILDER_CATALOG.mobo[1],
+        gpu: BUILDER_CATALOG.gpu[0],
+        ram: BUILDER_CATALOG.ram[2],
+        storage: BUILDER_CATALOG.storage[1],
+        psu: BUILDER_CATALOG.psu[1],
+        cabinet: BUILDER_CATALOG.cabinet[0]
+      };
+      let activeCategory = "All";
+      let sortBy = "featured";
+      let inStockOnly = false;
+      let selectedVariants = {};
+      let cart = [];
+      let fulfillment = "pickup";
+      let appliedCoupon = null;
+      let payMethod = "UPI";
+      let verifiedRefCode = "";
+      let lastOrderId = "";
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Store)); } catch (e) {}
+      }
+
+      window.applyCloudProducts = function (cloudList) {
+        Store.products = Array.isArray(cloudList) ? cloudList : [];
+        saveState();
+        renderStorefront();
+      };
+
+      const formatINR = (num) => "₹" + Math.round(Number(num) || 0).toLocaleString("en-IN");
+
+      function getMediaHtml(p) {
+        if (p && p.imageUrl) {
+          return `<img src="${p.imageUrl}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" />`;
+        }
+        return SVG_ART[(p && p.svgKey) || "rigDark"] || SVG_ART.rigDark;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastBox");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+      }
+
+      function buildUpiQrSvg(upiUri) {
+        const size = 25;
+        let hash = 2166136261;
+        for (let i = 0; i < upiUri.length; i++) {
+          hash ^= upiUri.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        const isFinder = (r, c) =>
+          (r < 7 && c < 7) ||
+          (r < 7 && c >= size - 7) ||
+          (r >= size - 7 && c < 7);
+
+        let rects = "";
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (isFinder(r, c)) continue;
+            const charCode = upiUri.charCodeAt((r * size + c) % upiUri.length);
+            const bit = ((hash >>> ((r + c) % 24)) ^ (charCode * (r + 3) + c * 7)) & 1;
+            if (bit) {
+              rects += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#0F172A"/>`;
+            }
+          }
+        }
+        const finder = (x, y) => `
+          <rect x="${x}" y="${y}" width="7" height="7" fill="#0F172A"/>
+          <rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#FFFFFF"/>
+          <rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#2563EB"/>
+        `;
+        return `
+          <svg viewBox="0 0 ${size + 4} ${size + 4}" width="112" height="112" shape-rendering="crispEdges">
+            <rect width="${size + 4}" height="${size + 4}" fill="#FFFFFF"/>
+            ${finder(2, 2)}
+            ${finder(size - 5, 2)}
+            ${finder(2, size - 5)}
+            ${rects}
+          </svg>
+        `;
+      }
+
+      function evaluatePartCompatibility(stageKey, item, build) {
+        if (stageKey === "cpu") return { ok: true, reason: `${item.socket} • ${item.memType}` };
+        if (stageKey === "mobo") {
+          return item.socket === build.cpu.socket
+            ? { ok: true, reason: `Matches ${build.cpu.socket} • ${item.memType} • PCIe ${item.pcieGen}.0` }
+            : { ok: false, reason: `Requires ${item.socket} (CPU is ${build.cpu.socket})` };
+        }
+        if (stageKey === "gpu") return { ok: true, reason: `${item.lengthMm}mm • ${item.tdp}W TDP` };
+        if (stageKey === "ram") {
+          return item.memType === build.mobo.memType
+            ? { ok: true, reason: `Matches ${build.mobo.memType}` }
+            : { ok: false, reason: `Needs ${build.mobo.memType} (Board is ${build.mobo.memType})` };
+        }
+        if (stageKey === "storage") {
+          return item.pcieGen <= build.mobo.pcieGen
+            ? { ok: true, reason: `PCIe ${item.pcieGen}.0 Supported` }
+            : { ok: false, reason: `Gen5 needs PCIe 5.0 board` };
+        }
+        if (stageKey === "psu") {
+          const load = build.cpu.tdp + build.mobo.tdp + build.gpu.tdp + build.ram.tdp + build.storage.tdp + 45;
+          const minWatts = Math.max(build.gpu.recPsu, Math.ceil((load * 1.25) / 50) * 50);
+          return item.watts >= minWatts
+            ? { ok: true, reason: `${item.watts}W (Fits ${load}W load)` }
+            : { ok: false, reason: `Needs ≥ ${minWatts}W` };
+        }
+        if (stageKey === "cabinet") {
+          if (build.mobo.formFactor === "ATX" && !item.supportsAtx) return { ok: false, reason: "mATX-only case" };
+          if (build.gpu.lengthMm > item.maxGpuLengthMm) return { ok: false, reason: `GPU ${build.gpu.lengthMm}mm > ${item.maxGpuLengthMm}mm` };
+          return { ok: true, reason: `Fits ${build.mobo.formFactor} + ${build.gpu.lengthMm}mm GPU` };
+        }
+        return { ok: true, reason: "Compatible" };
+      }
+
+      function reconcileCascadingBuild(changedKey) {
+        const changes = [];
+        const order = ["cpu", "mobo", "gpu", "ram", "storage", "psu", "cabinet"];
+        for (let i = order.indexOf(changedKey) + 1; i < order.length; i++) {
+          const key = order[i];
+          if (!evaluatePartCompatibility(key, selectedBuild[key], selectedBuild).ok) {
+            const replacement = BUILDER_CATALOG[key].find((cand) => evaluatePartCompatibility(key, cand, selectedBuild).ok);
+            if (replacement) {
+              selectedBuild[key] = replacement;
+              changes.push(`${key.toUpperCase()} → ${replacement.name.split("(")[0].trim()}`);
+            }
+          }
+        }
+        const banner = document.getElementById("syncBanner");
+        if (changes.length) {
+          document.getElementById("syncBannerText").textContent = "Cascading Sync auto-updated: " + changes.join(" • ");
+          banner.classList.add("visible");
+        }
+      }
+
+      function buildSelectOptionsHtml(stageKey) {
+        const items = BUILDER_CATALOG[stageKey];
+        const grouped = {};
+        items.forEach((item) => {
+          const status = evaluatePartCompatibility(stageKey, item, selectedBuild);
+          if (compatLock && !status.ok && selectedBuild[stageKey].id !== item.id) return;
+          const grp = item.group || "Components";
+          if (!grouped[grp]) grouped[grp] = [];
+          grouped[grp].push({ item, status });
+        });
+
+        return Object.entries(grouped).map(([grpName, entries]) => `
+          <optgroup label="${grpName}">
+            ${entries.map(({ item, status }) => {
+              const sel = selectedBuild[stageKey].id === item.id ? "selected" : "";
+              const tag = status.ok ? "" : ` [Incompatible: ${status.reason}]`;
+              return `<option value="${item.id}" ${sel}>${item.name} — ${formatINR(item.price)}${tag}</option>`;
+            }).join("")}
+          </optgroup>
+        `).join("");
+      }
+
+      function renderBuilder() {
+        const gridEl = document.getElementById("builderDropdownGrid");
+        gridEl.innerHTML = STAGE_META.map((st) => {
+          const chosen = selectedBuild[st.key];
+          const status = evaluatePartCompatibility(st.key, chosen, selectedBuild);
+          return `
+            <div class="dd-row">
+              <div class="dd-row-head">
+                <label class="dd-label" for="dd-${st.key}">${st.label}</label>
+                <span class="dd-meta" style="color:${status.ok ? "#6EE7B7" : "#FCA5A5"};">${status.ok ? "✓ " + status.reason : "✕ " + status.reason}</span>
+              </div>
+              <select class="dd-select" id="dd-${st.key}" data-stage="${st.key}">
+                ${buildSelectOptionsHtml(st.key)}
+              </select>
+              <div class="dd-sub">
+                <span>${chosen.group || ""}</span>
+                <strong style="color:#FFFFFF;font-size:13.5px;">${formatINR(chosen.price)}</strong>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        gridEl.querySelectorAll("select.dd-select").forEach((sel) => {
+          sel.addEventListener("change", (e) => {
+            const stageKey = e.target.dataset.stage;
+            const part = BUILDER_CATALOG[stageKey].find((p) => p.id === e.target.value);
+            if (part) {
+              selectedBuild[stageKey] = part;
+              reconcileCascadingBuild(stageKey);
+              renderBuilder();
+            }
+          });
+        });
+
+        const totalLoad = selectedBuild.cpu.tdp + selectedBuild.mobo.tdp + selectedBuild.gpu.tdp + selectedBuild.ram.tdp + selectedBuild.storage.tdp + 45;
+        document.getElementById("builderWattage").textContent = `${totalLoad}W / ${selectedBuild.psu.watts}W`;
+        document.getElementById("builderPlatform").textContent = `${selectedBuild.cpu.socket} • ${selectedBuild.mobo.memType}`;
+
+        const perfIndex = Math.round((selectedBuild.cpu.score * 0.35) + (selectedBuild.gpu.score * 0.65));
+        const f1080 = Math.min(360, Math.round(perfIndex * 3.2));
+        const f1440 = Math.min(240, Math.round(perfIndex * 2.2));
+        const f4k = Math.min(180, Math.round(perfIndex * 1.55));
+
+        document.getElementById("fps1080").textContent = `${f1080} FPS`;
+        document.getElementById("bar1080").style.width = `${Math.min(100, Math.round((f1080 / 340) * 100))}%`;
+        document.getElementById("fps1440").textContent = `${f1440} FPS`;
+        document.getElementById("bar1440").style.width = `${Math.min(100, Math.round((f1440 / 230) * 100))}%`;
+        document.getElementById("fps4k").textContent = `${f4k} FPS`;
+        document.getElementById("bar4k").style.width = `${Math.min(100, Math.round((f4k / 170) * 100))}%`;
+
+        let total = 0;
+        document.getElementById("builderManifest").innerHTML = STAGE_META.map((st) => {
+          const item = selectedBuild[st.key];
+          total += item.price;
+          return `<div class="manifest-item"><span>${st.label.replace(/^\d+\.\s*/, "")}: ${item.name.split("(")[0].trim()}</span><strong>${formatINR(item.price)}</strong></div>`;
+        }).join("");
+        document.getElementById("builderTotalPrice").textContent = formatINR(total);
+      }
+
+      function renderHero() {
+        const validProducts = (Store.products || []).filter(
+          (p) => p && typeof p.name === "string" && p.name.trim().length > 0 && Number(p.price) > 0
+        );
+        const featured = validProducts.filter((p) => Boolean(p.featured));
+        const list = featured.length ? featured : validProducts.slice(0, 3);
+
+        const tabsEl = document.getElementById("heroRigTabs");
+        const badgeEl = document.getElementById("heroRigBadge");
+        const svgEl = document.getElementById("heroSvgContainer");
+        const titleEl = document.getElementById("heroRigTitle");
+        const specsEl = document.getElementById("heroRigSpecs");
+        const priceEl = document.getElementById("heroRigPrice");
+        const stockEl = document.getElementById("heroRigStock");
+
+        if (!list.length) {
+          tabsEl.innerHTML = "";
+          badgeEl.textContent = "STUDIO READY";
+          svgEl.innerHTML = SVG_ART.rigDark;
+          titleEl.textContent = "Configure Your Custom Rig";
+          specsEl.textContent = "Select CPU, Motherboard, GPU, RAM, Storage, PSU & Case in the 7-Stage Studio below.";
+          priceEl.textContent = "Custom";
+          stockEl.textContent = "0 Featured Units";
+          return;
+        }
+
+        if (activeHeroIndex >= list.length) activeHeroIndex = 0;
+        const active = list[activeHeroIndex];
+
+        tabsEl.innerHTML = list.map((rig, idx) => `
+          <button class="rig-tab ${idx === activeHeroIndex ? "active" : ""}" data-action="select-hero-rig" data-index="${idx}">
+            0${idx + 1}. ${rig.name.split(" ").slice(0, 3).join(" ")}
+          </button>
+        `).join("");
+
+        badgeEl.textContent = active.badge || "FLAGSHIP BUILD";
+        svgEl.innerHTML = getMediaHtml(active);
+        titleEl.textContent = active.name;
+        specsEl.textContent = active.specs || "";
+        priceEl.textContent = formatINR(active.price);
+        stockEl.textContent = active.stock > 0 ? `${active.stock} Units Ready in Paltan Bazaar` : "Sold Out";
+      }
+
+      function renderProductCard(p) {
+        const discountPct = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+        const stockBadge = p.stock <= 0
+          ? `<span class="badge badge-stock-out">Sold Out</span>`
+          : p.stock <= 4
+            ? `<span class="badge badge-stock-low">Only ${p.stock} Left</span>`
+            : `<span class="badge badge-stock-ok">In Stock (${p.stock})</span>`;
+
+        const activeVar = selectedVariants[p.id] || (p.variants && p.variants[0]) || "";
+        const variantsHtml = (p.variants || []).map((v) => `
+          <button class="variant-pill ${v === activeVar ? "active" : ""}" data-action="pick-variant" data-id="${p.id}" data-variant="${v}">${v}</button>
+        `).join("");
+
+        return `
+          <article class="product-card">
+            <div>
+              <div class="card-badges">
+                <span class="badge badge-cobalt">${p.badge || p.category}</span>
+                ${stockBadge}
+              </div>
+              <div class="card-art">${getMediaHtml(p)}</div>
+              <div class="card-cat">${p.category}</div>
+              <h3 class="card-title">${p.name}</h3>
+              <p class="card-specs">${p.specs}</p>
+              ${variantsHtml ? `<div class="variant-pills">${variantsHtml}</div>` : ""}
+            </div>
+            <div>
+              <div class="price-row">
+                <span class="price-now">${formatINR(p.price)}</span>
+                ${p.mrp > p.price ? `<span class="price-mrp">${formatINR(p.mrp)}</span>` : ""}
+                ${discountPct > 0 ? `<span class="price-off">${discountPct}% OFF</span>` : ""}
+              </div>
+              <div class="emi-note">Direct UPI QR / WhatsApp Booking • 3-Yr Store Care</div>
+              <div class="card-actions">
+                <button class="btn btn-primary" ${p.stock <= 0 ? "disabled" : ""} data-action="add-to-cart" data-id="${p.id}">
+                  ${p.stock <= 0 ? "Out of Stock" : "Add to Cart"}
+                </button>
+                <button class="btn btn-outline-light" style="padding:0 14px;" data-action="quick-view" data-id="${p.id}">Specs</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderStorefront() {
+        renderHero();
+        const prebuilts = Store.products.filter((p) => p.category === "Prebuilt PCs").slice(0, 3);
+        document.getElementById("prebuiltGrid").innerHTML = prebuilts.length
+          ? prebuilts.map(renderProductCard).join("")
+          : `<p style="color:var(--text-dark-muted);grid-column:1/-1;">No prebuilt PCs currently listed in this category.</p>`;
+
+        const categories = ["All", "Prebuilt PCs", "Laptops", "Printers & Scanners", "Components", "CCTV & Security"];
+        document.getElementById("catalogCatPills").innerHTML = categories.map((c) => `
+          <button class="cat-pill ${activeCategory === c ? "active" : ""}" data-action="filter-cat" data-cat="${c}">${c}</button>
+        `).join("");
+
+        let items = [...Store.products];
+        if (activeCategory !== "All") items = items.filter((p) => p.category === activeCategory);
+        if (inStockOnly) items = items.filter((p) => p.stock > 0);
+        if (sortBy === "price-asc") items.sort((a, b) => a.price - b.price);
+        if (sortBy === "price-desc") items.sort((a, b) => b.price - a.price);
+        if (sortBy === "discount") {
+          items.sort((a, b) => ((b.mrp - b.price) / (b.mrp || 1)) - ((a.mrp - a.price) / (a.mrp || 1)));
+        }
+
+        document.getElementById("catalogResultCount").textContent = `Showing ${items.length} product${items.length === 1 ? "" : "s"}`;
+        document.getElementById("catalogGrid").innerHTML = items.length
+          ? items.map(renderProductCard).join("")
+          : `<p style="color:var(--text-dark-muted);grid-column:1/-1;">No products match your current filter.</p>`;
+      }
+
+      function addToCartItem(itemObj) {
+        const existing = cart.find((c) => c.id === itemObj.id && c.variant === itemObj.variant);
+        if (existing) existing.qty += 1;
+        else cart.push({ ...itemObj, qty: 1 });
+        renderCart();
+        showToast(`Added "${itemObj.name}" to cart`);
+      }
+
+      function getCartTotals() {
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        let discount = 0;
+        if (appliedCoupon && subtotal >= appliedCoupon.minOrder) {
+          discount = appliedCoupon.type === "percent" ? Math.round((subtotal * appliedCoupon.value) / 100) : appliedCoupon.value;
+        }
+        const shipping = cart.length === 0 ? 0 : (fulfillment === "delivery" ? 199 : 0);
+        const total = Math.max(0, subtotal - discount + shipping);
+        return { subtotal, discount, shipping, total };
+      }
+
+      function renderCart() {
+        const totalCount = cart.reduce((s, i) => s + i.qty, 0);
+        document.getElementById("headerCartBadge").textContent = totalCount;
+        document.getElementById("bottomCartBadge").textContent = totalCount;
+        document.getElementById("cartItemCountLabel").textContent = `${totalCount} item${totalCount === 1 ? "" : "s"}`;
+
+        const container = document.getElementById("cartItemsContainer");
+        if (!cart.length) {
+          container.innerHTML = `<div style="text-align:center;padding:48px 16px;color:var(--text-light-muted);">Your hardware cart is empty.<br><br><button class="btn btn-cyan" data-action="close-all">Browse Hardware</button></div>`;
+        } else {
+          container.innerHTML = cart.map((item, idx) => `
+            <div class="cart-item">
+              <div>
+                <div style="font-size:11px;color:var(--cyan);font-weight:700;">${item.category} ${item.variant ? "• " + item.variant : ""}</div>
+                <div style="font-weight:700;font-size:14px;margin:2px 0;">${item.name}</div>
+                <div style="font-weight:800;color:#fff;">${formatINR(item.price * item.qty)}</div>
+                <div class="qty-ctrl">
+                  <button data-action="cart-qty" data-idx="${idx}" data-delta="-1">−</button>
+                  <span style="font-size:13px;font-weight:700;">${item.qty}</span>
+                  <button data-action="cart-qty" data-idx="${idx}" data-delta="1">+</button>
+                </div>
+              </div>
+              <button style="color:#FCA5A5;font-size:12px;font-weight:700;align-self:flex-start;" data-action="cart-remove" data-idx="${idx}">Remove</button>
+            </div>
+          `).join("");
+        }
+
+        const { subtotal, discount, shipping, total } = getCartTotals();
+        document.getElementById("cartSubtotalText").textContent = formatINR(subtotal);
+        document.getElementById("cartDiscountText").textContent = `-${formatINR(discount)}`;
+        document.getElementById("cartShippingText").textContent = shipping === 0 ? "FREE" : formatINR(shipping);
+        document.getElementById("cartTotalText").textContent = formatINR(total);
+        document.getElementById("proceedCheckoutBtn").disabled = cart.length === 0;
+        document.getElementById("cartWhatsappFallbackBtn").disabled = cart.length === 0;
+      }
+
+      function triggerWhatsappCartBooking() {
+        if (!cart.length) return;
+        const { total } = getCartTotals();
+        const name = (document.getElementById("custName") && document.getElementById("custName").value.trim()) || "Customer";
+        const address = (document.getElementById("custAddress") && document.getElementById("custAddress").value.trim()) || (fulfillment === "delivery" ? "Guwahati Delivery" : "Paltan Bazaar Store Pickup");
+        const itemsText = cart.map((i) => `• ${i.name} ${i.variant ? "(" + i.variant + ")" : ""} x${i.qty} = ${formatINR(i.price * i.qty)}`).join("%0A");
+        const msg = `Hi%20Techno%20Point%20Guwahati!%20I%20want%20to%20book%20this%20order%20via%20WhatsApp:%0A*Name:*%20${encodeURIComponent(name)}%0A*Fulfillment:*%20${encodeURIComponent(address)}%0A${itemsText}%0A*Total%20Payable:%20${encodeURIComponent(formatINR(total))}*`;
+        window.open(`https://wa.me/${STORE_WHATSAPP}?text=${msg}`, "_blank", "noopener");
+      }
+
+      function showOrderBill(order) {
+        const total = order.total;
+        const discount = order.discount || 0;
+        const shipping = order.shipping || 0;
+        const baseTaxable = Math.round(total / 1.18);
+        const cgst = Math.round((total - baseTaxable) / 2);
+        const sgst = total - baseTaxable - cgst;
+
+        document.getElementById("invoiceContent").innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0F172A;padding-bottom:14px;margin-bottom:16px;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h2 style="font-size:20px;font-weight:800;">TECHNO POINT GUWAHATI</h2>
+              <p style="font-size:12px;color:#475569;">Kejriwal Bhawan, Opp. ICICI Bank, G.S. Road, Paltan Bazaar, Guwahati 781008<br>GSTIN: 18AABFT8921K1Z4 • Ph: +91 94768 52503</p>
+            </div>
+            <div style="text-align:right;">
+              <span style="background:#DCFCE7;color:#166534;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;">${order.status.toUpperCase()} • ${order.method}</span>
+              <div style="font-size:13px;font-weight:800;margin-top:6px;">Bill #${order.id}</div>
+              <div style="font-size:11.5px;color:#475569;">Ref: ${order.paymentRef || "N/A"} (${order.verificationStatus || "Pending"})</div>
+            </div>
+          </div>
+          <div style="font-size:13px;margin-bottom:14px;">
+            <strong>Billed To:</strong> ${order.customer} (${order.phone})<br>
+            <strong>Fulfillment:</strong> ${order.address || "Paltan Bazaar Store Pickup"} ${order.gstin ? `• <strong>Customer GSTIN:</strong> ${order.gstin}` : ""}
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;">
+            <thead><tr style="background:#F1F5F9;"><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:center;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead>
+            <tbody>
+              ${order.lineItems.map((i) => `<tr style="border-bottom:1px solid #E2E8F0;"><td style="padding:8px;">${i.name}</td><td style="padding:8px;text-align:center;">${i.qty}</td><td style="padding:8px;text-align:right;">${formatINR(i.price * i.qty)}</td></tr>`).join("")}
+            </tbody>
+          </table>
+          <div style="text-align:right;font-size:13px;display:grid;gap:4px;margin-bottom:18px;">
+            <div>Taxable Value: <strong>${formatINR(baseTaxable)}</strong></div>
+            <div>CGST (9%): <strong>${formatINR(cgst)}</strong> • SGST (9%): <strong>${formatINR(sgst)}</strong></div>
+            ${discount > 0 ? `<div>Promo Discount: <strong>-${formatINR(discount)}</strong></div>` : ""}
+            <div>Delivery: <strong>${shipping === 0 ? "FREE" : formatINR(shipping)}</strong></div>
+            <div style="font-size:18px;font-weight:800;color:#2563EB;">Grand Total: ${formatINR(total)}</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-outline-light" data-action="close-all">Close</button>
+            <button class="btn btn-cyan" data-action="track-this-order" data-id="${order.id}" data-phone="${order.phone}">Track Order Live</button>
+            <button class="btn btn-primary" onclick="window.print()">Print / Save PDF Bill</button>
+          </div>
+        `;
+        openModal("invoiceModal");
+      }
+
+      function closeAllOverlays() {
+        document.getElementById("globalBackdrop").classList.remove("open");
+        document.querySelectorAll(".drawer, .modal").forEach((el) => el.classList.remove("open"));
+      }
+      function openDrawer(id) { closeAllOverlays(); document.getElementById("globalBackdrop").classList.add("open"); document.getElementById(id).classList.add("open"); }
+      function openModal(id) { closeAllOverlays(); document.getElementById("globalBackdrop").classList.add("open"); document.getElementById(id).classList.add("open"); }
+
+      function renderPayChannel() {
+        const panel = document.getElementById("payChannelDetails");
+        const { total } = getCartTotals();
+        if (payMethod === "UPI") {
+          const upiUri = `upi://pay?pa=${STORE_UPI_ID}&pn=Techno%20Point%20Guwahati&am=${total}&cu=INR`;
+          panel.innerHTML = `
+            <div class="upi-qr-row">
+              <div class="upi-qr-frame">${buildUpiQrSvg(upiUri)}</div>
+              <div style="flex:1;min-width:190px;">
+                <strong style="display:block;font-size:13.5px;">Scan UPI QR or Pay via UPI ID</strong>
+                <div style="font-size:12px;color:var(--text-light-muted);margin:4px 0;">UPI ID: <code style="color:#67E8F9;">${STORE_UPI_ID}</code> • Amount: <strong style="color:#fff;">${formatINR(total)}</strong></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                  <button type="button" class="btn btn-outline-dark" style="min-height:34px;padding:4px 12px;font-size:12px;" data-action="copy-upi">Copy UPI ID</button>
+                  <a href="${upiUri}" class="btn btn-cyan" style="min-height:34px;padding:4px 12px;font-size:12px;">Open UPI App</a>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (payMethod === "Bank Transfer") {
+          panel.innerHTML = `<strong>IMPS / NEFT / RTGS Transfer</strong><p style="color:var(--text-light-muted);margin-top:4px;">A/C Name: <strong>Techno Point Guwahati</strong> • Paltan Bazaar Branch • Transfer <strong>${formatINR(total)}</strong> and paste Bank Reference / UTR ID below.</p>`;
+        } else {
+          panel.innerHTML = `<strong>Pay at Paltan Bazaar Counter</strong><p style="color:var(--text-light-muted);margin-top:4px;">Reserve now and enter a token/receipt code (e.g. <code>TP-CASH-101</code>) or pay at pickup.</p>`;
+        }
+      }
+
+      function renderTrackerOutput(ord, phoneQuery) {
+        const box = document.getElementById("trackerResultBox");
+        if (!ord) {
+          box.innerHTML = `<div class="tracker-card"><span style="color:#FCA5A5;font-weight:700;">Order not found.</span><p style="font-size:12.5px;color:var(--text-light-muted);">Double-check your Order ID (e.g. TP-GHY-1234) and try again.</p></div>`;
+          return;
+        }
+        const cleanOrdPhone = String(ord.phone || "").replace(/\D/g, "").slice(-10);
+        const cleanQueryPhone = String(phoneQuery || "").replace(/\D/g, "").slice(-10);
+        if (cleanQueryPhone && cleanOrdPhone && cleanQueryPhone !== cleanOrdPhone) {
+          box.innerHTML = `<div class="tracker-card"><span style="color:#FCA5A5;font-weight:700;">Mobile number does not match this Order ID.</span></div>`;
+          return;
+        }
+
+        const isRejected = ord.status === "Rejected";
+        const isAccepted = ord.status === "Accepted";
+        const isPaid = ord.verificationStatus === "Payment Confirmed" || ord.verificationStatus === "Verified Reference";
+
+        box.innerHTML = `
+          <div class="tracker-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <strong style="font-size:15px;">${ord.id}</strong>
+              <span class="badge badge-cyan">${ord.status.toUpperCase()}</span>
+            </div>
+            <div style="font-size:12.5px;color:#CBD5E1;">
+              Customer: <strong>${ord.customer}</strong> • Ref: <strong>${ord.paymentRef || "N/A"}</strong> (${ord.verificationStatus || "Pending"})
+            </div>
+            <div style="font-size:12.5px;color:var(--text-light-muted);">
+              Items: ${(ord.lineItems || []).map((i) => `${i.name} ×${i.qty}`).join(", ")}
+            </div>
+            <div style="font-size:15px;font-weight:800;color:var(--cyan);">Total: ${formatINR(ord.total)}</div>
+            <div class="tracker-steps">
+              <div class="t-step done">1. Order Placed</div>
+              <div class="t-step ${isPaid ? "done" : ""}">2. ${ord.verificationStatus || "Ref Check"}</div>
+              <div class="t-step ${isRejected ? "rejected" : (isAccepted ? "done" : "")}">3. ${isRejected ? "Rejected" : (isAccepted ? "Accepted & Ready" : "Awaiting Store")}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function validateReferenceString(raw) {
+        const cleaned = String(raw || "").trim().toUpperCase();
+        const isUtr12 = /^\d{12}$/.test(cleaned);
+        const isCode = /^[A-Z0-9-]{6,24}$/.test(cleaned);
+        return { cleaned, valid: isUtr12 || isCode, isUtr12 };
+      }
+
+      document.addEventListener("click", async (e) => {
+        const trigger = e.target.closest("[data-action]");
+        if (!trigger) return;
+        const action = trigger.dataset.action;
+
+        if (action === "open-mobile-nav") openDrawer("mobileNavDrawer");
+        if (action === "toggle-mobile-search") document.getElementById("mobileSearchBar").classList.toggle("open");
+        if (action === "open-cart") { renderCart(); openDrawer("cartDrawer"); }
+        if (action === "close-all") closeAllOverlays();
+
+        if (action === "open-tracker" || action === "track-this-order") {
+          openModal("trackerModal");
+          const preId = trigger.dataset.id || lastOrderId;
+          const prePhone = trigger.dataset.phone || "";
+          if (preId) document.getElementById("trackOrderIdInput").value = preId;
+          if (prePhone) document.getElementById("trackPhoneInput").value = prePhone;
+        }
+
+        if (action === "track-order-submit") {
+          const oid = document.getElementById("trackOrderIdInput").value.trim().toUpperCase();
+          const ph = document.getElementById("trackPhoneInput").value.trim();
+          if (!oid) {
+            showToast("Enter your Order ID (e.g. TP-GHY-1234)");
+            return;
+          }
+          const localMatch = Store.orders.find((o) => o.id.toUpperCase() === oid);
+          if (localMatch) renderTrackerOutput(localMatch, ph);
+
+          if (window.tpCloud && window.tpCloud.subscribeOrderStatus) {
+            window.tpCloud.subscribeOrderStatus(oid, (cloudOrd) => {
+              if (cloudOrd) renderTrackerOutput(cloudOrd, ph);
+              else if (!localMatch) renderTrackerOutput(null, ph);
+            });
+          } else if (!localMatch) {
+            renderTrackerOutput(null, ph);
+          }
+        }
+
+        if (action === "select-hero-rig") { activeHeroIndex = Number(trigger.dataset.index); renderHero(); }
+        if (action === "add-hero-rig") {
+          const featured = Store.products.filter((p) => p.featured);
+          const rig = (featured.length ? featured : Store.products)[activeHeroIndex];
+          if (rig && rig.stock > 0) addToCartItem({ id: rig.id, name: rig.name, category: rig.category, price: rig.price, variant: (rig.variants && rig.variants[0]) || "" });
+        }
+
+        if (action === "toggle-compat-lock") {
+          compatLock = !compatLock;
+          const btn = document.getElementById("compatLockBtn");
+          btn.classList.toggle("off", !compatLock);
+          btn.innerHTML = `<span>● Smart Compatibility Lock: ${compatLock ? "ON" : "OFF"}</span>`;
+          renderBuilder();
+        }
+        if (action === "dismiss-sync") document.getElementById("syncBanner").classList.remove("visible");
+        if (action === "add-custom-rig") {
+          const total = STAGE_META.reduce((sum, st) => sum + selectedBuild[st.key].price, 0);
+          const summary = `${selectedBuild.cpu.name.split("(")[0].trim()} • ${selectedBuild.gpu.name.split(" ").slice(2, 5).join(" ")} • ${selectedBuild.ram.name.split(" ")[2]}`;
+          addToCartItem({ id: "custom-" + Date.now(), name: "Custom Studio Rig (" + selectedBuild.cpu.socket + ")", category: "Custom PC Build", price: total, variant: summary });
+        }
+        if (action === "whatsapp-quote") {
+          const total = STAGE_META.reduce((sum, st) => sum + selectedBuild[st.key].price, 0);
+          const lines = STAGE_META.map((st) => `• ${st.label}: ${selectedBuild[st.key].name} (${formatINR(selectedBuild[st.key].price)})`).join("%0A");
+          window.open(`https://wa.me/${STORE_WHATSAPP}?text=Hi%20Techno%20Point%20Guwahati!%20Custom%20PC%20Quote:%0A${lines}%0A*Total:%20${formatINR(total)}*`, "_blank", "noopener");
+        }
+        if (action === "whatsapp-cart-booking") triggerWhatsappCartBooking();
+
+        if (action === "filter-cat") { activeCategory = trigger.dataset.cat; renderStorefront(); }
+        if (action === "pick-variant") { selectedVariants[trigger.dataset.id] = trigger.dataset.variant; renderStorefront(); }
+        if (action === "add-to-cart") {
+          const prod = Store.products.find((p) => p.id === trigger.dataset.id);
+          if (prod && prod.stock > 0) {
+            const variant = selectedVariants[prod.id] || (prod.variants && prod.variants[0]) || "";
+            addToCartItem({ id: prod.id, name: prod.name, category: prod.category, price: prod.price, variant });
+          }
+        }
+        if (action === "quick-view") {
+          const prod = Store.products.find((p) => p.id === trigger.dataset.id);
+          if (prod) {
+            document.getElementById("qvTitle").textContent = prod.name;
+            document.getElementById("qvBody").innerHTML = `
+              <div class="card-art" style="height:180px;">${getMediaHtml(prod)}</div>
+              <p style="color:#CBD5E1;margin-bottom:14px;">${prod.specs}</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:22px;color:var(--cyan);">${formatINR(prod.price)}</strong>
+                <button class="btn btn-primary" ${prod.stock <= 0 ? "disabled" : ""} data-action="add-to-cart" data-id="${prod.id}">Add to Cart</button>
+              </div>
+            `;
+            openModal("quickViewModal");
+          }
+        }
+
+        if (action === "cart-qty") {
+          const idx = Number(trigger.dataset.idx);
+          if (cart[idx]) {
+            cart[idx].qty += Number(trigger.dataset.delta);
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            renderCart();
+          }
+        }
+        if (action === "cart-remove") { cart.splice(Number(trigger.dataset.idx), 1); renderCart(); }
+        if (action === "set-fulfillment") {
+          fulfillment = trigger.dataset.mode;
+          document.getElementById("fulfillPickupBtn").classList.toggle("active", fulfillment === "pickup");
+          document.getElementById("fulfillDeliveryBtn").classList.toggle("active", fulfillment === "delivery");
+          renderCart();
+        }
+        if (action === "apply-coupon") {
+          const code = document.getElementById("couponInput").value.trim().toUpperCase();
+          const found = COUPONS.find((c) => c.code === code);
+          if (!found) showToast("Invalid coupon code");
+          else { appliedCoupon = found; renderCart(); showToast(`Coupon ${found.code} applied!`); }
+        }
+
+        if (action === "open-checkout") {
+          const { total } = getCartTotals();
+          verifiedRefCode = "";
+          document.getElementById("payModalAmount").textContent = formatINR(total);
+          document.getElementById("paymentRefInput").value = "";
+          document.getElementById("paymentVerifyFeedback").className = "verify-status-warn";
+          document.getElementById("paymentVerifyFeedback").textContent = "Enter your UTR / Bank Reference ID and click Verify Reference before submitting.";
+          renderPayChannel();
+          openModal("checkoutModal");
+        }
+        if (action === "set-pay-method") {
+          payMethod = trigger.dataset.method;
+          document.querySelectorAll("#checkoutModal .pay-tab").forEach((b) => b.classList.toggle("active", b.dataset.method === payMethod));
+          renderPayChannel();
+        }
+        if (action === "copy-upi") {
+          try { await navigator.clipboard.writeText(STORE_UPI_ID); } catch (err) {}
+          showToast(`Copied UPI ID: ${STORE_UPI_ID}`);
+        }
+        if (action === "verify-payment-ref") {
+          const rawVal = document.getElementById("paymentRefInput").value;
+          const res = validateReferenceString(rawVal);
+          const fb = document.getElementById("paymentVerifyFeedback");
+          if (!res.valid) {
+            verifiedRefCode = "";
+            fb.className = "verify-status-warn";
+            fb.textContent = "Invalid reference format. Enter a 12-digit UPI UTR or a 6–24 character Bank/Receipt ID.";
+            showToast("Check Payment Reference format");
+            return;
+          }
+          verifiedRefCode = res.cleaned;
+          fb.className = "verify-status-ok";
+          fb.textContent = `✓ Reference ${res.cleaned} checked (${res.isUtr12 ? "12-digit UTR format" : "Receipt/Bank ID format"}). Ready to submit for admin confirmation.`;
+          showToast("Payment reference verified");
+        }
+        if (action === "complete-payment") {
+          const name = document.getElementById("custName").value.trim() || "Walk-In Customer";
+          const phone = document.getElementById("custPhone").value.trim() || "+91 94768 52503";
+          const address = document.getElementById("custAddress").value.trim() || "Paltan Bazaar Store Pickup";
+          const gstin = document.getElementById("custGstin").value.trim();
+          const rawRef = document.getElementById("paymentRefInput").value;
+          const check = validateReferenceString(rawRef);
+
+          if (!check.valid) {
+            showToast("Please enter & verify a valid Payment Reference / UTR ID");
+            return;
+          }
+
+          const isVerified = verifiedRefCode === check.cleaned;
+          const payBtn = document.getElementById("completePayBtn");
+          payBtn.disabled = true;
+          payBtn.textContent = "Saving Order & Updating Stock...";
+
+          const { discount, shipping, total } = getCartTotals();
+          const orderId = "TP-GHY-" + Math.floor(1000 + Math.random() * 9000);
+          lastOrderId = orderId;
+
+          cart.forEach((cItem) => {
+            const p = Store.products.find((prod) => prod.id === cItem.id);
+            if (p) p.stock = Math.max(0, p.stock - cItem.qty);
+          });
+
+          const newOrder = {
+            id: orderId,
+            paymentRef: check.cleaned,
+            verificationStatus: isVerified ? "Verified Reference" : "Submitted Reference",
+            date: new Date().toISOString().slice(0, 10),
+            createdAt: Date.now(),
+            customer: name,
+            phone,
+            address,
+            gstin,
+            lineItems: cart.map((i) => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
+            discount,
+            shipping,
+            total,
+            method: payMethod,
+            status: "New Order"
+          };
+
+          Store.orders.unshift(newOrder);
+          saveState();
+
+          if (window.tpCloud && window.tpCloud.saveOrderAndDeductStock) {
+            try { await window.tpCloud.saveOrderAndDeductStock(newOrder); } catch (err) {}
+          }
+
+          payBtn.disabled = false;
+          payBtn.textContent = "Submit Verified Order & Print GST Bill";
+
+          renderStorefront();
+          cart = [];
+          appliedCoupon = null;
+          verifiedRefCode = "";
+          renderCart();
+          showOrderBill(newOrder);
+        }
+      });
+
+      document.getElementById("desktopSearchInput").addEventListener("input", (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        const dropdownEl = document.getElementById("desktopSearchDropdown");
+        if (!q) { dropdownEl.classList.remove("open"); return; }
+        const matches = Store.products.filter((p) => p.name.toLowerCase().includes(q) || p.specs.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+        dropdownEl.innerHTML = matches.length
+          ? matches.slice(0, 5).map((m) => `
+              <div class="search-item">
+                <div>
+                  <div style="font-size:13px;font-weight:700;">${m.name}</div>
+                  <div style="font-size:11px;color:var(--cyan);">${formatINR(m.price)} • ${m.stock > 0 ? "In Stock" : "Sold Out"}</div>
+                </div>
+                <button class="btn btn-primary" style="padding:5px 10px;min-height:32px;font-size:12px;" data-action="add-to-cart" data-id="${m.id}">Add</button>
+              </div>
+            `).join("")
+          : `<div style="padding:10px;font-size:12.5px;color:var(--text-light-muted);">No matching hardware found.</div>`;
+        dropdownEl.classList.add("open");
+      });
+
+      document.getElementById("mobileSearchInput").addEventListener("input", (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        const filtered = q ? Store.products.filter((p) => p.name.toLowerCase().includes(q) || p.specs.toLowerCase().includes(q)) : Store.products;
+        document.getElementById("catalogGrid").innerHTML = filtered.map(renderProductCard).join("");
+      });
+      document.getElementById("catalogSortSelect").addEventListener("change", (e) => { sortBy = e.target.value; renderStorefront(); });
+      document.getElementById("inStockOnlyToggle").addEventListener("change", (e) => { inStockOnly = e.target.checked; renderStorefront(); });
+
+      renderStorefront();
+      renderBuilder();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
