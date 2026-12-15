@@ -325,7 +325,7 @@
       border-radius: 10px; padding: 12px;
     }
     .upi-qr-frame {
-      width: 124px; height: 124px; background: #FFFFFF; border-radius: 8px; padding: 6px;
+      width: 140px; height: 140px; background: #FFFFFF; border-radius: 8px; padding: 6px;
       display: grid; place-items: center; flex-shrink: 0;
     }
     .verify-status-ok { color: #6EE7B7; font-weight: 700; font-size: 12px; }
@@ -938,11 +938,11 @@
     })();
   </script>
 
-  <!-- Storefront, Global Dropdown Builder, UPI QR & Live Order Tracker -->
+  <!-- Storefront, Global Dropdown Builder, Real ISO-18004 UPI QR & Live Order Tracker -->
   <script>
     (function () {
       const STORAGE_KEY = "technopoint_ghy_orders_v2";
-      const STORE_UPI_ID = "technopointghy@okicici";
+      const STORE_UPI_ID = "Vyapar.173921633569@hdfcbank";
       const STORE_WHATSAPP = "919476852503";
 
       const SVG_ART = {
@@ -1126,40 +1126,237 @@
         window.__toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
       }
 
-      function buildUpiQrSvg(upiUri) {
-        const size = 25;
-        let hash = 2166136261;
-        for (let i = 0; i < upiUri.length; i++) {
-          hash ^= upiUri.charCodeAt(i);
-          hash = Math.imul(hash, 16777619);
+      // Real ISO-18004 QR Code Generator (Byte Mode, EC Level L, Versions 1-8)
+      function buildUpiQrSvg(text) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        const VERSIONS = [
+          null,
+          { ver: 1, total: 26, data: 19, ec: 7 },
+          { ver: 2, total: 44, data: 34, ec: 10 },
+          { ver: 3, total: 70, data: 55, ec: 15 },
+          { ver: 4, total: 100, data: 80, ec: 20 },
+          { ver: 5, total: 134, data: 108, ec: 26 },
+          { ver: 6, total: 172, data: 136, ec: 18, blocks: 2 },
+          { ver: 7, total: 196, data: 156, ec: 20, blocks: 2 },
+          { ver: 8, total: 242, data: 194, ec: 24, blocks: 2 }
+        ];
+        let vInfo = VERSIONS.find((v) => v && v.data >= bytes.length + 2);
+        if (!vInfo) vInfo = VERSIONS[8];
+
+        const ver = vInfo.ver;
+        const size = ver * 4 + 17;
+        const blocks = vInfo.blocks || 1;
+        const ecPerBlock = vInfo.ec;
+        const dataCap = vInfo.data;
+
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+        };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, 8);
+        bytes.slice(0, dataCap - 2).forEach((b) => pushBits(b, 8));
+        pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataBytes = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let b = 0; b < 8; b++) byte = (byte << 1) | bits[i + b];
+          dataBytes.push(byte);
         }
-        const isFinder = (r, c) =>
-          (r < 7 && c < 7) ||
-          (r < 7 && c >= size - 7) ||
-          (r >= size - 7 && c < 7);
+        const pads = [0xec, 0x11];
+        let pIdx = 0;
+        while (dataBytes.length < dataCap) {
+          dataBytes.push(pads[pIdx % 2]);
+          pIdx++;
+        }
+
+        const EXP = new Uint8Array(512);
+        const LOG = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          EXP[i] = x;
+          LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+        const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]]);
+
+        const rsGenerator = (deg) => {
+          let poly = [1];
+          for (let i = 0; i < deg; i++) {
+            const next = new Array(poly.length + 1).fill(0);
+            for (let j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], EXP[i]);
+            }
+            poly = next;
+          }
+          return poly;
+        };
+
+        const rsRemainder = (data, deg) => {
+          const gen = rsGenerator(deg);
+          const res = new Array(deg).fill(0);
+          for (let i = 0; i < data.length; i++) {
+            const factor = data[i] ^ res.shift();
+            res.push(0);
+            for (let j = 0; j < deg; j++) res[j] ^= gfMul(gen[j + 1], factor);
+          }
+          return res;
+        };
+
+        const blockLen = Math.floor(dataCap / blocks);
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+        for (let b = 0; b < blocks; b++) {
+          const len = blockLen + (b >= blocks - (dataCap % blocks) ? 1 : 0);
+          const slice = dataBytes.slice(offset, offset + len);
+          offset += len;
+          dataBlocks.push(slice);
+          ecBlocks.push(rsRemainder(slice, ecPerBlock));
+        }
+
+        const finalCodewords = [];
+        const maxDataLen = Math.max(...dataBlocks.map((b) => b.length));
+        for (let i = 0; i < maxDataLen; i++) {
+          for (let b = 0; b < blocks; b++) {
+            if (i < dataBlocks[b].length) finalCodewords.push(dataBlocks[b][i]);
+          }
+        }
+        for (let i = 0; i < ecPerBlock; i++) {
+          for (let b = 0; b < blocks; b++) finalCodewords.push(ecBlocks[b][i]);
+        }
+
+        const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+
+        const setMod = (r, c, val) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            grid[r][c] = val ? 1 : 0;
+            isFunc[r][c] = 1;
+          }
+        };
+
+        const drawFinder = (r0, c0) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              const inCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              setMod(r0 + r, c0 + c, inOuter && (onBorder || inCore) ? 1 : 0);
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        const ALIGN_POS = {
+          2: [6, 18],
+          3: [6, 22],
+          4: [6, 26],
+          5: [6, 30],
+          6: [6, 34],
+          7: [6, 22, 38],
+          8: [6, 24, 42]
+        };
+        if (ALIGN_POS[ver]) {
+          const pts = ALIGN_POS[ver];
+          for (const r of pts) {
+            for (const c of pts) {
+              if (isFunc[r][c]) continue;
+              for (let dr = -2; dr <= 2; dr++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                  const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                  setMod(r + dr, c + dc, dark ? 1 : 0);
+                }
+              }
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          if (!isFunc[6][i]) setMod(6, i, i % 2 === 0 ? 1 : 0);
+          if (!isFunc[i][6]) setMod(i, 6, i % 2 === 0 ? 1 : 0);
+        }
+        setMod(size - 8, 8, 1);
+
+        for (let i = 0; i < 9; i++) {
+          if (!isFunc[8][i]) isFunc[8][i] = 1;
+          if (!isFunc[i][8]) isFunc[i][8] = 1;
+        }
+        for (let i = 0; i < 8; i++) {
+          isFunc[8][size - 1 - i] = 1;
+          isFunc[size - 1 - i][8] = 1;
+        }
+        if (ver >= 7) {
+          for (let i = 0; i < 6; i++) {
+            for (let j = 0; j < 3; j++) {
+              isFunc[i][size - 11 + j] = 1;
+              isFunc[size - 11 + j][i] = 1;
+            }
+          }
+        }
+
+        const allBits = [];
+        finalCodewords.forEach((cw) => {
+          for (let i = 7; i >= 0; i--) allBits.push((cw >>> i) & 1);
+        });
+
+        let bitIdx = 0;
+        let up = true;
+        for (let col = size - 1; col >= 1; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < size; step++) {
+            const r = up ? size - 1 - step : step;
+            for (let dc = 0; dc < 2; dc++) {
+              const c = col - dc;
+              if (!isFunc[r][c]) {
+                const rawBit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                const mask = (r + c) % 2 === 0 ? 1 : 0;
+                grid[r][c] = rawBit ^ mask;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        const fmtBits = 0x77c4;
+        for (let i = 0; i <= 5; i++) grid[8][i] = (fmtBits >>> (14 - i)) & 1;
+        grid[8][7] = (fmtBits >>> 8) & 1;
+        grid[8][8] = (fmtBits >>> 7) & 1;
+        grid[7][8] = (fmtBits >>> 6) & 1;
+        for (let i = 9; i < 15; i++) grid[14 - i][8] = (fmtBits >>> (14 - i)) & 1;
+        for (let i = 0; i < 8; i++) grid[8][size - 1 - i] = (fmtBits >>> i) & 1;
+        for (let i = 0; i < 7; i++) grid[size - 7 + i][8] = (fmtBits >>> (14 - i)) & 1;
+
+        const VER_BITS = { 7: 0x07c94, 8: 0x085bc };
+        if (VER_BITS[ver]) {
+          const vb = VER_BITS[ver];
+          for (let i = 0; i < 18; i++) {
+            const bit = (vb >>> i) & 1;
+            const r = Math.floor(i / 3);
+            const c = size - 11 + (i % 3);
+            grid[r][c] = bit;
+            grid[c][r] = bit;
+          }
+        }
 
         let rects = "";
         for (let r = 0; r < size; r++) {
           for (let c = 0; c < size; c++) {
-            if (isFinder(r, c)) continue;
-            const charCode = upiUri.charCodeAt((r * size + c) % upiUri.length);
-            const bit = ((hash >>> ((r + c) % 24)) ^ (charCode * (r + 3) + c * 7)) & 1;
-            if (bit) {
+            if (grid[r][c] === 1) {
               rects += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#0F172A"/>`;
             }
           }
         }
-        const finder = (x, y) => `
-          <rect x="${x}" y="${y}" width="7" height="7" fill="#0F172A"/>
-          <rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#FFFFFF"/>
-          <rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#2563EB"/>
-        `;
         return `
-          <svg viewBox="0 0 ${size + 4} ${size + 4}" width="112" height="112" shape-rendering="crispEdges">
+          <svg viewBox="0 0 ${size + 4} ${size + 4}" width="128" height="128" shape-rendering="crispEdges">
             <rect width="${size + 4}" height="${size + 4}" fill="#FFFFFF"/>
-            ${finder(2, 2)}
-            ${finder(size - 5, 2)}
-            ${finder(2, size - 5)}
             ${rects}
           </svg>
         `;
@@ -1535,7 +1732,7 @@
         const panel = document.getElementById("payChannelDetails");
         const { total } = getCartTotals();
         if (payMethod === "UPI") {
-          const upiUri = `upi://pay?pa=${STORE_UPI_ID}&pn=Techno%20Point%20Guwahati&am=${total}&cu=INR`;
+          const upiUri = `upi://pay?pa=${STORE_UPI_ID}&pn=TECHNO%20POINT&am=${total}&cu=INR`;
           panel.innerHTML = `
             <div class="upi-qr-row">
               <div class="upi-qr-frame">${buildUpiQrSvg(upiUri)}</div>
