@@ -311,13 +311,10 @@
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-light-muted); margin-bottom: 5px; }
     .field input { width: 100%; min-height: 42px; background: var(--obsidian); border: 1px solid var(--border-dark); border-radius: 9px; color: #FFFFFF; padding: 8px 12px; font-size: 14px; }
-    .pay-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
-    .pay-tab { padding: 10px 8px; border-radius: 9px; background: var(--obsidian); border: 1px solid var(--border-dark); color: var(--text-light-muted); font-size: 12px; font-weight: 700; }
-    .pay-tab.active { border-color: var(--cobalt); background: rgba(37, 99, 235, 0.2); color: #FFFFFF; }
 
     .verify-box {
       background: var(--obsidian); border: 1px solid var(--border-dark); border-radius: 12px;
-      padding: 14px; margin-bottom: 16px; font-size: 13px; display: grid; gap: 12px;
+      padding: 14px; margin: 14px 0 16px; font-size: 13px; display: grid; gap: 12px;
     }
     .upi-qr-row {
       display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
@@ -374,7 +371,6 @@
       body { padding-bottom: 76px; }
       .mobile-bottom-bar { display: grid; }
       .prebuilt-grid, .catalog-grid, .security-grid, .form-grid, .tracker-steps { grid-template-columns: 1fr; }
-      .pay-tabs { grid-template-columns: 1fr; }
       .hero-rig-meta { flex-direction: column; align-items: flex-start; }
     }
     @media print {
@@ -387,7 +383,7 @@
 <body>
   <div class="announcement-bar">
     <span class="live-pill"><span class="live-dot"></span> Paltan Bazaar Flagship</span>
-    <span>Same-Day Guwahati Delivery &amp; Direct UPI / WhatsApp Booking on RTX 5090 / 4080 Super Rigs</span>
+    <span>Flat ₹200 Shipping on Every Order • Direct UPI &amp; WhatsApp Booking on RTX 5090 / 4080 Super Rigs</span>
   </div>
 
   <header class="site-header">
@@ -462,7 +458,7 @@
         <div class="hero-stats">
           <div class="hero-stat"><strong>48-Hr</strong><span>Thermal Burn-In Test</span></div>
           <div class="hero-stat"><strong>100%</strong><span>Socket &amp; TDP Verified</span></div>
-          <div class="hero-stat"><strong>Same-Day</strong><span>Guwahati Express</span></div>
+          <div class="hero-stat"><strong>₹200</strong><span>Flat Order Shipping</span></div>
         </div>
       </div>
 
@@ -598,10 +594,10 @@
       </div>
 
       <div class="security-grid">
-        <div class="sec-card"><span class="badge badge-cyan">UTR VERIFIED</span><h3>Direct UPI QR &amp; Bank Gateway</h3><p>Scan dynamic UPI QR or pay via IMPS/NEFT and verify your payment reference ID directly on your order.</p></div>
+        <div class="sec-card"><span class="badge badge-cyan">UPI ONLY</span><h3>Direct UPI QR &amp; UTR Check</h3><p>Scan the UPI QR code or pay directly to our HDFC Vyapar UPI ID and verify your 12-digit UTR reference.</p></div>
         <div class="sec-card"><span class="badge badge-cobalt">GST VERIFIED</span><h3>Instant Input-Tax Invoices</h3><p>Automated GSTIN-compliant tax invoices with serial-number hardware tracking for corporate and individual buyers.</p></div>
         <div class="sec-card"><span class="badge badge-cyan">SEALED OEM</span><h3>100% Genuine Brand Warranty</h3><p>Authorized Assam channel stock from NVIDIA, AMD, Intel, ASUS, MSI, HP, Canon &amp; Hikvision.</p></div>
-        <div class="sec-card"><span class="badge badge-cobalt">LOCAL LAB</span><h3>Guwahati On-Site &amp; Bench Care</h3><p>Dedicated diagnostic &amp; CCTV deployment engineers in Paltan Bazaar for rapid replacement support.</p></div>
+        <div class="sec-card"><span class="badge badge-cobalt">FLAT ₹200</span><h3>Simple Order Shipping</h3><p>Flat ₹200 shipping on every order with live order tracking and rapid Paltan Bazaar support.</p></div>
       </div>
 
       <div class="showroom-card" id="showroom">
@@ -683,11 +679,6 @@
     <div class="drawer-body" id="cartItemsContainer"></div>
 
     <div class="drawer-foot">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-        <button class="pay-tab active" id="fulfillPickupBtn" data-action="set-fulfillment" data-mode="pickup">Store Pickup (Free)</button>
-        <button class="pay-tab" id="fulfillDeliveryBtn" data-action="set-fulfillment" data-mode="delivery">Guwahati Express (₹199)</button>
-      </div>
-
       <div style="display:flex;gap:8px;margin-bottom:12px;">
         <input type="text" id="couponInput" placeholder="Promo: TECHNO1000 / GUWAHATI500" style="flex:1;height:40px;background:var(--slate);border:1px solid var(--border-dark);border-radius:8px;padding:0 10px;color:#fff;font-size:13px;" />
         <button class="btn btn-outline-dark" style="padding:0 14px;min-height:40px;" data-action="apply-coupon">Apply</button>
@@ -696,12 +687,12 @@
       <div style="display:grid;gap:4px;font-size:13px;margin-bottom:12px;">
         <div style="display:flex;justify-content:space-between;color:var(--text-light-muted);"><span>Subtotal</span><span id="cartSubtotalText">₹0</span></div>
         <div style="display:flex;justify-content:space-between;color:#6EE7B7;"><span>Promo Savings</span><span id="cartDiscountText">-₹0</span></div>
-        <div style="display:flex;justify-content:space-between;color:var(--text-light-muted);"><span>Fulfillment</span><span id="cartShippingText">FREE</span></div>
+        <div style="display:flex;justify-content:space-between;color:var(--text-light-muted);"><span>Shipping (Flat)</span><span id="cartShippingText">₹0</span></div>
         <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding-top:6px;border-top:1px solid var(--border-dark);"><span>Total Payable</span><span id="cartTotalText">₹0</span></div>
       </div>
 
       <div style="display:grid;gap:8px;">
-        <button class="btn btn-primary" style="width:100%;" id="proceedCheckoutBtn" data-action="open-checkout">Proceed to Direct Checkout</button>
+        <button class="btn btn-primary" style="width:100%;" id="proceedCheckoutBtn" data-action="open-checkout">Proceed to UPI Checkout</button>
         <button class="btn btn-wa" style="width:100%;" id="cartWhatsappFallbackBtn" data-action="whatsapp-cart-booking">Book Directly on WhatsApp (Fallback)</button>
       </div>
     </div>
@@ -744,16 +735,16 @@
     </div>
   </div>
 
-  <!-- Techno Point Direct Payment, UPI QR & Reference Verification Modal -->
+  <!-- UPI-Only Checkout, QR & UTR Reference Verification Modal -->
   <div class="modal" id="checkoutModal">
     <div class="modal-dialog">
       <div style="background:linear-gradient(135deg,#0B132B,#1E3A8A);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.12);">
         <div>
-          <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#93C5FD;font-weight:700;">Techno Point Direct Gateway</div>
-          <strong style="font-size:17px;">UPI QR, Reference Verification &amp; Booking</strong>
+          <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#93C5FD;font-weight:700;">UPI Payment Only • Flat ₹200 Shipping</div>
+          <strong style="font-size:17px;">Techno Point UPI Checkout</strong>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:11px;color:#CBD5E1;">Payable Amount</div>
+          <div style="font-size:11px;color:#CBD5E1;">Payable Amount (Incl. ₹200 Shipping)</div>
           <strong style="font-size:20px;color:#22D3EE;" id="payModalAmount">₹0</strong>
         </div>
       </div>
@@ -762,35 +753,28 @@
         <div class="form-grid" style="margin-bottom:14px;">
           <div class="field"><label>Customer Full Name *</label><input type="text" id="custName" placeholder="e.g. Rohan Sharma" /></div>
           <div class="field"><label>Mobile Number (WhatsApp) *</label><input type="tel" id="custPhone" placeholder="+91 98640 XXXXX" /></div>
-          <div class="field"><label>Guwahati Delivery Address / Area</label><input type="text" id="custAddress" placeholder="Zoo Road / Beltola / Paltan Bazaar Pickup" /></div>
+          <div class="field"><label>Delivery Address *</label><input type="text" id="custAddress" placeholder="Full Guwahati / Assam Delivery Address" /></div>
           <div class="field"><label>GSTIN (Optional for Tax Credit)</label><input type="text" id="custGstin" placeholder="18AABCT1234F1Z5" /></div>
-        </div>
-
-        <div style="font-size:12px;font-weight:700;color:var(--text-light-muted);">Select Payment Channel</div>
-        <div class="pay-tabs">
-          <button class="pay-tab active" data-action="set-pay-method" data-method="UPI">UPI / Scan QR</button>
-          <button class="pay-tab" data-action="set-pay-method" data-method="Bank Transfer">IMPS / NEFT</button>
-          <button class="pay-tab" data-action="set-pay-method" data-method="Showroom">Showroom Pay</button>
         </div>
 
         <div class="verify-box">
           <div id="payChannelDetails"></div>
           <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
             <div class="field" style="flex:1;min-width:200px;">
-              <label>Payment Reference / UTR / Receipt ID *</label>
-              <input type="text" id="paymentRefInput" placeholder="e.g. 534819204112 or TP-REF-1029" />
+              <label>UPI UTR / Transaction Reference ID *</label>
+              <input type="text" id="paymentRefInput" placeholder="e.g. 534819204112" />
             </div>
             <button class="btn btn-cyan" style="min-height:42px;padding:0 16px;" data-action="verify-payment-ref">Verify Reference</button>
           </div>
-          <div id="paymentVerifyFeedback" class="verify-status-warn">Enter your UTR / Bank Reference ID and click Verify Reference before submitting.</div>
+          <div id="paymentVerifyFeedback" class="verify-status-warn">Pay via UPI above, enter your 12-digit UTR / reference ID, and click Verify Reference before submitting.</div>
         </div>
 
         <div style="display:grid;gap:10px;">
           <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-outline-dark" data-action="close-all">Cancel</button>
-            <button class="btn btn-primary" style="flex:1;" id="completePayBtn" data-action="complete-payment">Submit Verified Order &amp; Print GST Bill</button>
+            <button class="btn btn-primary" style="flex:1;" id="completePayBtn" data-action="complete-payment">Submit Verified UPI Order &amp; Print GST Bill</button>
           </div>
-          <button class="btn btn-wa" style="width:100%;" data-action="whatsapp-cart-booking">Prefer Offline Confirmation? Book via WhatsApp Instead</button>
+          <button class="btn btn-wa" style="width:100%;" data-action="whatsapp-cart-booking">Need Help? Book on WhatsApp Instead</button>
         </div>
       </div>
     </div>
@@ -944,6 +928,7 @@
       const STORAGE_KEY = "technopoint_ghy_orders_v2";
       const STORE_UPI_ID = "Vyapar.173921633569@hdfcbank";
       const STORE_WHATSAPP = "919476852503";
+      const FLAT_SHIPPING_INR = 200;
 
       const SVG_ART = {
         rigWhite: `<svg viewBox="0 0 220 180" width="190" height="155"><rect x="48" y="14" width="124" height="152" rx="14" fill="#F8FAFC" stroke="#38BDF8" stroke-width="2.5"/><rect x="60" y="26" width="76" height="122" rx="8" fill="#0F172A"/><circle cx="152" cy="48" r="11" fill="none" stroke="#06B6D4" stroke-width="3"/><circle cx="152" cy="84" r="11" fill="none" stroke="#3B82F6" stroke-width="3"/><circle cx="152" cy="120" r="11" fill="none" stroke="#06B6D4" stroke-width="3"/><rect x="70" y="42" width="54" height="16" rx="4" fill="#1E293B" stroke="#38BDF8"/><rect x="70" y="76" width="56" height="14" rx="4" fill="#2563EB"/><circle cx="96" cy="50" r="5" fill="#22D3EE"/></svg>`,
@@ -1093,9 +1078,8 @@
       let inStockOnly = false;
       let selectedVariants = {};
       let cart = [];
-      let fulfillment = "pickup";
       let appliedCoupon = null;
-      let payMethod = "UPI";
+      const payMethod = "UPI";
       let verifiedRefCode = "";
       let lastOrderId = "";
 
@@ -1571,7 +1555,7 @@
                 ${p.mrp > p.price ? `<span class="price-mrp">${formatINR(p.mrp)}</span>` : ""}
                 ${discountPct > 0 ? `<span class="price-off">${discountPct}% OFF</span>` : ""}
               </div>
-              <div class="emi-note">Direct UPI QR / WhatsApp Booking • 3-Yr Store Care</div>
+              <div class="emi-note">UPI Only • Flat ₹200 Shipping • 3-Yr Store Care</div>
               <div class="card-actions">
                 <button class="btn btn-primary" ${p.stock <= 0 ? "disabled" : ""} data-action="add-to-cart" data-id="${p.id}">
                   ${p.stock <= 0 ? "Out of Stock" : "Add to Cart"}
@@ -1624,7 +1608,7 @@
         if (appliedCoupon && subtotal >= appliedCoupon.minOrder) {
           discount = appliedCoupon.type === "percent" ? Math.round((subtotal * appliedCoupon.value) / 100) : appliedCoupon.value;
         }
-        const shipping = cart.length === 0 ? 0 : (fulfillment === "delivery" ? 199 : 0);
+        const shipping = cart.length === 0 ? 0 : FLAT_SHIPPING_INR;
         const total = Math.max(0, subtotal - discount + shipping);
         return { subtotal, discount, shipping, total };
       }
@@ -1659,7 +1643,7 @@
         const { subtotal, discount, shipping, total } = getCartTotals();
         document.getElementById("cartSubtotalText").textContent = formatINR(subtotal);
         document.getElementById("cartDiscountText").textContent = `-${formatINR(discount)}`;
-        document.getElementById("cartShippingText").textContent = shipping === 0 ? "FREE" : formatINR(shipping);
+        document.getElementById("cartShippingText").textContent = shipping === 0 ? "₹0" : formatINR(shipping);
         document.getElementById("cartTotalText").textContent = formatINR(total);
         document.getElementById("proceedCheckoutBtn").disabled = cart.length === 0;
         document.getElementById("cartWhatsappFallbackBtn").disabled = cart.length === 0;
@@ -1667,18 +1651,18 @@
 
       function triggerWhatsappCartBooking() {
         if (!cart.length) return;
-        const { total } = getCartTotals();
+        const { total, shipping } = getCartTotals();
         const name = (document.getElementById("custName") && document.getElementById("custName").value.trim()) || "Customer";
-        const address = (document.getElementById("custAddress") && document.getElementById("custAddress").value.trim()) || (fulfillment === "delivery" ? "Guwahati Delivery" : "Paltan Bazaar Store Pickup");
+        const address = (document.getElementById("custAddress") && document.getElementById("custAddress").value.trim()) || "Guwahati / Assam";
         const itemsText = cart.map((i) => `• ${i.name} ${i.variant ? "(" + i.variant + ")" : ""} x${i.qty} = ${formatINR(i.price * i.qty)}`).join("%0A");
-        const msg = `Hi%20Techno%20Point%20Guwahati!%20I%20want%20to%20book%20this%20order%20via%20WhatsApp:%0A*Name:*%20${encodeURIComponent(name)}%0A*Fulfillment:*%20${encodeURIComponent(address)}%0A${itemsText}%0A*Total%20Payable:%20${encodeURIComponent(formatINR(total))}*`;
+        const msg = `Hi%20Techno%20Point%20Guwahati!%20I%20want%20to%20book%20this%20order%20via%20UPI:%0A*Name:*%20${encodeURIComponent(name)}%0A*Address:*%20${encodeURIComponent(address)}%0A${itemsText}%0A*Shipping:*%20${encodeURIComponent(formatINR(shipping))}%0A*Total%20Payable:%20${encodeURIComponent(formatINR(total))}*`;
         window.open(`https://wa.me/${STORE_WHATSAPP}?text=${msg}`, "_blank", "noopener");
       }
 
       function showOrderBill(order) {
         const total = order.total;
         const discount = order.discount || 0;
-        const shipping = order.shipping || 0;
+        const shipping = order.shipping ?? FLAT_SHIPPING_INR;
         const baseTaxable = Math.round(total / 1.18);
         const cgst = Math.round((total - baseTaxable) / 2);
         const sgst = total - baseTaxable - cgst;
@@ -1692,12 +1676,12 @@
             <div style="text-align:right;">
               <span style="background:#DCFCE7;color:#166534;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;">${order.status.toUpperCase()} • ${order.method}</span>
               <div style="font-size:13px;font-weight:800;margin-top:6px;">Bill #${order.id}</div>
-              <div style="font-size:11.5px;color:#475569;">Ref: ${order.paymentRef || "N/A"} (${order.verificationStatus || "Pending"})</div>
+              <div style="font-size:11.5px;color:#475569;">UTR: ${order.paymentRef || "N/A"} (${order.verificationStatus || "Pending"})</div>
             </div>
           </div>
           <div style="font-size:13px;margin-bottom:14px;">
             <strong>Billed To:</strong> ${order.customer} (${order.phone})<br>
-            <strong>Fulfillment:</strong> ${order.address || "Paltan Bazaar Store Pickup"} ${order.gstin ? `• <strong>Customer GSTIN:</strong> ${order.gstin}` : ""}
+            <strong>Delivery Address:</strong> ${order.address || "Guwahati / Assam"} ${order.gstin ? `• <strong>Customer GSTIN:</strong> ${order.gstin}` : ""}
           </div>
           <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;">
             <thead><tr style="background:#F1F5F9;"><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:center;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead>
@@ -1709,7 +1693,7 @@
             <div>Taxable Value: <strong>${formatINR(baseTaxable)}</strong></div>
             <div>CGST (9%): <strong>${formatINR(cgst)}</strong> • SGST (9%): <strong>${formatINR(sgst)}</strong></div>
             ${discount > 0 ? `<div>Promo Discount: <strong>-${formatINR(discount)}</strong></div>` : ""}
-            <div>Delivery: <strong>${shipping === 0 ? "FREE" : formatINR(shipping)}</strong></div>
+            <div>Shipping (Flat): <strong>${formatINR(shipping)}</strong></div>
             <div style="font-size:18px;font-weight:800;color:#2563EB;">Grand Total: ${formatINR(total)}</div>
           </div>
           <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
@@ -1731,26 +1715,20 @@
       function renderPayChannel() {
         const panel = document.getElementById("payChannelDetails");
         const { total } = getCartTotals();
-        if (payMethod === "UPI") {
-          const upiUri = `upi://pay?pa=${STORE_UPI_ID}&pn=TECHNO%20POINT&am=${total}&cu=INR`;
-          panel.innerHTML = `
-            <div class="upi-qr-row">
-              <div class="upi-qr-frame">${buildUpiQrSvg(upiUri)}</div>
-              <div style="flex:1;min-width:190px;">
-                <strong style="display:block;font-size:13.5px;">Scan UPI QR or Pay via UPI ID</strong>
-                <div style="font-size:12px;color:var(--text-light-muted);margin:4px 0;">UPI ID: <code style="color:#67E8F9;">${STORE_UPI_ID}</code> • Amount: <strong style="color:#fff;">${formatINR(total)}</strong></div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-                  <button type="button" class="btn btn-outline-dark" style="min-height:34px;padding:4px 12px;font-size:12px;" data-action="copy-upi">Copy UPI ID</button>
-                  <a href="${upiUri}" class="btn btn-cyan" style="min-height:34px;padding:4px 12px;font-size:12px;">Open UPI App</a>
-                </div>
+        const upiUri = `upi://pay?pa=${STORE_UPI_ID}&pn=TECHNO%20POINT&am=${total}&cu=INR`;
+        panel.innerHTML = `
+          <div class="upi-qr-row">
+            <div class="upi-qr-frame">${buildUpiQrSvg(upiUri)}</div>
+            <div style="flex:1;min-width:190px;">
+              <strong style="display:block;font-size:13.5px;">Scan UPI QR or Pay via UPI ID</strong>
+              <div style="font-size:12px;color:var(--text-light-muted);margin:4px 0;">UPI ID: <code style="color:#67E8F9;">${STORE_UPI_ID}</code> • Total: <strong style="color:#fff;">${formatINR(total)}</strong></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                <button type="button" class="btn btn-outline-dark" style="min-height:34px;padding:4px 12px;font-size:12px;" data-action="copy-upi">Copy UPI ID</button>
+                <a href="${upiUri}" class="btn btn-cyan" style="min-height:34px;padding:4px 12px;font-size:12px;">Open UPI App</a>
               </div>
             </div>
-          `;
-        } else if (payMethod === "Bank Transfer") {
-          panel.innerHTML = `<strong>IMPS / NEFT / RTGS Transfer</strong><p style="color:var(--text-light-muted);margin-top:4px;">A/C Name: <strong>Techno Point Guwahati</strong> • Paltan Bazaar Branch • Transfer <strong>${formatINR(total)}</strong> and paste Bank Reference / UTR ID below.</p>`;
-        } else {
-          panel.innerHTML = `<strong>Pay at Paltan Bazaar Counter</strong><p style="color:var(--text-light-muted);margin-top:4px;">Reserve now and enter a token/receipt code (e.g. <code>TP-CASH-101</code>) or pay at pickup.</p>`;
-        }
+          </div>
+        `;
       }
 
       function renderTrackerOutput(ord, phoneQuery) {
@@ -1777,7 +1755,7 @@
               <span class="badge badge-cyan">${ord.status.toUpperCase()}</span>
             </div>
             <div style="font-size:12.5px;color:#CBD5E1;">
-              Customer: <strong>${ord.customer}</strong> • Ref: <strong>${ord.paymentRef || "N/A"}</strong> (${ord.verificationStatus || "Pending"})
+              Customer: <strong>${ord.customer}</strong> • UTR: <strong>${ord.paymentRef || "N/A"}</strong> (${ord.verificationStatus || "Pending"})
             </div>
             <div style="font-size:12.5px;color:var(--text-light-muted);">
               Items: ${(ord.lineItems || []).map((i) => `${i.name} ×${i.qty}`).join(", ")}
@@ -1785,7 +1763,7 @@
             <div style="font-size:15px;font-weight:800;color:var(--cyan);">Total: ${formatINR(ord.total)}</div>
             <div class="tracker-steps">
               <div class="t-step done">1. Order Placed</div>
-              <div class="t-step ${isPaid ? "done" : ""}">2. ${ord.verificationStatus || "Ref Check"}</div>
+              <div class="t-step ${isPaid ? "done" : ""}">2. ${ord.verificationStatus || "UTR Check"}</div>
               <div class="t-step ${isRejected ? "rejected" : (isAccepted ? "done" : "")}">3. ${isRejected ? "Rejected" : (isAccepted ? "Accepted & Ready" : "Awaiting Store")}</div>
             </div>
           </div>
@@ -1898,12 +1876,6 @@
           }
         }
         if (action === "cart-remove") { cart.splice(Number(trigger.dataset.idx), 1); renderCart(); }
-        if (action === "set-fulfillment") {
-          fulfillment = trigger.dataset.mode;
-          document.getElementById("fulfillPickupBtn").classList.toggle("active", fulfillment === "pickup");
-          document.getElementById("fulfillDeliveryBtn").classList.toggle("active", fulfillment === "delivery");
-          renderCart();
-        }
         if (action === "apply-coupon") {
           const code = document.getElementById("couponInput").value.trim().toUpperCase();
           const found = COUPONS.find((c) => c.code === code);
@@ -1917,14 +1889,9 @@
           document.getElementById("payModalAmount").textContent = formatINR(total);
           document.getElementById("paymentRefInput").value = "";
           document.getElementById("paymentVerifyFeedback").className = "verify-status-warn";
-          document.getElementById("paymentVerifyFeedback").textContent = "Enter your UTR / Bank Reference ID and click Verify Reference before submitting.";
+          document.getElementById("paymentVerifyFeedback").textContent = "Pay via UPI above, enter your 12-digit UTR / reference ID, and click Verify Reference before submitting.";
           renderPayChannel();
           openModal("checkoutModal");
-        }
-        if (action === "set-pay-method") {
-          payMethod = trigger.dataset.method;
-          document.querySelectorAll("#checkoutModal .pay-tab").forEach((b) => b.classList.toggle("active", b.dataset.method === payMethod));
-          renderPayChannel();
         }
         if (action === "copy-upi") {
           try { await navigator.clipboard.writeText(STORE_UPI_ID); } catch (err) {}
@@ -1937,25 +1904,25 @@
           if (!res.valid) {
             verifiedRefCode = "";
             fb.className = "verify-status-warn";
-            fb.textContent = "Invalid reference format. Enter a 12-digit UPI UTR or a 6–24 character Bank/Receipt ID.";
-            showToast("Check Payment Reference format");
+            fb.textContent = "Invalid reference format. Enter a 12-digit UPI UTR or a 6–24 character reference ID.";
+            showToast("Check UPI UTR format");
             return;
           }
           verifiedRefCode = res.cleaned;
           fb.className = "verify-status-ok";
-          fb.textContent = `✓ Reference ${res.cleaned} checked (${res.isUtr12 ? "12-digit UTR format" : "Receipt/Bank ID format"}). Ready to submit for admin confirmation.`;
-          showToast("Payment reference verified");
+          fb.textContent = `✓ UTR ${res.cleaned} checked (${res.isUtr12 ? "12-digit UPI UTR" : "Reference ID"}). Ready to submit for admin confirmation.`;
+          showToast("UPI reference verified");
         }
         if (action === "complete-payment") {
           const name = document.getElementById("custName").value.trim() || "Walk-In Customer";
           const phone = document.getElementById("custPhone").value.trim() || "+91 94768 52503";
-          const address = document.getElementById("custAddress").value.trim() || "Paltan Bazaar Store Pickup";
+          const address = document.getElementById("custAddress").value.trim() || "Guwahati / Assam";
           const gstin = document.getElementById("custGstin").value.trim();
           const rawRef = document.getElementById("paymentRefInput").value;
           const check = validateReferenceString(rawRef);
 
           if (!check.valid) {
-            showToast("Please enter & verify a valid Payment Reference / UTR ID");
+            showToast("Please enter & verify a valid UPI UTR / Reference ID");
             return;
           }
 
@@ -1999,7 +1966,7 @@
           }
 
           payBtn.disabled = false;
-          payBtn.textContent = "Submit Verified Order & Print GST Bill";
+          payBtn.textContent = "Submit Verified UPI Order & Print GST Bill";
 
           renderStorefront();
           cart = [];
