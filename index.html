@@ -7,20 +7,24 @@
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <style>
     :root {
-      --bg-page: #F4F6F9;
+      --bg-page: #EEF2F6;
       --bg-card: #FFFFFF;
-      --dark: #111827;
+      --bg-subtle: #F8FAFC;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
       --red: #DC2626;
-      --red-dark: #B91C1C;
+      --red-dark: #991B1B;
       --red-soft: #FEF2F2;
       --amber: #D97706;
       --emerald: #059669;
       --emerald-soft: #ECFDF5;
-      --text: #111827;
-      --muted: #6B7280;
-      --border: #E5E7EB;
-      --shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
-      --shadow-lg: 0 14px 30px rgba(17, 24, 39, 0.12);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.16);
+      --radius: 12px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     }
 
@@ -35,10 +39,11 @@
     body {
       font-family: var(--font);
       background: var(--bg-page);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.5;
       overflow-x: hidden;
       padding-bottom: env(safe-area-inset-bottom);
+      -webkit-font-smoothing: antialiased;
     }
 
     button, input, select, textarea { font-family: inherit; max-width: 100%; }
@@ -46,14 +51,15 @@
     a { color: inherit; text-decoration: none; }
     svg, img { display: block; max-width: 100%; }
 
-    .container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+    .container { width: 100%; max-width: 1340px; margin: 0 auto; padding: 0 20px; }
 
     /* Top Strip */
     .top-strip {
-      background: #111827;
-      color: #D1D5DB;
+      background: #0B1120;
+      color: #CBD5E1;
       font-size: 12px;
       padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .top-strip-inner {
       display: flex;
@@ -62,15 +68,17 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    .top-strip strong { color: #FFFFFF; font-weight: 800; }
 
     /* Main Header */
     .site-header {
-      background: #FFFFFF;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 90;
       border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
     }
     .header-row {
       display: flex;
@@ -83,82 +91,94 @@
 
     .menu-btn {
       height: 40px;
-      padding: 0 12px;
-      border-radius: 8px;
+      padding: 0 13px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      background: #F9FAFB;
-      color: #111827;
+      background: #FFFFFF;
+      color: var(--ink);
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-size: 13px;
       font-weight: 800;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s;
     }
     .menu-btn:hover { border-color: var(--red); color: var(--red); background: var(--red-soft); }
     .hamburger-lines { display: inline-flex; flex-direction: column; gap: 3.5px; }
     .hamburger-lines span { width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
 
-    .brand { display: flex; align-items: center; gap: 10px; user-select: none; }
+    .brand { display: flex; align-items: center; gap: 11px; user-select: none; }
     .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--red);
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #EF4444, #B91C1C);
       color: #FFFFFF;
       display: grid;
       place-items: center;
       font-weight: 900;
       font-size: 15px;
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.28);
     }
-    .brand-name strong { display: block; font-size: 17px; font-weight: 900; color: #111827; line-height: 1.1; }
-    .brand-name span { display: block; font-size: 10px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+    .brand-name strong { display: block; font-size: 17.5px; font-weight: 900; color: var(--ink); line-height: 1.08; letter-spacing: -0.01em; }
+    .brand-name span { display: block; font-size: 10px; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: 0.09em; margin-top: 2px; }
 
     /* Search Bar */
     .search-wrap {
       flex: 1;
-      max-width: 480px;
+      max-width: 440px;
       position: relative;
       display: flex;
       align-items: center;
       border: 2px solid var(--red);
-      border-radius: 8px;
+      border-radius: 9px;
       background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.08);
     }
     .search-wrap input {
       flex: 1;
-      height: 40px;
+      height: 38px;
       border: none;
-      padding: 0 12px;
+      padding: 0 13px;
       font-size: 13px;
-      color: #111827;
+      color: var(--ink);
       outline: none;
+      background: transparent;
     }
     .search-btn {
-      height: 40px;
+      height: 38px;
       padding: 0 16px;
       background: var(--red);
       color: #FFFFFF;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 13px;
-      border-radius: 0 5px 5px 0;
+      border-radius: 0 6px 6px 0;
     }
+    .search-btn:hover { background: var(--red-dark); }
     .search-dropdown {
-      position: absolute; top: 46px; left: 0; right: 0;
-      background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px;
+      position: absolute; top: 45px; left: 0; right: 0;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
       box-shadow: var(--shadow-lg); padding: 8px; display: none; z-index: 120;
     }
     .search-dropdown.open { display: block; }
-    .search-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 7px; }
-    .search-item:hover { background: #F9FAFB; }
+    .search-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 8px; }
+    .search-item:hover { background: var(--bg-subtle); }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .hdr-btn {
-      height: 38px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--border);
-      background: #F9FAFB; color: #111827; display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12.5px; font-weight: 700;
+      height: 38px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--border);
+      background: #FFFFFF; color: var(--ink); display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 700; transition: all 0.15s;
     }
-    .hdr-btn:hover { border-color: var(--red); color: var(--red); }
-    .hdr-cart { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+    .hdr-btn:hover { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+    .hdr-btn.logged-in { border-color: #10B981; background: var(--emerald-soft); color: var(--emerald); }
+    .hdr-cart {
+      background: linear-gradient(135deg, #EF4444, #B91C1C);
+      border-color: var(--red);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+    }
     .hdr-cart:hover { background: var(--red-dark); color: #FFFFFF; }
     .count-pill {
       background: #FFFFFF; color: var(--red); font-size: 11px; font-weight: 900;
@@ -167,7 +187,10 @@
     .hdr-btn .count-pill { background: var(--red); color: #FFFFFF; }
 
     /* Crimson Nav Bar */
-    .crimson-nav { background: var(--red); color: #FFFFFF; }
+    .crimson-nav {
+      background: linear-gradient(90deg, #B91C1C 0%, #DC2626 50%, #991B1B 100%);
+      color: #FFFFFF;
+    }
     .crimson-nav-inner {
       display: flex;
       align-items: center;
@@ -176,20 +199,21 @@
       gap: 12px;
       overflow-x: auto;
     }
-    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 3px; }
     .nav-links a, .nav-links button {
       color: #FFFFFF;
       font-size: 13px;
       font-weight: 700;
-      padding: 10px 13px;
+      padding: 9px 13px;
       white-space: nowrap;
       border-radius: 6px;
       display: inline-block;
+      transition: background 0.14s;
     }
-    .nav-links a:hover, .nav-links button:hover { background: rgba(0, 0, 0, 0.15); }
-    .nav-pc-btn { background: #111827 !important; color: #FDE047 !important; }
+    .nav-links a:hover, .nav-links button:hover { background: rgba(15, 23, 42, 0.22); }
+    .nav-pc-btn { background: #0F172A !important; color: #FDE047 !important; box-shadow: inset 0 0 0 1px rgba(253, 224, 71, 0.25); }
 
-    /* Mobile / Tablet Quick Category Strip (Always visible when sidebar collapses) */
+    /* Mobile / Tablet Quick Category Strip */
     .mobile-cat-strip {
       display: none;
       background: #FFFFFF;
@@ -208,34 +232,34 @@
       flex-shrink: 0;
       padding: 6px 13px;
       border-radius: 999px;
-      background: #F3F4F6;
-      border: 1px solid #E5E7EB;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
       font-size: 12.5px;
       font-weight: 700;
-      color: #111827;
+      color: var(--ink);
     }
     .mob-cat-pill:hover { background: var(--red); border-color: var(--red); color: #FFFFFF; }
 
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; transition: all 0.15s; min-height: 40px;
+      padding: 10px 18px; border-radius: 9px; font-size: 13px; font-weight: 800; transition: all 0.15s; min-height: 40px;
     }
-    .btn-red { background: var(--red); color: #FFFFFF; }
-    .btn-red:hover:not(:disabled) { background: var(--red-dark); }
-    .btn-dark { background: #111827; color: #FFFFFF; }
-    .btn-dark:hover:not(:disabled) { background: #1F2937; }
-    .btn-outline { background: #FFFFFF; border: 1px solid #D1D5DB; color: #111827; }
-    .btn-outline:hover:not(:disabled) { border-color: var(--red); color: var(--red); }
+    .btn-red { background: linear-gradient(135deg, #EF4444, #B91C1C); color: #FFFFFF; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22); }
+    .btn-red:hover:not(:disabled) { filter: brightness(0.95); transform: translateY(-1px); }
+    .btn-dark { background: var(--ink); color: #FFFFFF; }
+    .btn-dark:hover:not(:disabled) { background: #1E293B; }
+    .btn-outline { background: #FFFFFF; border: 1px solid var(--border); color: var(--ink); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--red); color: var(--red); background: var(--red-soft); }
     .btn-wa { background: #16A34A; color: #FFFFFF; }
     .btn-wa:hover:not(:disabled) { background: #15803D; }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
-    /* Clean 3-Column Hero Portal with Flyout Subcategories */
-    .portal-section { padding: 22px 0 24px; }
+    /* 3-Column Hero Portal with Flyout Subcategories */
+    .portal-section { padding: 22px 0 18px; }
     .portal-layout {
       display: grid;
-      grid-template-columns: 260px minmax(0, 1fr) 260px;
+      grid-template-columns: 262px minmax(0, 1fr) 266px;
       gap: 20px;
       align-items: stretch;
       position: relative;
@@ -244,17 +268,17 @@
     .sidebar-box {
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
       position: relative;
     }
     .sidebar-title {
-      background: #111827;
+      background: #0F172A;
       color: #FFFFFF;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       padding: 13px 16px;
       border-radius: 11px 11px 0 0;
     }
@@ -265,47 +289,47 @@
       justify-content: space-between;
       padding: 10.5px 15px;
       font-size: 13.5px;
-      font-weight: 600;
-      color: #1F2937;
-      border-bottom: 1px solid #F3F4F6;
+      font-weight: 700;
+      color: var(--ink-2);
+      border-bottom: 1px solid var(--border-soft);
       transition: all 0.14s;
     }
     .sidebar-item-wrap:last-child .sidebar-link { border-bottom: none; border-radius: 0 0 11px 11px; }
     .sidebar-item-wrap:hover .sidebar-link { background: var(--red-soft); color: var(--red); padding-left: 19px; }
 
-    /* Clean Hover Flyout Card */
     .sidebar-flyout {
       position: absolute;
       top: 0;
-      left: 256px;
-      width: 440px;
+      left: 258px;
+      width: 444px;
       min-height: 100%;
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-left: 3px solid var(--red);
-      border-radius: 0 12px 12px 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
       box-shadow: var(--shadow-lg);
       padding: 20px;
       display: none;
       z-index: 80;
     }
     .sidebar-item-wrap:hover .sidebar-flyout { display: block; }
-    .flyout-heading { font-size: 15px; font-weight: 900; color: #111827; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .flyout-heading { font-size: 15px; font-weight: 900; color: var(--ink); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
     .flyout-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
     .flyout-sub-link {
-      padding: 8px 10px; border-radius: 7px; background: #F9FAFB; border: 1px solid var(--border);
-      font-size: 12.5px; font-weight: 700; color: #1F2937;
+      padding: 8px 10px; border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border-soft);
+      font-size: 12.5px; font-weight: 700; color: var(--ink-2);
     }
     .flyout-sub-link:hover { border-color: var(--red); background: var(--red-soft); color: var(--red); }
-    .flyout-brands { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .flyout-brands { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border-soft); }
     .flyout-brand-pill {
       padding: 4px 10px; border-radius: 999px; background: #FFFBEB; border: 1px solid #FDE68A;
       font-size: 11.5px; font-weight: 700; color: #92400E;
     }
-    .flyout-brand-pill:hover { background: #111827; border-color: #111827; color: #FDE047; }
+    .flyout-brand-pill:hover { background: var(--ink); border-color: var(--ink); color: #FDE047; }
 
     .hero-banner {
-      background: linear-gradient(125deg, #111827 0%, #1F2937 55%, #7F1D1D 100%);
+      background: radial-gradient(circle at 85% 20%, rgba(220, 38, 38, 0.34), transparent 52%), linear-gradient(130deg, #0B1120 0%, #1E293B 62%, #450A0A 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 14px;
       padding: 32px;
       color: #FFFFFF;
@@ -313,26 +337,27 @@
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       gap: 24px;
       align-items: center;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-md);
     }
     .hero-tag {
       display: inline-block;
       background: var(--red);
       color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.07em;
       padding: 4px 10px;
       border-radius: 5px;
       text-transform: uppercase;
       margin-bottom: 12px;
     }
-    .hero-banner h1 { font-size: clamp(1.7rem, 2.7vw, 2.35rem); font-weight: 900; line-height: 1.15; margin-bottom: 10px; }
-    .hero-banner p { font-size: 14px; color: #D1D5DB; margin-bottom: 16px; }
-    .hero-price { font-size: 26px; font-weight: 900; color: #FDE047; margin-bottom: 18px; }
+    .hero-banner h1 { font-size: clamp(1.7rem, 2.7vw, 2.35rem); font-weight: 900; line-height: 1.14; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .hero-banner p { font-size: 14px; color: #CBD5E1; margin-bottom: 16px; }
+    .hero-price { font-size: 27px; font-weight: 900; color: #FDE047; margin-bottom: 18px; letter-spacing: -0.01em; }
     .hero-art {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
       height: 230px;
       display: flex;
       align-items: center;
@@ -342,29 +367,51 @@
     .hero-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
     .hero-tab {
       padding: 6px 12px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #E5E7EB;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #E2E8F0;
       font-size: 11.5px;
       font-weight: 700;
     }
-    .hero-tab.active { background: var(--red); color: #FFFFFF; }
+    .hero-tab.active { background: var(--red); border-color: #F87171; color: #FFFFFF; }
 
     .right-cards { display: grid; gap: 16px; }
     .promo-card {
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius);
       padding: 20px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
     }
-    .promo-card.highlight { background: linear-gradient(135deg, #FEF2F2, #FFFBEB); border-color: #FECACA; }
+    .promo-card.highlight { background: linear-gradient(145deg, #FEF2F2 0%, #FFFFFF 55%, #FFFBEB 100%); border-color: #FCA5A5; }
 
-    /* Visual Shop by Category Grid (Impossible to miss!) */
+    /* Trust Strip */
+    .trust-strip {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .trust-item { display: flex; align-items: center; gap: 10px; }
+    .trust-icon {
+      width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0;
+      background: var(--bg-subtle); border: 1px solid var(--border-soft);
+      display: grid; place-items: center; font-weight: 900; font-size: 12px; color: var(--red);
+    }
+    .trust-item strong { display: block; font-size: 13px; font-weight: 800; color: var(--ink); }
+    .trust-item span { display: block; font-size: 11.5px; color: var(--muted); }
+
+    /* Visual Category Tiles */
     .cat-tiles-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -373,45 +420,43 @@
     .cat-visual-tile {
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius);
       padding: 14px 12px;
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       transition: all 0.16s;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 7px;
     }
-    .cat-visual-tile:hover {
-      border-color: var(--red);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
-    }
+    .cat-visual-tile:hover { border-color: var(--red); transform: translateY(-3px); box-shadow: var(--shadow-md); }
     .cat-tile-badge {
       width: 42px;
       height: 42px;
       border-radius: 10px;
       background: var(--red-soft);
+      border: 1px solid #FECACA;
       color: var(--red);
       display: grid;
       place-items: center;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 900;
+      transition: all 0.16s;
     }
-    .cat-visual-tile:hover .cat-tile-badge { background: var(--red); color: #FFFFFF; }
-    .cat-visual-tile strong { font-size: 13px; font-weight: 800; color: #111827; line-height: 1.25; }
+    .cat-visual-tile:hover .cat-tile-badge { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+    .cat-visual-tile strong { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.25; }
     .cat-visual-tile span { font-size: 11px; color: var(--muted); }
 
     /* Deal Zone Highlight Strip */
     .deal-zone-box {
-      background: linear-gradient(90deg, #FEF2F2 0%, #FFFFFF 55%, #FFFBEB 100%);
-      border: 1px solid #FECACA;
+      background: linear-gradient(105deg, #FEF2F2 0%, #FFFFFF 52%, #FFFBEB 100%);
+      border: 1px solid #FCA5A5;
       border-left: 5px solid var(--red);
-      border-radius: 12px;
-      padding: 16px 20px;
+      border-radius: 14px;
+      padding: 18px 20px;
       margin-bottom: 24px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
     }
 
     .section-block { padding: 14px 0 34px; }
@@ -423,78 +468,51 @@
       gap: 12px;
       margin-bottom: 18px;
       padding-bottom: 12px;
-      border-bottom: 2px solid var(--border);
+      border-bottom: 2px solid var(--border-soft);
     }
-    .section-header h2 { font-size: 20px; font-weight: 900; color: #111827; }
+    .section-header h2 { font-size: 20px; font-weight: 900; color: var(--ink); letter-spacing: -0.01em; }
 
-    .brands-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 12px;
-    }
+    .brands-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
     .brand-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      transition: all 0.16s;
-      display: block;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+      text-align: center; box-shadow: var(--shadow-sm); transition: all 0.16s; display: block;
     }
-    .brand-card:hover { border-color: var(--red); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-    .brand-card strong { display: block; font-size: 14px; font-weight: 800; color: #111827; }
+    .brand-card:hover { border-color: var(--red); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .brand-card strong { display: block; font-size: 14px; font-weight: 800; color: var(--ink); }
     .brand-card span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
     .prod-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow);
-      transition: transform 0.16s, box-shadow 0.16s;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow-sm); transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
     }
-    .prod-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .prod-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #94A3B8; }
     .prod-badges { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .badge-red { background: var(--red); color: #FFFFFF; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 5px; }
-    .badge-stock { font-size: 11px; font-weight: 700; color: var(--emerald); }
-    .badge-out { font-size: 11px; font-weight: 700; color: var(--red); }
+    .badge-stock { font-size: 11px; font-weight: 800; color: var(--emerald); background: var(--emerald-soft); padding: 2px 7px; border-radius: 999px; }
+    .badge-out { font-size: 11px; font-weight: 800; color: var(--red); background: var(--red-soft); padding: 2px 7px; border-radius: 999px; }
 
     .prod-thumb {
-      height: 155px;
-      background: #F9FAFB;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      overflow: hidden;
+      height: 155px; background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; padding: 12px; overflow: hidden;
     }
-    .prod-meta { font-size: 11.5px; font-weight: 700; color: var(--red); margin-top: 8px; }
+    .prod-meta { font-size: 11.5px; font-weight: 700; color: var(--red); margin-top: 9px; }
     .prod-meta a:hover { text-decoration: underline; }
-    .prod-title { font-size: 15px; font-weight: 800; color: #111827; margin: 3px 0 4px; line-height: 1.35; }
+    .prod-title { font-size: 15px; font-weight: 800; color: var(--ink); margin: 3px 0 4px; line-height: 1.35; }
     .prod-title a:hover { color: var(--red); }
     .rating-line { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--amber); font-weight: 800; margin-bottom: 5px; }
     .rating-line span { color: var(--muted); font-weight: 600; }
     .prod-desc { font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .prod-price-line { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
-    .prod-price { font-size: 18px; font-weight: 900; color: #111827; }
-    .prod-mrp { font-size: 12.5px; color: #9CA3AF; text-decoration: line-through; }
+    .prod-price { font-size: 18.5px; font-weight: 900; color: var(--ink); letter-spacing: -0.01em; }
+    .prod-mrp { font-size: 12.5px; color: #94A3B8; text-decoration: line-through; }
 
     .prod-btns { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
     .util-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
     .mini-util-btn {
-      font-size: 11.5px; font-weight: 700; padding: 6px 8px; border-radius: 6px;
-      border: 1px solid var(--border); background: #F9FAFB; color: #374151; text-align: center;
+      font-size: 11.5px; font-weight: 700; padding: 6px 8px; border-radius: 7px;
+      border: 1px solid var(--border-soft); background: var(--bg-subtle); color: var(--ink-2); text-align: center;
     }
     .mini-util-btn:hover, .mini-util-btn.active { border-color: var(--red); background: var(--red-soft); color: var(--red); }
 
@@ -506,112 +524,109 @@
     }
     .breadcrumb a { color: var(--red); font-weight: 700; }
     .subpage-banner {
-      background: linear-gradient(120deg, #111827 0%, #1F2937 60%, #7F1D1D 100%);
-      color: #FFFFFF;
-      border-radius: 14px;
-      padding: 28px 32px;
-      margin-bottom: 20px;
+      background: linear-gradient(120deg, #0B1120 0%, #1E293B 60%, #450A0A 100%);
+      color: #FFFFFF; border-radius: 14px; padding: 28px 32px; margin-bottom: 20px;
     }
     .subpage-banner h1 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 900; margin-bottom: 6px; }
-    .subpage-banner p { font-size: 14px; color: #D1D5DB; }
+    .subpage-banner p { font-size: 14px; color: #CBD5E1; }
 
     .subpage-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
     .tab-pill {
       padding: 8px 15px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--border);
-      font-size: 13px; font-weight: 700; color: #374151; display: inline-block;
+      font-size: 13px; font-weight: 700; color: var(--ink-2); display: inline-block;
     }
     .tab-pill:hover, .tab-pill.active { background: var(--red); border-color: var(--red); color: #FFFFFF; }
 
     .pdp-card {
       background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 28px;
-      box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      box-shadow: var(--shadow-sm); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
       gap: 32px; margin-bottom: 24px;
     }
     .gallery-stage {
-      background: #F9FAFB; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: var(--radius);
       height: 300px; display: flex; align-items: center; justify-content: center; padding: 20px;
     }
     .gallery-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
     .gallery-thumb-btn {
-      height: 76px; background: #F9FAFB; border: 2px solid var(--border); border-radius: 9px;
+      height: 76px; background: var(--bg-subtle); border: 2px solid var(--border-soft); border-radius: 9px;
       display: flex; align-items: center; justify-content: center; padding: 6px; overflow: hidden;
     }
     .gallery-thumb-btn.active { border-color: var(--red); background: var(--red-soft); }
 
     .pdp-brand-link { display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--red); margin-bottom: 6px; }
     .pdp-brand-link:hover { text-decoration: underline; }
-    .pdp-title { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 900; color: #111827; line-height: 1.2; margin-bottom: 8px; }
-    .pdp-price-box { background: #F9FAFB; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 14px 0; }
-    .pdp-price { font-size: 28px; font-weight: 900; color: #111827; }
-    .pdp-mrp { font-size: 14px; color: #9CA3AF; text-decoration: line-through; margin-left: 8px; }
+    .pdp-title { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 900; color: var(--ink); line-height: 1.2; margin-bottom: 8px; }
+    .pdp-price-box { background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 10px; padding: 16px; margin: 14px 0; }
+    .pdp-price { font-size: 28px; font-weight: 900; color: var(--ink); }
+    .pdp-mrp { font-size: 14px; color: #94A3B8; text-decoration: line-through; margin-left: 8px; }
     .pdp-save { font-size: 12px; font-weight: 800; color: var(--emerald); background: var(--emerald-soft); padding: 3px 9px; border-radius: 5px; margin-left: 8px; }
 
-    .pdp-spec-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-    .pdp-spec-table th { background: #F9FAFB; color: #374151; text-align: left; padding: 9px 14px; width: 150px; border-bottom: 1px solid var(--border); font-weight: 700; }
-    .pdp-spec-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); color: #111827; }
+    .pdp-spec-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; border: 1px solid var(--border-soft); border-radius: 10px; overflow: hidden; }
+    .pdp-spec-table th { background: var(--bg-subtle); color: var(--ink-2); text-align: left; padding: 9px 14px; width: 150px; border-bottom: 1px solid var(--border-soft); font-weight: 700; }
+    .pdp-spec-table td { padding: 9px 14px; border-bottom: 1px solid var(--border-soft); color: var(--ink); }
     .pdp-spec-table tr:last-child th, .pdp-spec-table tr:last-child td { border-bottom: none; }
 
     .reviews-panel {
       background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 24px;
-      box-shadow: var(--shadow); margin-bottom: 28px;
+      box-shadow: var(--shadow-sm); margin-bottom: 28px;
     }
     .review-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 24px; margin-top: 16px; }
-    .review-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; background: #F9FAFB; }
-    .review-form { background: #F9FAFB; border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+    .review-card { border: 1px solid var(--border-soft); border-radius: 10px; padding: 14px; margin-bottom: 10px; background: var(--bg-subtle); }
+    .review-form { background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 10px; padding: 16px; display: grid; gap: 10px; align-content: start; }
     .review-form input, .review-form select, .review-form textarea {
-      width: 100%; border: 1px solid #D1D5DB; border-radius: 8px; background: #FFFFFF; padding: 8px 12px; font-size: 13px; color: #111827;
+      width: 100%; border: 1px solid var(--border); border-radius: 8px; background: #FFFFFF; padding: 8px 12px; font-size: 13px; color: var(--ink);
     }
 
     .compare-table-wrap { overflow-x: auto; }
     .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
-    .compare-table th { background: #F9FAFB; font-weight: 800; color: #111827; min-width: 140px; }
+    .compare-table th, .compare-table td { border: 1px solid var(--border-soft); padding: 10px 12px; text-align: left; vertical-align: top; }
+    .compare-table th { background: var(--bg-subtle); font-weight: 800; color: var(--ink); min-width: 140px; }
 
-    .builder-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    .builder-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm); }
     .builder-table { width: 100%; border-collapse: collapse; }
-    .builder-table th { background: #111827; color: #FFFFFF; font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 13px 16px; text-align: left; }
-    .builder-table td { padding: 13px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .builder-table th { background: #0F172A; color: #FFFFFF; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 13px 16px; text-align: left; }
+    .builder-table td { padding: 13px 16px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
     .builder-table tr:last-child td { border-bottom: none; }
-    .part-select { width: 100%; height: 40px; background: #F9FAFB; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 12px; font-size: 13px; font-weight: 600; }
+    .part-select { width: 100%; height: 40px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 0 12px; font-size: 13px; font-weight: 600; color: var(--ink); }
     .avoid-btn { padding: 5px 10px; border-radius: 6px; background: var(--red-soft); color: var(--red); font-size: 12px; font-weight: 700; }
-    .builder-foot { background: #F9FAFB; border-top: 1px solid var(--border); padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .builder-foot { background: var(--bg-subtle); border-top: 1px solid var(--border); padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 
     /* Footer & Policy Links */
-    .site-footer { background: #111827; color: #D1D5DB; padding: 44px 0 28px; margin-top: 24px; }
+    .site-footer { background: #0B1120; color: #CBD5E1; padding: 44px 0 28px; margin-top: 24px; border-top: 3px solid var(--red); }
     .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 28px; padding-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-    .site-footer h3 { color: #FFFFFF; font-size: 15px; margin-bottom: 10px; }
-    .policy-row { padding-top: 16px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: #9CA3AF; }
-    .policy-row button { color: #9CA3AF; font-size: 12.5px; }
+    .site-footer h3 { color: #FFFFFF; font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+    .policy-row { padding-top: 16px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: #94A3B8; }
+    .policy-row button { color: #94A3B8; font-size: 12.5px; }
     .policy-row button:hover { color: #FFFFFF; text-decoration: underline; }
 
     /* Drawers & Modals */
     .backdrop {
-      position: fixed; inset: 0; background: rgba(17, 24, 39, 0.6); backdrop-filter: blur(4px);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(4px);
       z-index: 150; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s;
     }
     .backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
 
     .drawer {
       position: fixed; top: 0; right: 0; width: 430px; max-width: 100vw; height: 100dvh;
-      background: #FFFFFF; color: #111827; z-index: 160; display: flex; flex-direction: column;
+      background: #FFFFFF; color: var(--ink); z-index: 160; display: flex; flex-direction: column;
       transform: translateX(100%); visibility: hidden; pointer-events: none; transition: transform 0.25s ease;
     }
     .drawer.left { right: auto; left: 0; width: 350px; transform: translateX(-100%); }
     .drawer.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
-    .drawer-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .drawer-head { padding: 16px 20px; border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; }
     .drawer-body { flex: 1 1 auto; overflow-y: auto; padding: 18px 20px; }
-    .drawer-foot { padding: 16px 20px; border-top: 1px solid var(--border); background: #F9FAFB; }
+    .drawer-foot { padding: 16px 20px; border-top: 1px solid var(--border-soft); background: var(--bg-subtle); }
 
-    .acc-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
-    .acc-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 14px; color: #111827; padding: 4px 0; }
-    .acc-sub { display: grid; gap: 6px; padding: 8px 0 4px 12px; font-size: 13px; color: #4B5563; }
+    .acc-item { border-bottom: 1px solid var(--border-soft); padding: 10px 0; }
+    .acc-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 14px; color: var(--ink); padding: 4px 0; }
+    .acc-sub { display: grid; gap: 6px; padding: 8px 0 4px 12px; font-size: 13px; color: var(--muted); }
     .acc-sub a:hover { color: var(--red); font-weight: 700; }
     .alpha-grid { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 14px; }
-    .alpha-key { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border); background: #F9FAFB; font-size: 11.5px; font-weight: 800; display: inline-grid; place-items: center; }
+    .alpha-key { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border-soft); background: var(--bg-subtle); font-size: 11.5px; font-weight: 800; display: inline-grid; place-items: center; }
     .alpha-key:hover { background: var(--red); border-color: var(--red); color: #FFFFFF; }
 
-    .cart-row { background: #F9FAFB; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 10px; }
-    .qty-box { display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 6px; padding: 2px 8px; margin-top: 6px; }
+    .cart-row { background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 10px; }
+    .qty-box { display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; margin-top: 6px; }
     .qty-box button { font-weight: 800; width: 22px; height: 22px; }
 
     .modal {
@@ -621,38 +636,57 @@
     .modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
     .modal-dialog {
       width: 100%; max-width: 760px; max-height: 92dvh; overflow-y: auto;
-      background: #FFFFFF; color: #111827; border-radius: 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      background: #FFFFFF; color: var(--ink); border-radius: 14px; box-shadow: var(--shadow-lg);
     }
 
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 4px; }
-    .field input { width: 100%; height: 40px; background: #F9FAFB; border: 1px solid #D1D5DB; border-radius: 8px; padding: 0 12px; font-size: 13.5px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
+    .field input { width: 100%; height: 40px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 0 12px; font-size: 13.5px; color: var(--ink); }
+
+    .auth-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .auth-mode-tab {
+      padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-subtle);
+      font-size: 13px; font-weight: 800; color: var(--ink-2);
+    }
+    .auth-mode-tab.active { background: var(--red); border-color: var(--red); color: #FFFFFF; }
 
     .pay-choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
     .pay-choice-btn {
-      border: 1px solid #D1D5DB; background: #F9FAFB; border-radius: 9px; padding: 11px 12px;
-      text-align: left; font-size: 12.5px; font-weight: 700; color: #111827;
+      border: 1px solid var(--border); background: var(--bg-subtle); border-radius: 9px; padding: 11px 12px;
+      text-align: left; font-size: 12.5px; font-weight: 700; color: var(--ink);
     }
     .pay-choice-btn.active { border-color: var(--red); background: var(--red-soft); color: var(--red); }
     .pay-choice-btn span { display: block; font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 2px; }
 
-    .upi-box { background: #F9FAFB; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin: 12px 0; display: grid; gap: 12px; }
-    .upi-qr-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .qr-white-box { width: 136px; height: 136px; background: #FFFFFF; border: 1px solid var(--border); border-radius: 8px; padding: 5px; display: grid; place-items: center; flex-shrink: 0; }
+    .pickup-info-box {
+      background: var(--emerald-soft);
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: none;
+    }
 
-    .tracker-box { background: #F9FAFB; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 14px; display: grid; gap: 10px; }
+    .upi-box { background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 10px; padding: 14px; margin: 12px 0; display: grid; gap: 12px; }
+    .upi-qr-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .qr-white-box { width: 136px; height: 136px; background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 8px; padding: 5px; display: grid; place-items: center; flex-shrink: 0; }
+
+    .tracker-box { background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 10px; padding: 14px; margin-top: 14px; display: grid; gap: 10px; }
     .courier-highlight {
       background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A;
       border-radius: 8px; padding: 9px 12px; font-size: 12.5px; font-weight: 700;
     }
     .tracker-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .t-step { padding: 8px; border-radius: 7px; background: #FFFFFF; border: 1px solid var(--border); font-size: 11.5px; font-weight: 700; text-align: center; color: #6B7280; }
+    .t-step { padding: 8px; border-radius: 7px; background: #FFFFFF; border: 1px solid var(--border-soft); font-size: 11.5px; font-weight: 700; text-align: center; color: var(--muted); }
     .t-step.done { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
     .t-step.rejected { border-color: var(--red); background: var(--red-soft); color: var(--red); }
 
     .toast {
-      position: fixed; bottom: 22px; right: 20px; z-index: 250; background: #111827; color: #FFFFFF;
-      border-left: 4px solid var(--red); padding: 12px 16px; border-radius: 8px;
+      position: fixed; bottom: 22px; right: 20px; z-index: 250; background: #0F172A; color: #FFFFFF;
+      border-left: 4px solid var(--red); padding: 12px 16px; border-radius: 9px;
       font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg);
       transform: translateY(24px); opacity: 0; pointer-events: none; transition: all 0.2s;
     }
@@ -663,6 +697,7 @@
       .sidebar-box { display: none; }
       .mobile-cat-strip { display: block; }
       .right-cards { grid-template-columns: 1fr 1fr; }
+      .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cat-tiles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .pdp-card, .review-grid { grid-template-columns: 1fr; }
@@ -677,7 +712,7 @@
       .builder-table td { padding: 4px 0; }
     }
     @media (max-width: 540px) {
-      .hero-banner, .right-cards, .product-grid, .form-grid, .tracker-steps, .pay-choice-row { grid-template-columns: 1fr; }
+      .hero-banner, .right-cards, .trust-strip, .product-grid, .form-grid, .tracker-steps, .pay-choice-row { grid-template-columns: 1fr; }
       .cat-tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hdr-btn span.hide-label { display: none; }
     }
@@ -696,7 +731,7 @@
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
         <a href="tel:+919476852503">+91 94768 52503</a>
         <span>•</span>
-        <span>Flat ₹200 Shipping</span>
+        <span>Flat ₹200 Delivery / Free Store Pickup</span>
         <span>•</span>
         <button style="color:#FDE047;font-weight:700;" data-action="open-tracker">Track Order</button>
       </div>
@@ -727,6 +762,9 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" class="hdr-btn" id="accountHeaderBtn" data-action="open-account" title="Customer Sign In / Saved Account">
+          <span>👤</span><span class="hide-label" id="accountBtnLabel">Log In</span>
+        </button>
         <button type="button" class="hdr-btn" data-action="open-wishlist" title="Wishlist">
           <span>♡</span><span class="hide-label">Wishlist</span><span class="count-pill" id="wishlistBadge">0</span>
         </button>
@@ -759,7 +797,7 @@
       </div>
     </nav>
 
-    <!-- Mobile / Tablet One-Tap Category Bar -->
+    <!-- Mobile / Tablet Quick Category Strip -->
     <div class="mobile-cat-strip">
       <div class="mobile-cat-scroll" id="mobileCategoryPills"></div>
     </div>
@@ -781,7 +819,6 @@
     <section class="portal-section">
       <div class="container">
         <div class="portal-layout">
-          <!-- Left Department Sidebar with Smooth Hover Subcategory Flyout -->
           <aside class="sidebar-box">
             <div class="sidebar-title">All Departments (Hover for More)</div>
             <div id="cleanSidebarList"></div>
@@ -825,7 +862,30 @@
       </div>
     </section>
 
-    <!-- Visual Shop by Category Grid (Easy One-Click Access for Everyone) -->
+    <!-- Store Highlights Strip -->
+    <section style="padding:0 0 12px;">
+      <div class="container">
+        <div class="trust-strip">
+          <div class="trust-item">
+            <div class="trust-icon">GST</div>
+            <div><strong>100% GST Billing</strong><span>Tax invoices for retail &amp; business</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">PC</div>
+            <div><strong>Custom Rig Advice</strong><span>Compatible parts &amp; clean builds</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">PAY</div>
+            <div><strong>UPI QR &amp; Cards</strong><span>Razorpay support for ₹1L+ orders</span></div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">GHY</div>
+            <div><strong>Paltan Bazaar Pickup</strong><span>₹0 pickup or ₹200 flat delivery</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section-block" id="allCategoriesSection" style="padding-top:4px;padding-bottom:26px;">
       <div class="container">
         <div class="section-header">
@@ -839,7 +899,6 @@
       </div>
     </section>
 
-    <!-- Deal Zone Strip -->
     <section class="section-block" id="dealZoneSection" style="padding-top:0;padding-bottom:24px;">
       <div class="container">
         <div class="deal-zone-box">
@@ -854,7 +913,6 @@
       </div>
     </section>
 
-    <!-- Clean Shop by Brand Section -->
     <section class="section-block" id="brands">
       <div class="container">
         <div class="section-header">
@@ -868,14 +926,13 @@
       </div>
     </section>
 
-    <!-- Clean Featured Products Section -->
     <section class="section-block" id="catalog">
       <div class="container">
         <div class="section-header">
           <h2>Featured Hardware &amp; Deals</h2>
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <span style="font-size:13px;color:var(--muted);" id="catalogCount"></span>
-            <select id="catalogSortSelect" style="height:36px;padding:0 10px;border-radius:7px;border:1px solid #D1D5DB;font-size:13px;font-weight:600;background:#fff;">
+            <select id="catalogSortSelect" style="height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--border);font-size:13px;font-weight:600;background:#fff;color:var(--ink);">
               <option value="featured">Sort: Featured</option>
               <option value="alpha-asc">Name: A → Z</option>
               <option value="price-asc">Price: Low to High</option>
@@ -887,7 +944,6 @@
       </div>
     </section>
 
-    <!-- Recently Viewed Strip -->
     <section class="section-block" id="recentlyViewedSection" style="display:none;">
       <div class="container">
         <div class="section-header">
@@ -898,7 +954,6 @@
       </div>
     </section>
 
-    <!-- Clean Custom PC Configurator -->
     <section class="section-block" id="builder">
       <div class="container">
         <div class="section-header">
@@ -965,7 +1020,7 @@
           <h3>Quick Links</h3>
           <div style="display:grid;gap:6px;font-size:13.5px;">
             <a href="#home">Home Storefront</a>
-            <button style="color:#D1D5DB;text-align:left;" data-action="open-tracker">Track Live Order</button>
+            <button style="color:#CBD5E1;text-align:left;" data-action="open-tracker">Track Live Order</button>
             <a href="#builder">Custom PC Configurator</a>
             <a href="https://maps.app.goo.gl/ArYodJC1QPNBQxsp6?g_st=ac" target="_blank" rel="noopener">Google Maps ↗</a>
           </div>
@@ -974,7 +1029,7 @@
           <h3>Contact &amp; Billing</h3>
           <p style="font-size:13.5px;">Phone / WhatsApp: +91 94768 52503 / +91 91012 43029</p>
           <p style="font-size:13.5px;margin-top:4px;">Email: technopointghy@gmail.com</p>
-          <p style="font-size:12.5px;color:#9CA3AF;margin-top:8px;">UPI QR &amp; Razorpay Cards • Flat ₹200 Shipping • GST Invoice</p>
+          <p style="font-size:12.5px;color:#94A3B8;margin-top:8px;">UPI QR &amp; Razorpay Cards • Flat ₹200 Delivery / Free Pickup • GST Invoice</p>
         </div>
       </div>
 
@@ -990,7 +1045,7 @@
         <button type="button" data-action="open-policy" data-policy="shipping">Shipping &amp; Delivery</button>
       </div>
 
-      <div style="padding-top:14px;font-size:12px;color:#9CA3AF;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div style="padding-top:14px;font-size:12px;color:#94A3B8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
         <span>© 2026 Techno Point Guwahati. All Rights Reserved.</span>
         <span>GSTIN: 18AABFT8921K1Z4</span>
       </div>
@@ -998,6 +1053,21 @@
   </footer>
 
   <div class="backdrop" id="globalBackdrop" data-action="close-all"></div>
+
+  <!-- Customer Sign Up, Log In, Forgot Password & Saved Details Modal -->
+  <div class="modal" id="accountModal">
+    <div class="modal-dialog" style="max-width:520px;">
+      <div class="drawer-head">
+        <div>
+          <strong style="font-size:16px;" id="accountModalTitle">Customer Account</strong>
+          <div style="font-size:12px;color:var(--muted);" id="accountModalSub">Sign in or create an account to save your details</div>
+        </div>
+        <button class="hdr-btn" data-action="close-all" style="height:34px;padding:0 10px;">✕</button>
+      </div>
+
+      <div style="padding:20px;" id="accountModalBody"></div>
+    </div>
+  </div>
 
   <!-- 3-Line Menu Drawer -->
   <aside class="drawer left" id="menuDrawer">
@@ -1033,16 +1103,27 @@
     <div class="drawer-body" id="cartItemsContainer"></div>
 
     <div class="drawer-foot">
+      <div class="pay-choice-row" style="margin-top:0;margin-bottom:10px;">
+        <button type="button" class="pay-choice-btn active" id="cartFulfillmentDeliveryBtn" data-action="set-fulfillment" data-fulfillment="delivery">
+          Home Delivery
+          <span>Flat ₹200 shipping</span>
+        </button>
+        <button type="button" class="pay-choice-btn" id="cartFulfillmentPickupBtn" data-action="set-fulfillment" data-fulfillment="pickup">
+          Store Pickup (₹0)
+          <span>Paltan Bazaar, Guwahati</span>
+        </button>
+      </div>
+
       <div style="display:flex;gap:8px;margin-bottom:12px;">
-        <input type="text" id="couponInput" placeholder="Promo: TECHNO1000 / GUWAHATI500" style="flex:1;height:38px;background:#FFFFFF;border:1px solid #D1D5DB;border-radius:7px;padding:0 10px;font-size:13px;" />
+        <input type="text" id="couponInput" placeholder="Promo: TECHNO1000 / GUWAHATI500" style="flex:1;height:38px;background:#FFFFFF;border:1px solid var(--border);border-radius:8px;padding:0 10px;font-size:13px;" />
         <button class="btn btn-dark" style="min-height:38px;padding:0 14px;" data-action="apply-coupon">Apply</button>
       </div>
 
       <div style="display:grid;gap:5px;font-size:13px;margin-bottom:12px;">
         <div style="display:flex;justify-content:space-between;color:var(--muted);"><span>Subtotal</span><span id="cartSubtotalText">₹0</span></div>
         <div style="display:flex;justify-content:space-between;color:var(--emerald);"><span>Promo Savings</span><span id="cartDiscountText">-₹0</span></div>
-        <div style="display:flex;justify-content:space-between;color:var(--muted);"><span>Shipping (Flat)</span><span id="cartShippingText">₹0</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:900;padding-top:6px;border-top:1px solid var(--border);"><span>Total Payable</span><span style="color:var(--red);" id="cartTotalText">₹0</span></div>
+        <div style="display:flex;justify-content:space-between;color:var(--muted);"><span id="cartShippingLabel">Shipping (Flat)</span><span id="cartShippingText">₹0</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:900;padding-top:6px;border-top:1px solid var(--border-soft);"><span>Total Payable</span><span style="color:var(--red);" id="cartTotalText">₹0</span></div>
       </div>
 
       <div style="display:grid;gap:8px;">
@@ -1076,7 +1157,7 @@
         <strong id="policyModalTitle">Store Policy</strong>
         <button class="hdr-btn" data-action="close-all" style="height:34px;padding:0 10px;">✕</button>
       </div>
-      <div style="padding:22px;font-size:13.5px;color:#374151;line-height:1.65;" id="policyModalBody"></div>
+      <div style="padding:22px;font-size:13.5px;color:var(--ink-2);line-height:1.65;" id="policyModalBody"></div>
     </div>
   </div>
 
@@ -1101,25 +1182,42 @@
     </div>
   </div>
 
-  <!-- Checkout Modal (UPI QR + Razorpay Card/EMI/Netbanking) -->
+  <!-- Checkout Modal -->
   <div class="modal" id="checkoutModal">
     <div class="modal-dialog">
-      <div style="background:#111827;color:#FFFFFF;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div style="background:#0B1120;color:#FFFFFF;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <div style="font-size:11px;color:#FCA5A5;font-weight:700;text-transform:uppercase;">UPI QR &amp; Razorpay Cards • Flat ₹200 Shipping</div>
+          <div style="font-size:11px;color:#FCA5A5;font-weight:700;text-transform:uppercase;" id="checkoutSubHeader">UPI QR &amp; Razorpay Cards • Flat ₹200 Delivery</div>
           <strong style="font-size:17px;">Techno Point Checkout</strong>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:11px;color:#D1D5DB;">Total Payable</div>
+          <div style="font-size:11px;color:#CBD5E1;">Total Payable</div>
           <strong style="font-size:20px;color:#FDE047;" id="payModalAmount">₹0</strong>
         </div>
       </div>
 
       <div style="padding:20px;">
+        <div id="autofillBanner" style="display:none;background:var(--emerald-soft);border:1px solid #A7F3D0;color:var(--emerald);padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:10px;"></div>
+
+        <div class="pay-choice-row" style="margin-top:0;margin-bottom:10px;">
+          <button type="button" class="pay-choice-btn active" id="chkFulfillmentDeliveryBtn" data-action="set-fulfillment" data-fulfillment="delivery">
+            Home Delivery
+            <span>Flat ₹200 shipping</span>
+          </button>
+          <button type="button" class="pay-choice-btn" id="chkFulfillmentPickupBtn" data-action="set-fulfillment" data-fulfillment="pickup">
+            Shop Pickup (₹0)
+            <span>Kejriwal Bhawan, Paltan Bazaar</span>
+          </button>
+        </div>
+
+        <div class="pickup-info-box" id="pickupLocationBox">
+          ✓ Free Shop Pickup selected (₹0): Kejriwal Bhawan, Opp. ICICI Bank, G.S. Road, Paltan Bazaar, Guwahati 781008.
+        </div>
+
         <div class="form-grid" style="margin-bottom:10px;">
           <div class="field"><label>Customer Full Name *</label><input type="text" id="custName" placeholder="e.g. Rohan Sharma" /></div>
           <div class="field"><label>Mobile Number (WhatsApp) *</label><input type="tel" id="custPhone" placeholder="+91 98640 XXXXX" /></div>
-          <div class="field"><label>Delivery Address *</label><input type="text" id="custAddress" placeholder="Full Guwahati / Assam Address" /></div>
+          <div class="field"><label id="custAddressLabel">Delivery Address *</label><input type="text" id="custAddress" placeholder="Full Guwahati / Assam Address" /></div>
           <div class="field"><label>GSTIN (Optional)</label><input type="text" id="custGstin" placeholder="18AABCT1234F1Z5" /></div>
         </div>
 
@@ -1152,7 +1250,7 @@
 
         <div class="upi-box" id="razorpayPaymentSection" style="display:none;">
           <strong style="font-size:14px;">Pay Securely via Razorpay (Cards, EMI, Netbanking &amp; UPI)</strong>
-          <p style="font-size:12.5px;color:#4B5563;">Supports high-value credit/debit card transactions above ₹1,00,000. Replace <code style="font-family:monospace;">RAZORPAY_KEY_ID</code> with your live Key ID once KYC is approved.</p>
+          <p style="font-size:12.5px;color:var(--muted);">Supports high-value credit/debit card transactions above ₹1,00,000. Replace <code style="font-family:monospace;">RAZORPAY_KEY_ID</code> with your live Key ID once KYC is approved.</p>
           <button type="button" class="btn btn-dark" style="width:100%;" data-action="launch-razorpay">Pay Now with Razorpay</button>
           <div id="razorpayStatusFeedback" style="font-size:12px;font-weight:700;color:#059669;"></div>
         </div>
@@ -1177,9 +1275,17 @@
 
   <div class="toast" id="toastBox"></div>
 
-  <!-- Firebase Firestore Sync -->
+  <!-- Firebase Auth, Password Reset, Firestore Sync & Saved Customer Profile -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
     import {
       getFirestore,
       collection,
@@ -1204,7 +1310,57 @@
 
     try {
       const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
       const db = getFirestore(app);
+
+      window.tpAuth = {
+        currentUser: null,
+        async signUpCustomer({ name, phone, email, password, address, gstin }) {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          const profile = {
+            uid: cred.user.uid,
+            name,
+            phone,
+            email,
+            address,
+            gstin,
+            updatedAt: Date.now()
+          };
+          await setDoc(doc(db, "users", cred.user.uid), profile);
+          return profile;
+        },
+        async loginCustomer(email, password) {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          const snap = await getDoc(doc(db, "users", cred.user.uid));
+          return snap.exists() ? snap.data() : { uid: cred.user.uid, email };
+        },
+        async resetCustomerPassword(email) {
+          await sendPasswordResetEmail(auth, email);
+        },
+        async saveCustomerProfile(profile) {
+          if (!auth.currentUser) return;
+          const payload = { ...profile, uid: auth.currentUser.uid, email: auth.currentUser.email, updatedAt: Date.now() };
+          await setDoc(doc(db, "users", auth.currentUser.uid), payload, { merge: true });
+          return payload;
+        },
+        async logoutCustomer() {
+          await signOut(auth);
+        }
+      };
+
+      onAuthStateChanged(auth, async (user) => {
+        window.tpAuth.currentUser = user;
+        if (user) {
+          let profile = { uid: user.uid, email: user.email };
+          try {
+            const snap = await getDoc(doc(db, "users", user.uid));
+            if (snap.exists()) profile = { ...profile, ...snap.data() };
+          } catch (e) {}
+          if (window.onCustomerAuthChange) window.onCustomerAuthChange(profile);
+        } else {
+          if (window.onCustomerAuthChange) window.onCustomerAuthChange(null);
+        }
+      });
 
       window.tpCloud = {
         async saveOrderAndDeductStock(order) {
@@ -1279,13 +1435,15 @@
     })();
   </script>
 
-  <!-- Storefront, Visual Category Tiles, Flyout Sub-Menus, Razorpay & Courier Tracker -->
+  <!-- Storefront & Saved Customer Account Logic -->
   <script>
     (function () {
       const STORAGE_KEY = "technopoint_ghy_orders_v2";
+      const ACCOUNT_CACHE_KEY = "tp_customer_account_v1";
       const STORE_UPI_ID = "Vyapar.173921633569@hdfcbank";
       const RAZORPAY_KEY_ID = "rzp_test_YourKeyIdHere";
       const STORE_WHATSAPP = "919476852503";
+      const PICKUP_ADDRESS = "Store Pickup: Kejriwal Bhawan, Opp. ICICI Bank, G.S. Road, Paltan Bazaar, Guwahati 781008";
       const FLAT_SHIPPING_INR = 200;
 
       const POLICIES = {
@@ -1295,19 +1453,19 @@
         },
         terms: {
           title: "Terms & Conditions",
-          html: "<p>All orders placed on Techno Point Guwahati are subject to stock availability and payment verification. Prices include applicable taxes unless stated otherwise, and a flat ₹200 shipping charge applies to orders.</p><p style='margin-top:10px;'>Custom PC configurations should be verified for component compatibility prior to dispatch or assembly.</p>"
+          html: "<p>All orders placed on Techno Point Guwahati are subject to stock availability and payment verification. Prices include applicable taxes unless stated otherwise, and a flat ₹200 shipping charge applies to home delivery orders (₹0 for Paltan Bazaar store pickup).</p><p style='margin-top:10px;'>Custom PC configurations should be verified for component compatibility prior to dispatch or assembly.</p>"
         },
         privacy: {
           title: "Privacy Policy",
-          html: "<p>We collect only the customer name, mobile number, delivery address, and optional GSTIN required to process orders, issue invoices, and coordinate delivery or store pickup.</p><p style='margin-top:10px;'>We do not sell customer contact details to third-party data brokers.</p>"
+          html: "<p>We collect only the customer name, mobile number, delivery or pickup address, and optional GSTIN required to process orders, issue invoices, and coordinate delivery or store pickup.</p><p style='margin-top:10px;'>We do not sell customer contact details to third-party data brokers.</p>"
         },
         refund: {
           title: "Refund & Cancellation Policy",
-          html: "<p>Orders can be cancelled prior to dispatch by contacting our Paltan Bazaar desk (+91 94768 52503). Once verified payments are approved for refund, eligible refunds are processed back to the original payment method within 5–7 business days.</p><p style='margin-top:10px;'>Manufacturer warranty claims follow authorized brand service policies.</p>"
+          html: "<p>Orders can be cancelled prior to dispatch or pickup by contacting our Paltan Bazaar desk (+91 94768 52503). Once verified payments are approved for refund, eligible refunds are processed back to the original payment method within 5–7 business days.</p><p style='margin-top:10px;'>Manufacturer warranty claims follow authorized brand service policies.</p>"
         },
         shipping: {
-          title: "Shipping & Delivery Policy",
-          html: "<p>Orders ship at a flat ₹200 shipping rate. Local Guwahati orders are coordinated for quick dispatch or store pickup from Paltan Bazaar, while out-of-city orders across Assam are dispatched via courier with tracking updates shared in your order tracker.</p>"
+          title: "Shipping & Store Pickup Policy",
+          html: "<p>Home delivery orders ship at a flat ₹200 rate, or you can select <strong>Store Pickup (₹0)</strong> at checkout and collect directly from Kejriwal Bhawan, Paltan Bazaar, Guwahati 781008.</p>"
         }
       };
 
@@ -1346,12 +1504,12 @@
       const ALL_BRANDS = FEATURED_BRANDS.map((b) => b.name).concat(["ADATA", "Ant Esports", "Antec", "ASRock", "BenQ", "Brother", "Canon", "Cooler Master", "CP Plus", "Crucial", "Dahua", "DeepCool", "Dell", "D-Link", "EVM", "G.Skill", "HyperX", "Kingston", "LG", "Lian Li", "Logitech", "NZXT", "Sapphire", "Seagate", "TP-Link", "WD", "ZOTAC"]);
 
       const SVG_ART = {
-        rigWhite: `<svg viewBox="0 0 220 180" width="180" height="145"><rect x="48" y="14" width="124" height="152" rx="14" fill="#F8FAFC" stroke="#EF4444" stroke-width="2.5"/><rect x="60" y="26" width="76" height="122" rx="8" fill="#111827"/><circle cx="152" cy="48" r="11" fill="none" stroke="#EF4444" stroke-width="3"/><circle cx="152" cy="84" r="11" fill="none" stroke="#F59E0B" stroke-width="3"/><circle cx="152" cy="120" r="11" fill="none" stroke="#EF4444" stroke-width="3"/><rect x="70" y="76" width="56" height="14" rx="4" fill="#EF4444"/></svg>`,
-        rigDark: `<svg viewBox="0 0 220 180" width="180" height="145"><rect x="48" y="14" width="124" height="152" rx="14" fill="#111827" stroke="#EF4444" stroke-width="2.5"/><rect x="60" y="26" width="76" height="122" rx="8" fill="#030712"/><circle cx="152" cy="48" r="11" fill="none" stroke="#EF4444" stroke-width="3"/><circle cx="152" cy="84" r="11" fill="none" stroke="#F59E0B" stroke-width="3"/><circle cx="152" cy="120" r="11" fill="none" stroke="#EF4444" stroke-width="3"/><rect x="68" y="74" width="60" height="16" rx="4" fill="#EF4444"/></svg>`,
-        laptop: `<svg viewBox="0 0 220 160" width="175" height="130"><rect x="42" y="22" width="136" height="86" rx="8" fill="#111827" stroke="#EF4444" stroke-width="2.5"/><path d="M56 88 L96 48 L128 74 L164 38" stroke="#F59E0B" stroke-width="3" fill="none"/><path d="M24 112 H196 L184 128 H36 Z" fill="#4B5563"/></svg>`,
-        gpu: `<svg viewBox="0 0 220 150" width="175" height="120"><rect x="24" y="34" width="172" height="78" rx="10" fill="#1F2937" stroke="#EF4444" stroke-width="2.2"/><circle cx="66" cy="73" r="22" fill="#111827" stroke="#EF4444" stroke-width="2.5"/><circle cx="116" cy="73" r="22" fill="#111827" stroke="#F59E0B" stroke-width="2.5"/><circle cx="164" cy="73" r="18" fill="#111827" stroke="#EF4444" stroke-width="2.5"/></svg>`,
-        printer: `<svg viewBox="0 0 220 150" width="175" height="120"><rect x="58" y="20" width="104" height="32" rx="4" fill="#E5E7EB"/><rect x="34" y="48" width="152" height="62" rx="10" fill="#1E293B" stroke="#EF4444" stroke-width="2"/><rect x="62" y="92" width="96" height="36" rx="4" fill="#F9FAFB"/><circle cx="166" cy="64" r="5" fill="#EF4444"/></svg>`,
-        cctv: `<svg viewBox="0 0 220 150" width="175" height="120"><path d="M52 54 L154 34 L166 84 L64 104 Z" fill="#F9FAFB" stroke="#EF4444" stroke-width="2.2"/><circle cx="158" cy="60" r="16" fill="#111827" stroke="#EF4444" stroke-width="3"/><circle cx="158" cy="60" r="6" fill="#EF4444"/><path d="M84 98 L72 132 H104" stroke="#6B7280" stroke-width="4" fill="none"/></svg>`
+        rigWhite: `<svg viewBox="0 0 220 180" width="180" height="145"><rect x="48" y="14" width="124" height="152" rx="14" fill="#F8FAFC" stroke="#EF4444" stroke-width="2.5"/><rect x="60" y="26" width="76" height="122" rx="8" fill="#0F172A"/><circle cx="152" cy="48" r="11" fill="none" stroke="#EF4444" stroke-width="3"/><circle cx="152" cy="84" r="11" fill="none" stroke="#F59E0B" stroke-width="3"/><circle cx="152" cy="120" r="11" fill="none" stroke="#EF4444" stroke-width="3"/><rect x="70" y="76" width="56" height="14" rx="4" fill="#EF4444"/></svg>`,
+        rigDark: `<svg viewBox="0 0 220 180" width="180" height="145"><rect x="48" y="14" width="124" height="152" rx="14" fill="#0F172A" stroke="#EF4444" stroke-width="2.5"/><rect x="60" y="26" width="76" height="122" rx="8" fill="#020617"/><circle cx="152" cy="48" r="11" fill="none" stroke="#EF4444" stroke-width="3"/><circle cx="152" cy="84" r="11" fill="none" stroke="#F59E0B" stroke-width="3"/><circle cx="152" cy="120" r="11" fill="none" stroke="#EF4444" stroke-width="3"/><rect x="68" y="74" width="60" height="16" rx="4" fill="#EF4444"/></svg>`,
+        laptop: `<svg viewBox="0 0 220 160" width="175" height="130"><rect x="42" y="22" width="136" height="86" rx="8" fill="#0F172A" stroke="#EF4444" stroke-width="2.5"/><path d="M56 88 L96 48 L128 74 L164 38" stroke="#F59E0B" stroke-width="3" fill="none"/><path d="M24 112 H196 L184 128 H36 Z" fill="#475569"/></svg>`,
+        gpu: `<svg viewBox="0 0 220 150" width="175" height="120"><rect x="24" y="34" width="172" height="78" rx="10" fill="#1E293B" stroke="#EF4444" stroke-width="2.2"/><circle cx="66" cy="73" r="22" fill="#0F172A" stroke="#EF4444" stroke-width="2.5"/><circle cx="116" cy="73" r="22" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5"/><circle cx="164" cy="73" r="18" fill="#0F172A" stroke="#EF4444" stroke-width="2.5"/></svg>`,
+        printer: `<svg viewBox="0 0 220 150" width="175" height="120"><rect x="58" y="20" width="104" height="32" rx="4" fill="#E2E8F0"/><rect x="34" y="48" width="152" height="62" rx="10" fill="#1E293B" stroke="#EF4444" stroke-width="2"/><rect x="62" y="92" width="96" height="36" rx="4" fill="#F8FAFC"/><circle cx="166" cy="64" r="5" fill="#EF4444"/></svg>`,
+        cctv: `<svg viewBox="0 0 220 150" width="175" height="120"><path d="M52 54 L154 34 L166 84 L64 104 Z" fill="#F8FAFC" stroke="#EF4444" stroke-width="2.2"/><circle cx="158" cy="60" r="16" fill="#0F172A" stroke="#EF4444" stroke-width="3"/><circle cx="158" cy="60" r="6" fill="#EF4444"/><path d="M84 98 L72 132 H104" stroke="#64748B" stroke-width="4" fill="none"/></svg>`
       };
 
       const STAGE_META = [
@@ -1365,13 +1523,13 @@
       ];
 
       const DEFAULT_PRODUCTS = [
-        { id: "rig-5090", name: "Techno Founders RTX 5090 Obsidian", category: "Prebuilt PCs", subCategory: "Gaming Prebuilt PCs", brand: "Techno Point", price: 349990, mrp: 389990, stock: 3, badge: "RTX 5090 FLAGSHIP", featured: true, svgKey: "rigDark", imageUrl: "", galleryImages: [], specs: "Ryzen 9 9950X3D • RTX 5090 32GB GDDR7 • 64GB DDR5 • 4TB Gen5 NVMe", variants: [] },
-        { id: "lap-rog-g16", name: "ASUS ROG Strix G16 (2026) RTX 4070", category: "Laptops", subCategory: "Gaming Laptops", brand: "ASUS", price: 139990, mrp: 158990, stock: 5, badge: "240HZ NEBULA", featured: true, svgKey: "laptop", imageUrl: "", galleryImages: [], specs: "Intel Core i9-14900HX • RTX 4070 8GB • 16GB DDR5 • 1TB SSD", variants: [] },
-        { id: "lap-acer-nitro", name: "Acer Nitro V 16 RTX 4060 Gaming Laptop", category: "Laptops", subCategory: "Gaming Laptops", brand: "Acer", price: 82990, mrp: 96990, stock: 7, badge: "165HZ WUXGA", featured: true, svgKey: "laptop", imageUrl: "", galleryImages: [], specs: "AMD Ryzen 7 8845HS • RTX 4060 8GB • 16GB DDR5 • 1TB Gen4 SSD", variants: [] },
-        { id: "ram-corsair-32d5", name: "Corsair Vengeance 32GB (2x16GB) DDR5 6000MHz", category: "Memory (RAM)", subCategory: "DDR5 Desktop RAM", brand: "Corsair", price: 10890, mrp: 13500, stock: 12, badge: "DDR5 EXPO", featured: false, svgKey: "gpu", imageUrl: "", galleryImages: [], specs: "32GB Dual Channel Kit • 6000MT/s • Intel XMP & AMD EXPO Ready", variants: [] },
-        { id: "ssd-samsung-990", name: "Samsung 990 PRO 2TB PCIe Gen4 NVMe SSD", category: "Storage (SSD & HDD)", subCategory: "Gen4 NVMe M.2 SSD", brand: "Samsung", price: 16490, mrp: 21999, stock: 10, badge: "7450 MB/S", featured: false, svgKey: "gpu", imageUrl: "", galleryImages: [], specs: "2TB M.2 2280 NVMe • Up to 7,450 MB/s Read • 5-Year Warranty", variants: [] },
-        { id: "prt-epson-l3250", name: "Epson EcoTank L3250 Wi-Fi All-in-One", category: "Printers & Scanners", subCategory: "EcoTank & Ink Tank Printers", brand: "Epson", price: 14490, mrp: 17999, stock: 14, badge: "INK TANK", featured: false, svgKey: "printer", imageUrl: "", galleryImages: [], specs: "Print, Scan, Copy • Wireless Direct • Ultra-Low 9 Paise/Page Cost", variants: [] },
-        { id: "cctv-hik-4ch", name: "Hikvision 4-Channel 5MP ColorVu CCTV Kit", category: "CCTV & Networking", subCategory: "ColorVu & IP CCTV Kits", brand: "Hikvision", price: 13990, mrp: 18500, stock: 11, badge: "FREE INSTALL GHY", featured: false, svgKey: "cctv", imageUrl: "", galleryImages: [], specs: "4x 5MP Night-Color Cameras • 1TB Surveillance HDD • Mobile Live View", variants: [] }
+        { id: "rig-5090", name: "Techno Founders RTX 5090 Obsidian", category: "Prebuilt PCs", subCategory: "Gaming Prebuilt PCs", brand: "Techno Point", price: 349990, mrp: 389990, stock: 3, badge: "RTX 5090 FLAGSHIP", featured: true, dealZone: true, svgKey: "rigDark", imageUrl: "", galleryImages: [], specs: "Ryzen 9 9950X3D • RTX 5090 32GB GDDR7 • 64GB DDR5 • 4TB Gen5 NVMe", variants: [] },
+        { id: "lap-rog-g16", name: "ASUS ROG Strix G16 (2026) RTX 4070", category: "Laptops", subCategory: "Gaming Laptops", brand: "ASUS", price: 139990, mrp: 158990, stock: 5, badge: "240HZ NEBULA", featured: true, dealZone: true, svgKey: "laptop", imageUrl: "", galleryImages: [], specs: "Intel Core i9-14900HX • RTX 4070 8GB • 16GB DDR5 • 1TB SSD", variants: [] },
+        { id: "lap-acer-nitro", name: "Acer Nitro V 16 RTX 4060 Gaming Laptop", category: "Laptops", subCategory: "Gaming Laptops", brand: "Acer", price: 82990, mrp: 96990, stock: 7, badge: "165HZ WUXGA", featured: true, dealZone: true, svgKey: "laptop", imageUrl: "", galleryImages: [], specs: "AMD Ryzen 7 8845HS • RTX 4060 8GB • 16GB DDR5 • 1TB Gen4 SSD", variants: [] },
+        { id: "ram-corsair-32d5", name: "Corsair Vengeance 32GB (2x16GB) DDR5 6000MHz", category: "Memory (RAM)", subCategory: "DDR5 Desktop RAM", brand: "Corsair", price: 10890, mrp: 13500, stock: 12, badge: "DDR5 EXPO", featured: false, dealZone: false, svgKey: "gpu", imageUrl: "", galleryImages: [], specs: "32GB Dual Channel Kit • 6000MT/s • Intel XMP & AMD EXPO Ready", variants: [] },
+        { id: "ssd-samsung-990", name: "Samsung 990 PRO 2TB PCIe Gen4 NVMe SSD", category: "Storage (SSD & HDD)", subCategory: "Gen4 NVMe M.2 SSD", brand: "Samsung", price: 16490, mrp: 21999, stock: 10, badge: "7450 MB/S", featured: false, dealZone: false, svgKey: "gpu", imageUrl: "", galleryImages: [], specs: "2TB M.2 2280 NVMe • Up to 7,450 MB/s Read • 5-Year Warranty", variants: [] },
+        { id: "prt-epson-l3250", name: "Epson EcoTank L3250 Wi-Fi All-in-One", category: "Printers & Scanners", subCategory: "EcoTank & Ink Tank Printers", brand: "Epson", price: 14490, mrp: 17999, stock: 14, badge: "INK TANK", featured: false, dealZone: false, svgKey: "printer", imageUrl: "", galleryImages: [], specs: "Print, Scan, Copy • Wireless Direct • Ultra-Low 9 Paise/Page Cost", variants: [] },
+        { id: "cctv-hik-4ch", name: "Hikvision 4-Channel 5MP ColorVu CCTV Kit", category: "CCTV & Networking", subCategory: "ColorVu & IP CCTV Kits", brand: "Hikvision", price: 13990, mrp: 18500, stock: 11, badge: "FREE INSTALL GHY", featured: false, dealZone: false, svgKey: "cctv", imageUrl: "", galleryImages: [], specs: "4x 5MP Night-Color Cameras • 1TB Surveillance HDD • Mobile Live View", variants: [] }
       ];
 
       const COUPONS = [
@@ -1403,8 +1561,12 @@
       let recentIds = JSON.parse(localStorage.getItem("tp_recent_v1") || "[]");
       let customReviews = JSON.parse(localStorage.getItem("tp_reviews_v1") || "{}");
 
+      let customerProfile = JSON.parse(localStorage.getItem(ACCOUNT_CACHE_KEY) || "null");
+      let authModalMode = "login";
+
       let cart = [];
       let appliedCoupon = null;
+      let fulfillmentMode = "delivery";
       let payMode = "UPI";
       let verifiedRefCode = "";
       let razorpayPaymentId = "";
@@ -1417,7 +1579,131 @@
           localStorage.setItem("tp_compare_v1", JSON.stringify(compareIds));
           localStorage.setItem("tp_recent_v1", JSON.stringify(recentIds));
           localStorage.setItem("tp_reviews_v1", JSON.stringify(customReviews));
+          if (customerProfile) localStorage.setItem(ACCOUNT_CACHE_KEY, JSON.stringify(customerProfile));
+          else localStorage.removeItem(ACCOUNT_CACHE_KEY);
         } catch (e) {}
+      }
+
+      function applyCustomerProfileToCheckout() {
+        const banner = document.getElementById("autofillBanner");
+        if (!customerProfile) {
+          banner.style.display = "none";
+          return;
+        }
+        if (customerProfile.name && !document.getElementById("custName").value) {
+          document.getElementById("custName").value = customerProfile.name;
+        }
+        if (customerProfile.phone && !document.getElementById("custPhone").value) {
+          document.getElementById("custPhone").value = customerProfile.phone;
+        }
+        if (fulfillmentMode === "pickup") {
+          document.getElementById("custAddress").value = PICKUP_ADDRESS;
+        } else if (customerProfile.address && !document.getElementById("custAddress").value) {
+          document.getElementById("custAddress").value = customerProfile.address;
+        }
+        if (customerProfile.gstin && !document.getElementById("custGstin").value) {
+          document.getElementById("custGstin").value = customerProfile.gstin;
+        }
+        banner.style.display = "block";
+        banner.textContent = `✓ Auto-filled saved details for ${customerProfile.name || customerProfile.email}`;
+      }
+
+      function updateAccountHeaderUI() {
+        const btn = document.getElementById("accountHeaderBtn");
+        const lbl = document.getElementById("accountBtnLabel");
+        if (customerProfile && (customerProfile.name || customerProfile.email)) {
+          btn.classList.add("logged-in");
+          lbl.textContent = (customerProfile.name || customerProfile.email).split(" ")[0].slice(0, 12);
+        } else {
+          btn.classList.remove("logged-in");
+          lbl.textContent = "Log In";
+        }
+      }
+
+      window.onCustomerAuthChange = function (profile) {
+        customerProfile = profile;
+        saveState();
+        updateAccountHeaderUI();
+        if (document.getElementById("accountModal").classList.contains("open")) {
+          renderAccountModal();
+        }
+      };
+
+      function renderAccountModal() {
+        const titleEl = document.getElementById("accountModalTitle");
+        const subEl = document.getElementById("accountModalSub");
+        const bodyEl = document.getElementById("accountModalBody");
+
+        if (customerProfile) {
+          titleEl.textContent = "My Saved Account";
+          subEl.textContent = customerProfile.email || "";
+          const myOrders = Store.orders.filter(
+            (o) => (customerProfile.phone && o.phone && o.phone.replace(/\D/g, "").slice(-10) === customerProfile.phone.replace(/\D/g, "").slice(-10)) ||
+                   (customerProfile.name && o.customer && o.customer.toLowerCase() === customerProfile.name.toLowerCase())
+          );
+
+          bodyEl.innerHTML = `
+            <form id="saveProfileForm" class="form-grid" style="margin-bottom:14px;">
+              <div class="field"><label>Full Name *</label><input type="text" id="accName" value="${(customerProfile.name || "").replace(/"/g, "&quot;")}" required /></div>
+              <div class="field"><label>Mobile Number *</label><input type="tel" id="accPhone" value="${(customerProfile.phone || "").replace(/"/g, "&quot;")}" required /></div>
+              <div class="field" style="grid-column:1/-1;"><label>Saved Delivery Address *</label><input type="text" id="accAddress" value="${(customerProfile.address || "").replace(/"/g, "&quot;")}" required /></div>
+              <div class="field" style="grid-column:1/-1;"><label>Saved GSTIN (Optional)</label><input type="text" id="accGstin" value="${(customerProfile.gstin || "").replace(/"/g, "&quot;")}" /></div>
+              <div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+                <button type="submit" class="btn btn-red" style="flex:1;">Save My Details</button>
+                <button type="button" class="btn btn-outline" data-action="customer-logout">Log Out</button>
+              </div>
+            </form>
+
+            <div style="border-top:1px solid var(--border-soft);padding-top:14px;">
+              <strong style="font-size:13.5px;display:block;margin-bottom:8px;">Recent Orders (${myOrders.length})</strong>
+              ${myOrders.length ? myOrders.slice(0, 4).map((o) => `
+                <div class="cart-row" style="margin-bottom:8px;">
+                  <div>
+                    <strong style="font-size:13px;">${o.id}</strong> • <span style="font-size:12px;color:var(--muted);">${o.status}</span>
+                    <div style="font-size:12.5px;font-weight:700;">${formatINR(o.total)}</div>
+                  </div>
+                  <button type="button" class="btn btn-outline" style="min-height:32px;padding:4px 10px;font-size:12px;" data-action="track-this-order" data-id="${o.id}" data-phone="${o.phone}">Track</button>
+                </div>
+              `).join("") : `<p style="font-size:12.5px;color:var(--muted);">No orders placed under this account yet.</p>`}
+            </div>
+          `;
+          return;
+        }
+
+        titleEl.textContent = authModalMode === "signup" ? "Create Customer Account" : "Customer Log In";
+        subEl.textContent = "Save your delivery address, contact number & GSTIN for faster checkout";
+
+        bodyEl.innerHTML = `
+          <div class="auth-mode-tabs">
+            <button type="button" class="auth-mode-tab ${authModalMode === "login" ? "active" : ""}" data-action="switch-auth-mode" data-mode="login">Log In</button>
+            <button type="button" class="auth-mode-tab ${authModalMode === "signup" ? "active" : ""}" data-action="switch-auth-mode" data-mode="signup">Sign Up</button>
+          </div>
+
+          <form id="customerAuthForm" style="display:grid;gap:12px;">
+            ${authModalMode === "signup" ? `
+              <div class="form-grid">
+                <div class="field"><label>Full Name *</label><input type="text" id="authName" placeholder="e.g. Rohan Sharma" required /></div>
+                <div class="field"><label>Mobile Number *</label><input type="tel" id="authPhone" placeholder="+91 98640 XXXXX" required /></div>
+              </div>
+              <div class="field"><label>Delivery Address *</label><input type="text" id="authAddress" placeholder="Full Guwahati / Assam Address" required /></div>
+              <div class="field"><label>GSTIN (Optional)</label><input type="text" id="authGstin" placeholder="18AABCT1234F1Z5" /></div>
+            ` : ""}
+
+            <div class="field"><label>Email Address *</label><input type="email" id="authEmail" placeholder="you@example.com" required /></div>
+            <div class="field"><label>Password *</label><input type="password" id="authPassword" placeholder="At least 6 characters" minlength="6" required /></div>
+
+            ${authModalMode === "login" ? `
+              <div style="text-align:right;margin-top:-4px;">
+                <button type="button" data-action="forgot-customer-password" style="font-size:12px;font-weight:700;color:var(--red);">Forgot Password?</button>
+              </div>
+            ` : ""}
+
+            <div id="customerAuthError" style="font-size:12.5px;color:var(--red);font-weight:700;min-height:18px;"></div>
+            <button type="submit" class="btn btn-red" id="customerAuthSubmitBtn" style="width:100%;">
+              ${authModalMode === "signup" ? "Create Account & Save Details" : "Log In to My Account"}
+            </button>
+          </form>
+        `;
       }
 
       window.applyCloudProducts = function (cloudList) {
@@ -1651,7 +1937,7 @@
                   <span class="pdp-price">${formatINR(prod.price)}</span>
                   ${prod.mrp > prod.price ? `<span class="pdp-mrp">MRP ${formatINR(prod.mrp)}</span>` : ""}
                   ${discountPct > 0 ? `<span class="pdp-save">SAVE ${discountPct}%</span>` : ""}
-                  <div style="font-size:12px;color:var(--muted);margin-top:4px;">Flat ₹200 shipping • UPI QR &amp; Razorpay Cards • GST invoice</div>
+                  <div style="font-size:12px;color:var(--muted);margin-top:4px;">Flat ₹200 delivery or Free Paltan Bazaar Pickup • UPI QR &amp; Razorpay Cards • GST invoice</div>
                 </div>
 
                 <table class="pdp-spec-table">
@@ -1690,7 +1976,7 @@
                         <strong style="font-size:13.5px;">${item.author}</strong>
                         <span style="color:var(--amber);font-weight:800;font-size:12.5px;">${"★".repeat(Number(item.rating) || 5)}</span>
                       </div>
-                      <p style="font-size:13px;color:#374151;">${item.comment}</p>
+                      <p style="font-size:13px;color:var(--ink-2);">${item.comment}</p>
                     </div>
                   `).join("")}
                 </div>
@@ -1751,7 +2037,7 @@
 
           gridEl.innerHTML = items.length
             ? items.map(renderProductCard).join("")
-            : `<div style="grid-column:1/-1;background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:36px;text-align:center;"><h3>No products listed under ${brandName}${pageSubFilter !== "All" ? " — " + pageSubFilter : ""} yet</h3><p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Add ${brandName} items in Apex Studio and they will appear automatically on this tab.</p><a href="#home" class="btn btn-red">Back to Storefront</a></div>`;
+            : `<div style="grid-column:1/-1;background:#FFFFFF;border:1px solid var(--border);border-radius:var(--radius);padding:36px;text-align:center;"><h3>No products listed under ${brandName}${pageSubFilter !== "All" ? " — " + pageSubFilter : ""} yet</h3><p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Add ${brandName} items in Apex Studio and they will appear automatically on this tab.</p><a href="#home" class="btn btn-red">Back to Storefront</a></div>`;
           return;
         }
 
@@ -1761,7 +2047,7 @@
           bannerEl.innerHTML = `<h1>Products Starting With "${ch}"</h1><p>Browse all hardware starting with ${ch}.</p>`;
           tabsEl.innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((l) => `<a href="#letter/${l}" class="tab-pill ${l === ch ? "active" : ""}">${l}</a>`).join("");
           const items = Store.products.filter((p) => (p.name || "").trim().toUpperCase().startsWith(ch));
-          gridEl.innerHTML = items.length ? items.map(renderProductCard).join("") : `<div style="grid-column:1/-1;background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:36px;text-align:center;"><h3>No products starting with "${ch}"</h3><a href="#home" class="btn btn-red" style="margin-top:12px;">Back to Store</a></div>`;
+          gridEl.innerHTML = items.length ? items.map(renderProductCard).join("") : `<div style="grid-column:1/-1;background:#FFFFFF;border:1px solid var(--border);border-radius:var(--radius);padding:36px;text-align:center;"><h3>No products starting with "${ch}"</h3><a href="#home" class="btn btn-red" style="margin-top:12px;">Back to Store</a></div>`;
           return;
         }
 
@@ -1782,13 +2068,12 @@
 
         gridEl.innerHTML = items.length
           ? items.map(renderProductCard).join("")
-          : `<div style="grid-column:1/-1;background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:36px;text-align:center;"><h3>No products in "${pageSubFilter !== "All" ? pageSubFilter : catName}" yet</h3><p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Add items under this subdivision in Apex Studio to display them here.</p><a href="#home" class="btn btn-red">Back to Store</a></div>`;
+          : `<div style="grid-column:1/-1;background:#FFFFFF;border:1px solid var(--border);border-radius:var(--radius);padding:36px;text-align:center;"><h3>No products in "${pageSubFilter !== "All" ? pageSubFilter : catName}" yet</h3><p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Add items under this subdivision in Apex Studio to display them here.</p><a href="#home" class="btn btn-red">Back to Store</a></div>`;
       }
 
       function renderCleanNavigation() {
         const cats = Object.keys(CATEGORY_CATALOG);
 
-        // 1. Desktop Left Sidebar with Smooth Hover Flyouts
         document.getElementById("cleanSidebarList").innerHTML = cats.map((cat) => {
           const entry = CATEGORY_CATALOG[cat];
           return `
@@ -1813,12 +2098,10 @@
           `;
         }).join("");
 
-        // 2. Mobile / Tablet One-Tap Pill Strip
         document.getElementById("mobileCategoryPills").innerHTML = cats.map((cat) => `
           <a href="#category/${encodeURIComponent(cat)}" class="mob-cat-pill">${CATEGORY_CATALOG[cat].short}</a>
         `).join("");
 
-        // 3. Visual Shop by Category Tiles on Home Page
         document.getElementById("visualCategoryGrid").innerHTML = cats.map((cat) => {
           const entry = CATEGORY_CATALOG[cat];
           const count = Store.products.filter((p) => normalizeCategory(p) === cat).length;
@@ -1831,12 +2114,10 @@
           `;
         }).join("");
 
-        // 4. Clean Brand Grid
         document.getElementById("cleanBrandGrid").innerHTML = FEATURED_BRANDS.map((b) => `
           <a href="#brand/${encodeURIComponent(b.name)}" class="brand-card"><strong>${b.name}</strong><span>${b.tag}</span></a>
         `).join("");
 
-        // 5. Slide-Out All Categories & A-Z Drawer
         const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
         document.getElementById("menuDrawerBody").innerHTML = `
           <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--red);margin-bottom:6px;">Browse A–Z</div>
@@ -1848,9 +2129,9 @@
               <details class="acc-item" open>
                 <summary class="acc-head"><span>${cat}</span><span>+</span></summary>
                 <div class="acc-sub">
-                  <a href="#category/${encodeURIComponent(cat)}" style="font-weight:700;color:#111827;" data-close-drawer="1">All ${cat}</a>
+                  <a href="#category/${encodeURIComponent(cat)}" style="font-weight:700;color:var(--ink);" data-close-drawer="1">All ${cat}</a>
                   ${entry.subs.map((s) => `<a href="#sub/${encodeURIComponent(cat)}/${encodeURIComponent(s)}" data-close-drawer="1">• ${s}</a>`).join("")}
-                  <div style="padding-top:4px;font-size:11.5px;color:#9CA3AF;">Brands: ${entry.brands.map((b) => `<a href="#brand/${encodeURIComponent(b)}" style="color:var(--red);font-weight:700;" data-close-drawer="1">${b}</a>`).join(", ")}</div>
+                  <div style="padding-top:4px;font-size:11.5px;color:#94A3B8;">Brands: ${entry.brands.map((b) => `<a href="#brand/${encodeURIComponent(b)}" style="color:var(--red);font-weight:700;" data-close-drawer="1">${b}</a>`).join(", ")}</div>
                 </div>
               </details>
             `;
@@ -1859,9 +2140,12 @@
       }
 
       function renderDealZoneAndRecent() {
-        const deals = Store.products
-          .filter((p) => (p.mrp && p.mrp > p.price) || p.featured)
-          .slice(0, 4);
+        const explicitDeals = Store.products.filter((p) => Boolean(p.dealZone));
+        const deals = (explicitDeals.length
+          ? explicitDeals
+          : Store.products.filter((p) => (p.mrp && p.mrp > p.price) || p.featured)
+        ).slice(0, 4);
+
         document.getElementById("dealZoneGrid").innerHTML = deals.length
           ? deals.map(renderProductCard).join("")
           : Store.products.slice(0, 4).map(renderProductCard).join("");
@@ -1924,7 +2208,7 @@
               <tr><th>Subdivision</th>${items.map((p) => `<td>${inferSubCategory(p)}</td>`).join("")}</tr>
               <tr><th>Rating</th>${items.map((p) => `<td>★ ${getReviewsForProduct(p).avg} (${getReviewsForProduct(p).count})</td>`).join("")}</tr>
               <tr><th>Stock</th>${items.map((p) => `<td>${p.stock > 0 ? `In Stock (${p.stock})` : "Out of Stock"}</td>`).join("")}</tr>
-              <tr><th>Specifications</th>${items.map((p) => `<td style="font-size:12px;color:#374151;">${p.specs}</td>`).join("")}</tr>
+              <tr><th>Specifications</th>${items.map((p) => `<td style="font-size:12px;color:var(--ink-2);">${p.specs}</td>`).join("")}</tr>
             </table>
           </div>
         `;
@@ -2063,7 +2347,7 @@
         }
 
         let rects = "";
-        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (grid[r][c] === 1) rects += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#111827"/>`;
+        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (grid[r][c] === 1) rects += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#0F172A"/>`;
         return `<svg viewBox="0 0 ${size + 4} ${size + 4}" width="126" height="126" shape-rendering="crispEdges"><rect width="${size + 4}" height="${size + 4}" fill="#FFFFFF"/>${rects}</svg>`;
       }
 
@@ -2120,7 +2404,7 @@
           const chosen = selectedBuild[st.key];
           const status = evaluatePartCompatibility(st.key, chosen, selectedBuild);
           const statusHtml = status.skipped
-            ? `<span style="font-size:12px;color:#9CA3AF;">Optional</span>`
+            ? `<span style="font-size:12px;color:#94A3B8;">Optional</span>`
             : status.ok
               ? `<span style="font-size:12px;font-weight:700;color:var(--emerald);">✓ ${status.reason}</span>`
               : `<span style="font-size:12px;font-weight:700;color:var(--red);">✕ ${status.reason}</span>`;
@@ -2134,7 +2418,7 @@
                 </select>
               </td>
               <td>${statusHtml}</td>
-              <td style="text-align:right;font-weight:800;color:${chosen ? "#111827" : "#9CA3AF"};">
+              <td style="text-align:right;font-weight:800;color:${chosen ? "var(--ink)" : "#94A3B8"};">
                 ${chosen ? formatINR(chosen.price) : "₹0"}
               </td>
               <td style="text-align:right;">
@@ -2220,7 +2504,7 @@
           <article class="prod-card">
             <div>
               <div class="prod-badges">
-                ${discountPct > 0 ? `<span class="badge-red">${discountPct}% OFF</span>` : `<span class="badge-red" style="background:#111827;">${brandLabel}</span>`}
+                ${discountPct > 0 ? `<span class="badge-red">${discountPct}% OFF</span>` : `<span class="badge-red" style="background:var(--ink);">${brandLabel}</span>`}
                 ${p.stock <= 0 ? `<span class="badge-out">Out of Stock</span>` : `<span class="badge-stock">In Stock (${p.stock})</span>`}
               </div>
               <a href="${prodUrl}" class="prod-thumb" style="margin-top:10px;">${getMediaHtml(p)}</a>
@@ -2261,6 +2545,7 @@
         renderHero();
         renderDealZoneAndRecent();
         renderWishlistAndCompareBadges();
+        updateAccountHeaderUI();
 
         let items = [...Store.products];
         if (sortBy === "alpha-asc") items.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
@@ -2287,9 +2572,45 @@
         if (appliedCoupon && subtotal >= appliedCoupon.minOrder) {
           discount = appliedCoupon.type === "percent" ? Math.round((subtotal * appliedCoupon.value) / 100) : appliedCoupon.value;
         }
-        const shipping = cart.length === 0 ? 0 : FLAT_SHIPPING_INR;
+        const shipping = cart.length === 0 || fulfillmentMode === "pickup" ? 0 : FLAT_SHIPPING_INR;
         const total = Math.max(0, subtotal - discount + shipping);
         return { subtotal, discount, shipping, total };
+      }
+
+      function syncFulfillmentUI() {
+        const isPickup = fulfillmentMode === "pickup";
+
+        document.getElementById("cartFulfillmentDeliveryBtn").classList.toggle("active", !isPickup);
+        document.getElementById("cartFulfillmentPickupBtn").classList.toggle("active", isPickup);
+        document.getElementById("chkFulfillmentDeliveryBtn").classList.toggle("active", !isPickup);
+        document.getElementById("chkFulfillmentPickupBtn").classList.toggle("active", isPickup);
+
+        document.getElementById("pickupLocationBox").style.display = isPickup ? "block" : "none";
+        document.getElementById("custAddressLabel").textContent = isPickup ? "Pickup / Contact Note *" : "Delivery Address *";
+        document.getElementById("checkoutSubHeader").textContent = isPickup
+          ? "UPI QR & Razorpay Cards • Free Paltan Bazaar Pickup (₹0)"
+          : "UPI QR & Razorpay Cards • Flat ₹200 Delivery";
+
+        const addrInput = document.getElementById("custAddress");
+        if (addrInput) {
+          if (isPickup && !addrInput.value.trim()) {
+            addrInput.value = PICKUP_ADDRESS;
+          } else if (!isPickup && addrInput.value.trim() === PICKUP_ADDRESS) {
+            addrInput.value = (customerProfile && customerProfile.address) || "";
+          }
+        }
+
+        const { subtotal, discount, shipping, total } = getCartTotals();
+        document.getElementById("cartShippingLabel").textContent = isPickup ? "Store Pickup" : "Shipping (Flat)";
+        document.getElementById("cartShippingText").textContent = cart.length === 0 ? "₹0" : (isPickup ? "FREE (₹0)" : formatINR(shipping));
+        document.getElementById("cartTotalText").textContent = formatINR(total);
+        document.getElementById("payModalAmount").textContent = formatINR(total);
+        document.getElementById("cartSubtotalText").textContent = formatINR(subtotal);
+        document.getElementById("cartDiscountText").textContent = `-${formatINR(discount)}`;
+
+        if (document.getElementById("checkoutModal").classList.contains("open")) {
+          renderPayChannel();
+        }
       }
 
       function renderCart() {
@@ -2306,7 +2627,7 @@
               <div>
                 <div style="font-size:11px;color:var(--red);font-weight:700;">${item.category}</div>
                 <div style="font-weight:700;font-size:14px;margin:2px 0;">${item.name}</div>
-                <div style="font-weight:800;color:#111827;">${formatINR(item.price * item.qty)}</div>
+                <div style="font-weight:800;color:var(--ink);">${formatINR(item.price * item.qty)}</div>
                 <div class="qty-box">
                   <button type="button" data-action="cart-qty" data-idx="${idx}" data-delta="-1">−</button>
                   <span style="font-size:13px;font-weight:700;">${item.qty}</span>
@@ -2318,11 +2639,7 @@
           `).join("");
         }
 
-        const { subtotal, discount, shipping, total } = getCartTotals();
-        document.getElementById("cartSubtotalText").textContent = formatINR(subtotal);
-        document.getElementById("cartDiscountText").textContent = `-${formatINR(discount)}`;
-        document.getElementById("cartShippingText").textContent = shipping === 0 ? "₹0" : formatINR(shipping);
-        document.getElementById("cartTotalText").textContent = formatINR(total);
+        syncFulfillmentUI();
         document.getElementById("proceedCheckoutBtn").disabled = cart.length === 0;
         document.getElementById("cartWhatsappFallbackBtn").disabled = cart.length === 0;
       }
@@ -2331,48 +2648,49 @@
         if (!cart.length) return;
         const { total, shipping } = getCartTotals();
         const name = (document.getElementById("custName") && document.getElementById("custName").value.trim()) || "Customer";
-        const address = (document.getElementById("custAddress") && document.getElementById("custAddress").value.trim()) || "Guwahati / Assam";
+        const modeText = fulfillmentMode === "pickup" ? "Store Pickup (Paltan Bazaar, ₹0)" : "Home Delivery (Flat ₹200)";
+        const address = (document.getElementById("custAddress") && document.getElementById("custAddress").value.trim()) || (fulfillmentMode === "pickup" ? PICKUP_ADDRESS : "Guwahati / Assam");
         const itemsText = cart.map((i) => `• ${i.name} x${i.qty} = ${formatINR(i.price * i.qty)}`).join("%0A");
-        const msg = `Hi%20Techno%20Point%20Guwahati!%20Order%20Inquiry:%0A*Name:*%20${encodeURIComponent(name)}%0A*Address:*%20${encodeURIComponent(address)}%0A${itemsText}%0A*Shipping:*%20${encodeURIComponent(formatINR(shipping))}%0A*Total%20Payable:%20${encodeURIComponent(formatINR(total))}*`;
+        const msg = `Hi%20Techno%20Point%20Guwahati!%20Order%20Inquiry:%0A*Name:*%20${encodeURIComponent(name)}%0A*Fulfillment:*%20${encodeURIComponent(modeText)}%0A*Address:*%20${encodeURIComponent(address)}%0A${itemsText}%0A*Shipping:*%20${encodeURIComponent(shipping === 0 ? "FREE (₹0)" : formatINR(shipping))}%0A*Total%20Payable:%20${encodeURIComponent(formatINR(total))}*`;
         window.open(`https://wa.me/${STORE_WHATSAPP}?text=${msg}`, "_blank", "noopener");
       }
 
       function showOrderBill(order) {
         const total = order.total;
         const discount = order.discount || 0;
-        const shipping = order.shipping ?? FLAT_SHIPPING_INR;
+        const shipping = order.shipping ?? (order.fulfillmentMode === "Store Pickup" ? 0 : FLAT_SHIPPING_INR);
         const baseTaxable = Math.round(total / 1.18);
         const cgst = Math.round((total - baseTaxable) / 2);
         const sgst = total - baseTaxable - cgst;
 
         document.getElementById("invoiceContent").innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #111827;padding-bottom:14px;margin-bottom:16px;gap:12px;flex-wrap:wrap;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:16px;gap:12px;flex-wrap:wrap;">
             <div>
               <h2 style="font-size:20px;font-weight:900;">TECHNO POINT GUWAHATI</h2>
-              <p style="font-size:12px;color:#4B5563;">Kejriwal Bhawan, Opp. ICICI Bank, G.S. Road, Paltan Bazaar, Guwahati 781008<br>GSTIN: 18AABFT8921K1Z4 • Ph: +91 94768 52503</p>
+              <p style="font-size:12px;color:var(--muted);">Kejriwal Bhawan, Opp. ICICI Bank, G.S. Road, Paltan Bazaar, Guwahati 781008<br>GSTIN: 18AABFT8921K1Z4 • Ph: +91 94768 52503</p>
             </div>
             <div style="text-align:right;">
-              <span style="background:#ECFDF5;color:#059669;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;">${order.status.toUpperCase()} • ${order.method}</span>
+              <span style="background:var(--emerald-soft);color:var(--emerald);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;">${order.status.toUpperCase()} • ${order.method}</span>
               <div style="font-size:13px;font-weight:800;margin-top:6px;">Bill #${order.id}</div>
-              <div style="font-size:11.5px;color:#4B5563;">Ref: ${order.paymentRef || "N/A"}</div>
+              <div style="font-size:11.5px;color:var(--muted);">Ref: ${order.paymentRef || "N/A"}</div>
             </div>
           </div>
           <div style="font-size:13px;margin-bottom:14px;">
             <strong>Billed To:</strong> ${order.customer} (${order.phone})<br>
-            <strong>Delivery Address:</strong> ${order.address || "Guwahati / Assam"} ${order.gstin ? `• <strong>GSTIN:</strong> ${order.gstin}` : ""}
+            <strong>Mode:</strong> ${order.fulfillmentMode || "Home Delivery"} • <strong>Address:</strong> ${order.address || "Guwahati / Assam"} ${order.gstin ? `• <strong>GSTIN:</strong> ${order.gstin}` : ""}
           </div>
           <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;">
-            <thead><tr style="background:#F3F4F6;"><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:center;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead>
+            <thead><tr style="background:var(--bg-subtle);"><th style="padding:8px;text-align:left;">Item</th><th style="padding:8px;text-align:center;">Qty</th><th style="padding:8px;text-align:right;">Amount</th></tr></thead>
             <tbody>
-              ${order.lineItems.map((i) => `<tr style="border-bottom:1px solid #E5E7EB;"><td style="padding:8px;">${i.name}</td><td style="padding:8px;text-align:center;">${i.qty}</td><td style="padding:8px;text-align:right;">${formatINR(i.price * i.qty)}</td></tr>`).join("")}
+              ${order.lineItems.map((i) => `<tr style="border-bottom:1px solid var(--border-soft);"><td style="padding:8px;">${i.name}</td><td style="padding:8px;text-align:center;">${i.qty}</td><td style="padding:8px;text-align:right;">${formatINR(i.price * i.qty)}</td></tr>`).join("")}
             </tbody>
           </table>
           <div style="text-align:right;font-size:13px;display:grid;gap:4px;margin-bottom:18px;">
             <div>Taxable Value: <strong>${formatINR(baseTaxable)}</strong></div>
             <div>CGST (9%): <strong>${formatINR(cgst)}</strong> • SGST (9%): <strong>${formatINR(sgst)}</strong></div>
             ${discount > 0 ? `<div>Promo Discount: <strong>-${formatINR(discount)}</strong></div>` : ""}
-            <div>Shipping (Flat): <strong>${formatINR(shipping)}</strong></div>
-            <div style="font-size:18px;font-weight:900;color:#DC2626;">Grand Total: ${formatINR(total)}</div>
+            <div>${order.fulfillmentMode === "Store Pickup" ? "Store Pickup" : "Shipping (Flat)"}: <strong>${shipping === 0 ? "FREE (₹0)" : formatINR(shipping)}</strong></div>
+            <div style="font-size:18px;font-weight:900;color:var(--red);">Grand Total: ${formatINR(total)}</div>
           </div>
           <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-outline" data-action="close-all">Close</button>
@@ -2408,7 +2726,7 @@
             <div class="qr-white-box">${buildUpiQrSvg(upiUri)}</div>
             <div style="flex:1;min-width:190px;">
               <strong style="display:block;font-size:14px;">Scan UPI QR or Pay via UPI ID</strong>
-              <div style="font-size:12.5px;color:#4B5563;margin:4px 0;">UPI ID: <code style="color:#DC2626;font-weight:700;">${STORE_UPI_ID}</code> • Amount: <strong>${formatINR(total)}</strong></div>
+              <div style="font-size:12.5px;color:var(--muted);margin:4px 0;">UPI ID: <code style="color:var(--red);font-weight:700;">${STORE_UPI_ID}</code> • Amount: <strong>${formatINR(total)}</strong></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
                 <button type="button" class="btn btn-outline" style="min-height:34px;padding:4px 12px;font-size:12px;" data-action="copy-upi">Copy UPI ID</button>
                 <a href="${upiUri}" class="btn btn-red" style="min-height:34px;padding:4px 12px;font-size:12px;">Open UPI App</a>
@@ -2448,13 +2766,13 @@
       function renderTrackerOutput(ord, phoneQuery) {
         const box = document.getElementById("trackerResultBox");
         if (!ord) {
-          box.innerHTML = `<div class="tracker-box"><span style="color:#DC2626;font-weight:700;">Order not found.</span><p style="font-size:12.5px;color:#4B5563;">Please verify your Order ID (e.g. TP-GHY-1234).</p></div>`;
+          box.innerHTML = `<div class="tracker-box"><span style="color:var(--red);font-weight:700;">Order not found.</span><p style="font-size:12.5px;color:var(--muted);">Please verify your Order ID (e.g. TP-GHY-1234).</p></div>`;
           return;
         }
         const cleanOrdPhone = String(ord.phone || "").replace(/\D/g, "").slice(-10);
         const cleanQueryPhone = String(phoneQuery || "").replace(/\D/g, "").slice(-10);
         if (cleanQueryPhone && cleanOrdPhone && cleanQueryPhone !== cleanOrdPhone) {
-          box.innerHTML = `<div class="tracker-box"><span style="color:#DC2626;font-weight:700;">Mobile number does not match this Order ID.</span></div>`;
+          box.innerHTML = `<div class="tracker-box"><span style="color:var(--red);font-weight:700;">Mobile number does not match this Order ID.</span></div>`;
           return;
         }
 
@@ -2466,16 +2784,16 @@
           <div class="tracker-box">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <strong style="font-size:15px;">${ord.id}</strong>
-              <span class="badge-red" style="background:#111827;">${ord.status.toUpperCase()}</span>
+              <span class="badge-red" style="background:var(--ink);">${ord.status.toUpperCase()}</span>
             </div>
-            <div style="font-size:12.5px;color:#374151;">
-              Customer: <strong>${ord.customer}</strong> • Ref: <strong>${ord.paymentRef || "N/A"}</strong> (${ord.verificationStatus || "Pending"})
+            <div style="font-size:12.5px;color:var(--ink-2);">
+              Customer: <strong>${ord.customer}</strong> • ${ord.fulfillmentMode || "Home Delivery"} • Ref: <strong>${ord.paymentRef || "N/A"}</strong> (${ord.verificationStatus || "Pending"})
             </div>
             ${ord.trackingNote ? `<div class="courier-highlight">🚚 Courier / Dispatch Update: ${ord.trackingNote}</div>` : ""}
-            <div style="font-size:12.5px;color:#4B5563;">
+            <div style="font-size:12.5px;color:var(--muted);">
               Items: ${(ord.lineItems || []).map((i) => `${i.name} ×${i.qty}`).join(", ")}
             </div>
-            <div style="font-size:15px;font-weight:900;color:#DC2626;">Total: ${formatINR(ord.total)}</div>
+            <div style="font-size:15px;font-weight:900;color:var(--red);">Total: ${formatINR(ord.total)}</div>
             <div class="tracker-steps">
               <div class="t-step done">1. Order Placed</div>
               <div class="t-step ${isPaid ? "done" : ""}">2. ${ord.verificationStatus || "Payment Check"}</div>
@@ -2492,14 +2810,70 @@
         return { cleaned, valid: isUtr12 || isCode, isUtr12 };
       }
 
-      document.addEventListener("submit", (e) => {
-        const form = e.target.closest("[data-review-form]");
-        if (!form) return;
+      document.addEventListener("submit", async (e) => {
+        if (e.target.id === "customerAuthForm") {
+          e.preventDefault();
+          const errEl = document.getElementById("customerAuthError");
+          const btn = document.getElementById("customerAuthSubmitBtn");
+          errEl.style.color = "var(--red)";
+          errEl.textContent = "";
+          btn.disabled = true;
+
+          const email = document.getElementById("authEmail").value.trim();
+          const password = document.getElementById("authPassword").value;
+
+          try {
+            if (!window.tpAuth) throw new Error("Auth unavailable");
+            if (authModalMode === "signup") {
+              const name = document.getElementById("authName").value.trim();
+              const phone = document.getElementById("authPhone").value.trim();
+              const address = document.getElementById("authAddress").value.trim();
+              const gstin = document.getElementById("authGstin").value.trim();
+              const prof = await window.tpAuth.signUpCustomer({ name, phone, email, password, address, gstin });
+              customerProfile = prof;
+              saveState();
+              updateAccountHeaderUI();
+              renderAccountModal();
+              showToast(`Welcome, ${name}! Your details are saved.`);
+            } else {
+              const prof = await window.tpAuth.loginCustomer(email, password);
+              customerProfile = prof;
+              saveState();
+              updateAccountHeaderUI();
+              renderAccountModal();
+              showToast("Logged in! Your saved details are ready.");
+            }
+          } catch (err) {
+            errEl.textContent = err.message || "Could not complete sign in.";
+          } finally {
+            btn.disabled = false;
+          }
+          return;
+        }
+
+        if (e.target.id === "saveProfileForm") {
+          e.preventDefault();
+          const name = document.getElementById("accName").value.trim();
+          const phone = document.getElementById("accPhone").value.trim();
+          const address = document.getElementById("accAddress").value.trim();
+          const gstin = document.getElementById("accGstin").value.trim();
+          customerProfile = { ...(customerProfile || {}), name, phone, address, gstin };
+          saveState();
+          if (window.tpAuth && window.tpAuth.saveCustomerProfile) {
+            try { await window.tpAuth.saveCustomerProfile(customerProfile); } catch (err) {}
+          }
+          updateAccountHeaderUI();
+          showToast("Saved your account details!");
+          return;
+        }
+
+        const reviewForm = e.target.closest("[data-review-form]");
+        if (!reviewForm) return;
         e.preventDefault();
-        const prodId = form.dataset.prodId;
-        const author = form.elements.author.value.trim();
-        const rating = Number(form.elements.rating.value) || 5;
-        const comment = form.elements.comment.value.trim();
+        const prodId = reviewForm.dataset.prodId;
+        const author = reviewForm.elements.author.value.trim();
+        const rating = Number(reviewForm.elements.rating.value) || 5;
+        const comment = reviewForm.elements.comment.value.trim();
         if (!author || !comment) return;
         if (!customReviews[prodId]) customReviews[prodId] = [];
         customReviews[prodId].unshift({ author, rating, comment });
@@ -2517,6 +2891,55 @@
         const trigger = e.target.closest("[data-action]");
         if (!trigger) return;
         const action = trigger.dataset.action;
+
+        if (action === "set-fulfillment") {
+          fulfillmentMode = trigger.dataset.fulfillment === "pickup" ? "pickup" : "delivery";
+          syncFulfillmentUI();
+          showToast(fulfillmentMode === "pickup" ? "Selected Paltan Bazaar Store Pickup (₹0)" : "Selected Home Delivery (Flat ₹200)");
+        }
+
+        if (action === "open-account") {
+          renderAccountModal();
+          openModal("accountModal");
+        }
+        if (action === "switch-auth-mode") {
+          authModalMode = trigger.dataset.mode || "login";
+          renderAccountModal();
+        }
+        if (action === "forgot-customer-password") {
+          const emailInput = document.getElementById("authEmail");
+          const email = emailInput ? emailInput.value.trim() : "";
+          const errEl = document.getElementById("customerAuthError");
+          if (!email) {
+            errEl.style.color = "var(--red)";
+            errEl.textContent = "Enter your email address above first, then click Forgot Password.";
+            if (emailInput) emailInput.focus();
+            return;
+          }
+          trigger.disabled = true;
+          try {
+            if (!window.tpAuth || !window.tpAuth.resetCustomerPassword) throw new Error("Password reset unavailable.");
+            await window.tpAuth.resetCustomerPassword(email);
+            errEl.style.color = "var(--emerald)";
+            errEl.textContent = `Password reset link sent to ${email}. Check your inbox or spam folder.`;
+            showToast("Password reset email sent");
+          } catch (err) {
+            errEl.style.color = "var(--red)";
+            errEl.textContent = err.message || "Could not send password reset email.";
+          } finally {
+            trigger.disabled = false;
+          }
+        }
+        if (action === "customer-logout") {
+          if (window.tpAuth && window.tpAuth.logoutCustomer) {
+            try { await window.tpAuth.logoutCustomer(); } catch (err) {}
+          }
+          customerProfile = null;
+          saveState();
+          updateAccountHeaderUI();
+          renderAccountModal();
+          showToast("Logged out");
+        }
 
         if (action === "open-menu") { renderCleanNavigation(); openDrawer("menuDrawer"); }
         if (action === "open-wishlist") { renderWishlistAndCompareBadges(); openDrawer("wishlistDrawer"); }
@@ -2589,7 +3012,7 @@
         if (action === "open-tracker" || action === "track-this-order") {
           openModal("trackerModal");
           const preId = trigger.dataset.id || lastOrderId;
-          const prePhone = trigger.dataset.phone || "";
+          const prePhone = trigger.dataset.phone || (customerProfile && customerProfile.phone) || "";
           if (preId) document.getElementById("trackOrderIdInput").value = preId;
           if (prePhone) document.getElementById("trackPhoneInput").value = prePhone;
         }
@@ -2675,6 +3098,8 @@
           document.getElementById("razorpayStatusFeedback").textContent = "";
           document.getElementById("paymentVerifyFeedback").style.color = "#B45309";
           document.getElementById("paymentVerifyFeedback").textContent = "Scan QR or pay to UPI ID above, then enter your 12-digit UTR and click Verify UTR.";
+          applyCustomerProfileToCheckout();
+          syncFulfillmentUI();
           renderPayChannel();
           openModal("checkoutModal");
         }
@@ -2696,19 +3121,20 @@
           const fb = document.getElementById("paymentVerifyFeedback");
           if (!res.valid) {
             verifiedRefCode = "";
-            fb.style.color = "#DC2626";
+            fb.style.color = "var(--red)";
             fb.textContent = "Invalid reference format. Enter a 12-digit UPI UTR or a 6–24 character reference ID.";
             return;
           }
           verifiedRefCode = res.cleaned;
-          fb.style.color = "#059669";
+          fb.style.color = "var(--emerald)";
           fb.textContent = `✓ UTR ${res.cleaned} verified. Ready to submit your order.`;
           showToast("UPI UTR verified");
         }
         if (action === "complete-payment") {
           const name = document.getElementById("custName").value.trim() || "Walk-In Customer";
           const phone = document.getElementById("custPhone").value.trim() || "+91 94768 52503";
-          const address = document.getElementById("custAddress").value.trim() || "Guwahati / Assam";
+          const defaultAddr = fulfillmentMode === "pickup" ? PICKUP_ADDRESS : "Guwahati / Assam";
+          const address = document.getElementById("custAddress").value.trim() || defaultAddr;
           const gstin = document.getElementById("custGstin").value.trim();
 
           let finalRef = "";
@@ -2723,6 +3149,15 @@
             if (!check.valid) { showToast("Enter & verify a valid 12-digit UPI UTR ID"); return; }
             finalRef = check.cleaned;
             isVerified = verifiedRefCode === check.cleaned;
+          }
+
+          if (customerProfile) {
+            const profileAddr = fulfillmentMode === "pickup" ? (customerProfile.address || "") : address;
+            customerProfile = { ...customerProfile, name, phone, ...(profileAddr ? { address: profileAddr } : {}), gstin };
+            saveState();
+            if (window.tpAuth && window.tpAuth.saveCustomerProfile) {
+              try { await window.tpAuth.saveCustomerProfile(customerProfile); } catch (err) {}
+            }
           }
 
           const payBtn = document.getElementById("completePayBtn");
@@ -2746,6 +3181,7 @@
             createdAt: Date.now(),
             customer: name,
             phone,
+            fulfillmentMode: fulfillmentMode === "pickup" ? "Store Pickup" : "Home Delivery",
             address,
             gstin,
             lineItems: cart.map((i) => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
@@ -2767,6 +3203,7 @@
           renderAllViews();
           cart = [];
           appliedCoupon = null;
+          fulfillmentMode = "delivery";
           verifiedRefCode = "";
           razorpayPaymentId = "";
           renderCart();
@@ -2784,12 +3221,12 @@
               <div class="search-item">
                 <div>
                   <a href="#product/${encodeURIComponent(m.id)}" style="font-size:13px;font-weight:700;display:block;">${m.name}</a>
-                  <div style="font-size:11.5px;color:#DC2626;font-weight:700;">${formatINR(m.price)} • ${inferBrand(m)}</div>
+                  <div style="font-size:11.5px;color:var(--red);font-weight:700;">${formatINR(m.price)} • ${inferBrand(m)}</div>
                 </div>
                 <button type="button" class="btn btn-red" style="padding:4px 10px;min-height:30px;font-size:12px;" data-action="add-to-cart" data-id="${m.id}">Add</button>
               </div>
             `).join("")
-          : `<div style="padding:10px;font-size:12.5px;color:#6B7280;">No matching products found.</div>`;
+          : `<div style="padding:10px;font-size:12.5px;color:var(--muted);">No matching products found.</div>`;
         dropdownEl.classList.add("open");
       });
 
