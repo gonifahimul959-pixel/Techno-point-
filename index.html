@@ -670,9 +670,7 @@
       display: none;
     }
 
-    .upi-box { background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 10px; padding: 14px; margin: 12px 0; display: grid; gap: 12px; }
-    .upi-qr-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .qr-white-box { width: 136px; height: 136px; background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: 8px; padding: 5px; display: grid; place-items: center; flex-shrink: 0; }
+    .rzp-box { background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 10px; padding: 16px; margin: 12px 0; display: grid; gap: 10px; }
 
     .tracker-box { background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 10px; padding: 14px; margin-top: 14px; display: grid; gap: 10px; }
     .courier-highlight {
@@ -853,7 +851,7 @@
               <div>
                 <span style="font-size:11px;font-weight:800;color:var(--emerald);text-transform:uppercase;">Guwahati Showroom</span>
                 <h3 style="font-size:16px;font-weight:800;margin:4px 0;">Genuine GST Stock</h3>
-                <p style="font-size:13px;color:var(--muted);">Authorized stock at Paltan Bazaar with instant GST billing, UPI &amp; Cards.</p>
+                <p style="font-size:13px;color:var(--muted);">Authorized stock at Paltan Bazaar with instant GST billing &amp; Razorpay.</p>
               </div>
               <a href="#showroom" class="btn btn-dark" style="width:100%;">Visit Showroom</a>
             </div>
@@ -875,8 +873,8 @@
             <div><strong>Custom Rig Advice</strong><span>Compatible parts &amp; clean builds</span></div>
           </div>
           <div class="trust-item">
-            <div class="trust-icon">PAY</div>
-            <div><strong>UPI QR &amp; Cards</strong><span>Razorpay support for ₹1L+ orders</span></div>
+            <div class="trust-icon">RZP</div>
+            <div><strong>Verified Razorpay</strong><span>Server-verified Cards, UPI &amp; EMI</span></div>
           </div>
           <div class="trust-item">
             <div class="trust-icon">GHY</div>
@@ -1029,7 +1027,7 @@
           <h3>Contact &amp; Billing</h3>
           <p style="font-size:13.5px;">Phone / WhatsApp: +91 94768 52503 / +91 91012 43029</p>
           <p style="font-size:13.5px;margin-top:4px;">Email: technopointghy@gmail.com</p>
-          <p style="font-size:12.5px;color:#94A3B8;margin-top:8px;">UPI QR &amp; Razorpay Cards • Flat ₹200 Delivery / Free Pickup • GST Invoice</p>
+          <p style="font-size:12.5px;color:#94A3B8;margin-top:8px;">Razorpay Only • Flat ₹200 Delivery / Free Pickup • GST Invoice</p>
         </div>
       </div>
 
@@ -1114,20 +1112,14 @@
         </button>
       </div>
 
-      <div style="display:flex;gap:8px;margin-bottom:12px;">
-        <input type="text" id="couponInput" placeholder="Promo: TECHNO1000 / GUWAHATI500" style="flex:1;height:38px;background:#FFFFFF;border:1px solid var(--border);border-radius:8px;padding:0 10px;font-size:13px;" />
-        <button class="btn btn-dark" style="min-height:38px;padding:0 14px;" data-action="apply-coupon">Apply</button>
-      </div>
-
       <div style="display:grid;gap:5px;font-size:13px;margin-bottom:12px;">
         <div style="display:flex;justify-content:space-between;color:var(--muted);"><span>Subtotal</span><span id="cartSubtotalText">₹0</span></div>
-        <div style="display:flex;justify-content:space-between;color:var(--emerald);"><span>Promo Savings</span><span id="cartDiscountText">-₹0</span></div>
         <div style="display:flex;justify-content:space-between;color:var(--muted);"><span id="cartShippingLabel">Shipping (Flat)</span><span id="cartShippingText">₹0</span></div>
         <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:900;padding-top:6px;border-top:1px solid var(--border-soft);"><span>Total Payable</span><span style="color:var(--red);" id="cartTotalText">₹0</span></div>
       </div>
 
       <div style="display:grid;gap:8px;">
-        <button class="btn btn-red" style="width:100%;" id="proceedCheckoutBtn" data-action="open-checkout">Proceed to Checkout</button>
+        <button class="btn btn-red" style="width:100%;" id="proceedCheckoutBtn" data-action="open-checkout">Proceed to Razorpay Checkout</button>
         <button class="btn btn-wa" style="width:100%;" id="cartWhatsappFallbackBtn" data-action="whatsapp-cart-booking">Order via WhatsApp</button>
       </div>
     </div>
@@ -1182,12 +1174,12 @@
     </div>
   </div>
 
-  <!-- Checkout Modal -->
+  <!-- Checkout Modal (Server-Verified Razorpay Only) -->
   <div class="modal" id="checkoutModal">
     <div class="modal-dialog">
       <div style="background:#0B1120;color:#FFFFFF;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <div style="font-size:11px;color:#FCA5A5;font-weight:700;text-transform:uppercase;" id="checkoutSubHeader">UPI QR &amp; Razorpay Cards • Flat ₹200 Delivery</div>
+          <div style="font-size:11px;color:#FCA5A5;font-weight:700;text-transform:uppercase;" id="checkoutSubHeader">Razorpay Checkout • Flat ₹200 Delivery</div>
           <strong style="font-size:17px;">Techno Point Checkout</strong>
         </div>
         <div style="text-align:right;">
@@ -1221,44 +1213,16 @@
           <div class="field"><label>GSTIN (Optional)</label><input type="text" id="custGstin" placeholder="18AABCT1234F1Z5" /></div>
         </div>
 
-        <div id="highValueNotice" style="display:none;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;padding:9px 12px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:10px;">
-          Order exceeds ₹1,00,000: Standard single-bank UPI daily limits may apply. Use Razorpay Card / EMI or split UPI + bank transfer.
-        </div>
-
-        <div class="pay-choice-row">
-          <button type="button" class="pay-choice-btn active" id="payModeUpiBtn" data-action="select-pay-mode" data-mode="UPI">
-            Direct UPI QR + UTR
-            <span>Zero gateway fee • Instant QR</span>
-          </button>
-          <button type="button" class="pay-choice-btn" id="payModeCardBtn" data-action="select-pay-mode" data-mode="RAZORPAY">
-            Razorpay Cards / EMI / Netbanking
-            <span>Ideal for ₹1,00,000+ orders</span>
-          </button>
-        </div>
-
-        <div class="upi-box" id="upiPaymentSection">
-          <div id="payChannelDetails"></div>
-          <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
-            <div class="field" style="flex:1;min-width:200px;">
-              <label>12-Digit UPI UTR / Transaction ID *</label>
-              <input type="text" id="paymentRefInput" placeholder="e.g. 534819204112" />
-            </div>
-            <button class="btn btn-dark" style="min-height:40px;padding:0 16px;" data-action="verify-payment-ref">Verify UTR</button>
-          </div>
-          <div id="paymentVerifyFeedback" style="font-size:12px;font-weight:700;color:#B45309;">Scan QR or pay to UPI ID above, then enter your 12-digit UTR and click Verify UTR.</div>
-        </div>
-
-        <div class="upi-box" id="razorpayPaymentSection" style="display:none;">
-          <strong style="font-size:14px;">Pay Securely via Razorpay (Cards, EMI, Netbanking &amp; UPI)</strong>
-          <p style="font-size:12.5px;color:var(--muted);">Supports high-value credit/debit card transactions above ₹1,00,000. Replace <code style="font-family:monospace;">RAZORPAY_KEY_ID</code> with your live Key ID once KYC is approved.</p>
-          <button type="button" class="btn btn-dark" style="width:100%;" data-action="launch-razorpay">Pay Now with Razorpay</button>
-          <div id="razorpayStatusFeedback" style="font-size:12px;font-weight:700;color:#059669;"></div>
+        <div class="rzp-box">
+          <strong style="font-size:14px;">Pay via Razorpay (Cards, UPI, EMI &amp; Netbanking)</strong>
+          <p style="font-size:12.5px;color:var(--muted);">Payments are verified on the server before your order is placed, stock is deducted, and your GST bill is generated.</p>
+          <div id="razorpayStatusFeedback" style="font-size:12.5px;font-weight:700;color:var(--red);min-height:18px;"></div>
         </div>
 
         <div style="display:grid;gap:10px;margin-top:12px;">
           <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-outline" data-action="close-all">Cancel</button>
-            <button class="btn btn-red" style="flex:1;" id="completePayBtn" data-action="complete-payment">Confirm Order &amp; Print GST Bill</button>
+            <button class="btn btn-red" style="flex:1;" id="launchRazorpayBtn" data-action="launch-razorpay">Pay Now with Razorpay</button>
           </div>
           <button class="btn btn-wa" style="width:100%;" data-action="whatsapp-cart-booking">Book on WhatsApp Instead</button>
         </div>
@@ -1435,13 +1399,11 @@
     })();
   </script>
 
-  <!-- Storefront & Saved Customer Account Logic -->
+  <!-- Storefront & Server-Verified Razorpay Checkout Logic -->
   <script>
     (function () {
       const STORAGE_KEY = "technopoint_ghy_orders_v2";
       const ACCOUNT_CACHE_KEY = "tp_customer_account_v1";
-      const STORE_UPI_ID = "Vyapar.173921633569@hdfcbank";
-      const RAZORPAY_KEY_ID = "rzp_test_YourKeyIdHere";
       const STORE_WHATSAPP = "919476852503";
       const PICKUP_ADDRESS = "Store Pickup: Kejriwal Bhawan, Opp. ICICI Bank, G.S. Road, Paltan Bazaar, Guwahati 781008";
       const FLAT_SHIPPING_INR = 200;
@@ -1453,7 +1415,7 @@
         },
         terms: {
           title: "Terms & Conditions",
-          html: "<p>All orders placed on Techno Point Guwahati are subject to stock availability and payment verification. Prices include applicable taxes unless stated otherwise, and a flat ₹200 shipping charge applies to home delivery orders (₹0 for Paltan Bazaar store pickup).</p><p style='margin-top:10px;'>Custom PC configurations should be verified for component compatibility prior to dispatch or assembly.</p>"
+          html: "<p>All orders placed on Techno Point Guwahati are subject to stock availability and Razorpay payment verification. Prices include applicable taxes unless stated otherwise, and a flat ₹200 shipping charge applies to home delivery orders (₹0 for Paltan Bazaar store pickup).</p><p style='margin-top:10px;'>Custom PC configurations should be verified for component compatibility prior to dispatch or assembly.</p>"
         },
         privacy: {
           title: "Privacy Policy",
@@ -1532,12 +1494,6 @@
         { id: "cctv-hik-4ch", name: "Hikvision 4-Channel 5MP ColorVu CCTV Kit", category: "CCTV & Networking", subCategory: "ColorVu & IP CCTV Kits", brand: "Hikvision", price: 13990, mrp: 18500, stock: 11, badge: "FREE INSTALL GHY", featured: false, dealZone: false, svgKey: "cctv", imageUrl: "", galleryImages: [], specs: "4x 5MP Night-Color Cameras • 1TB Surveillance HDD • Mobile Live View", variants: [] }
       ];
 
-      const COUPONS = [
-        { code: "TECHNO1000", type: "flat", value: 1000, minOrder: 15000 },
-        { code: "GUWAHATI500", type: "flat", value: 500, minOrder: 5000 },
-        { code: "APEX5", type: "percent", value: 5, minOrder: 25000 }
-      ];
-
       function loadState() {
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
@@ -1565,11 +1521,8 @@
       let authModalMode = "login";
 
       let cart = [];
-      let appliedCoupon = null;
       let fulfillmentMode = "delivery";
-      let payMode = "UPI";
-      let verifiedRefCode = "";
-      let razorpayPaymentId = "";
+      let paymentInFlight = false;
       let lastOrderId = "";
 
       function saveState() {
@@ -1937,7 +1890,7 @@
                   <span class="pdp-price">${formatINR(prod.price)}</span>
                   ${prod.mrp > prod.price ? `<span class="pdp-mrp">MRP ${formatINR(prod.mrp)}</span>` : ""}
                   ${discountPct > 0 ? `<span class="pdp-save">SAVE ${discountPct}%</span>` : ""}
-                  <div style="font-size:12px;color:var(--muted);margin-top:4px;">Flat ₹200 delivery or Free Paltan Bazaar Pickup • UPI QR &amp; Razorpay Cards • GST invoice</div>
+                  <div style="font-size:12px;color:var(--muted);margin-top:4px;">Flat ₹200 delivery or Free Paltan Bazaar Pickup • Razorpay Checkout • GST invoice</div>
                 </div>
 
                 <table class="pdp-spec-table">
@@ -2037,7 +1990,7 @@
 
           gridEl.innerHTML = items.length
             ? items.map(renderProductCard).join("")
-            : `<div style="grid-column:1/-1;background:#FFFFFF;border:1px solid var(--border);border-radius:var(--radius);padding:36px;text-align:center;"><h3>No products listed under ${brandName}${pageSubFilter !== "All" ? " — " + pageSubFilter : ""} yet</h3><p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Add ${brandName} items in Apex Studio and they will appear automatically on this tab.</p><a href="#home" class="btn btn-red">Back to Storefront</a></div>`;
+            : `<div style="grid-column:1/-1;background:#FFFFFF;border:1px solid var(--border);border-radius:var(--radius);padding:36px;text-align:center;"><h3>No products listed under ${brandName}${pageSubFilter !== "All" ? " — " + pageSubFilter : ""} yet</h3><p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Add ${brandName} items in Techno Point Catalog Studio and they will appear automatically on this tab.</p><a href="#home" class="btn btn-red">Back to Storefront</a></div>`;
           return;
         }
 
@@ -2068,7 +2021,7 @@
 
         gridEl.innerHTML = items.length
           ? items.map(renderProductCard).join("")
-          : `<div style="grid-column:1/-1;background:#FFFFFF;border:1px solid var(--border);border-radius:var(--radius);padding:36px;text-align:center;"><h3>No products in "${pageSubFilter !== "All" ? pageSubFilter : catName}" yet</h3><p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Add items under this subdivision in Apex Studio to display them here.</p><a href="#home" class="btn btn-red">Back to Store</a></div>`;
+          : `<div style="grid-column:1/-1;background:#FFFFFF;border:1px solid var(--border);border-radius:var(--radius);padding:36px;text-align:center;"><h3>No products in "${pageSubFilter !== "All" ? pageSubFilter : catName}" yet</h3><p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Add items under this subdivision in Techno Point Catalog Studio to display them here.</p><a href="#home" class="btn btn-red">Back to Store</a></div>`;
       }
 
       function renderCleanNavigation() {
@@ -2212,143 +2165,6 @@
             </table>
           </div>
         `;
-      }
-
-      function buildUpiQrSvg(text) {
-        const bytes = Array.from(new TextEncoder().encode(text));
-        const VERSIONS = [
-          null,
-          { ver: 1, total: 26, data: 19, ec: 7 },
-          { ver: 2, total: 44, data: 34, ec: 10 },
-          { ver: 3, total: 70, data: 55, ec: 15 },
-          { ver: 4, total: 100, data: 80, ec: 20 },
-          { ver: 5, total: 134, data: 108, ec: 26 },
-          { ver: 6, total: 172, data: 136, ec: 18, blocks: 2 },
-          { ver: 7, total: 196, data: 156, ec: 20, blocks: 2 },
-          { ver: 8, total: 242, data: 194, ec: 24, blocks: 2 }
-        ];
-        let vInfo = VERSIONS.find((v) => v && v.data >= bytes.length + 2) || VERSIONS[8];
-        const ver = vInfo.ver, size = ver * 4 + 17, blocks = vInfo.blocks || 1, ecPerBlock = vInfo.ec, dataCap = vInfo.data;
-        const bits = [];
-        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
-        pushBits(0b0100, 4); pushBits(bytes.length, 8);
-        bytes.slice(0, dataCap - 2).forEach((b) => pushBits(b, 8));
-        pushBits(0, Math.min(4, dataCap * 8 - bits.length));
-        while (bits.length % 8 !== 0) bits.push(0);
-
-        const dataBytes = [];
-        for (let i = 0; i < bits.length; i += 8) {
-          let byte = 0;
-          for (let b = 0; b < 8; b++) byte = (byte << 1) | bits[i + b];
-          dataBytes.push(byte);
-        }
-        const pads = [0xec, 0x11]; let pIdx = 0;
-        while (dataBytes.length < dataCap) { dataBytes.push(pads[pIdx % 2]); pIdx++; }
-
-        const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
-        let x = 1;
-        for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
-        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-        const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]]);
-
-        const rsGenerator = (deg) => {
-          let poly = [1];
-          for (let i = 0; i < deg; i++) {
-            const next = new Array(poly.length + 1).fill(0);
-            for (let j = 0; j < poly.length; j++) { next[j] ^= poly[j]; next[j + 1] ^= gfMul(poly[j], EXP[i]); }
-            poly = next;
-          }
-          return poly;
-        };
-        const rsRemainder = (data, deg) => {
-          const gen = rsGenerator(deg), res = new Array(deg).fill(0);
-          for (let i = 0; i < data.length; i++) {
-            const factor = data[i] ^ res.shift(); res.push(0);
-            for (let j = 0; j < deg; j++) res[j] ^= gfMul(gen[j + 1], factor);
-          }
-          return res;
-        };
-
-        const blockLen = Math.floor(dataCap / blocks), dataBlocks = [], ecBlocks = [];
-        let offset = 0;
-        for (let b = 0; b < blocks; b++) {
-          const len = blockLen + (b >= blocks - (dataCap % blocks) ? 1 : 0);
-          const slice = dataBytes.slice(offset, offset + len);
-          offset += len;
-          dataBlocks.push(slice);
-          ecBlocks.push(rsRemainder(slice, ecPerBlock));
-        }
-
-        const finalCodewords = [], maxDataLen = Math.max(...dataBlocks.map((b) => b.length));
-        for (let i = 0; i < maxDataLen; i++) for (let b = 0; b < blocks; b++) if (i < dataBlocks[b].length) finalCodewords.push(dataBlocks[b][i]);
-        for (let i = 0; i < ecPerBlock; i++) for (let b = 0; b < blocks; b++) finalCodewords.push(ecBlocks[b][i]);
-
-        const grid = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
-        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
-        const setMod = (r, c, val) => { if (r >= 0 && r < size && c >= 0 && c < size) { grid[r][c] = val ? 1 : 0; isFunc[r][c] = 1; } };
-
-        const drawFinder = (r0, c0) => {
-          for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
-            const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
-            const inCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            setMod(r0 + r, c0 + c, inOuter && (onBorder || inCore) ? 1 : 0);
-          }
-        };
-        drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
-
-        const ALIGN_POS = { 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42] };
-        if (ALIGN_POS[ver]) {
-          for (const r of ALIGN_POS[ver]) for (const c of ALIGN_POS[ver]) {
-            if (isFunc[r][c]) continue;
-            for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setMod(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1 ? 1 : 0);
-          }
-        }
-        for (let i = 8; i < size - 8; i++) {
-          if (!isFunc[6][i]) setMod(6, i, i % 2 === 0 ? 1 : 0);
-          if (!isFunc[i][6]) setMod(i, 6, i % 2 === 0 ? 1 : 0);
-        }
-        setMod(size - 8, 8, 1);
-        for (let i = 0; i < 9; i++) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
-        for (let i = 0; i < 8; i++) { isFunc[8][size - 1 - i] = 1; isFunc[size - 1 - i][8] = 1; }
-        if (ver >= 7) for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { isFunc[i][size - 11 + j] = 1; isFunc[size - 11 + j][i] = 1; }
-
-        const allBits = [];
-        finalCodewords.forEach((cw) => { for (let i = 7; i >= 0; i--) allBits.push((cw >>> i) & 1); });
-
-        let bitIdx = 0, up = true;
-        for (let col = size - 1; col >= 1; col -= 2) {
-          if (col === 6) col--;
-          for (let step = 0; step < size; step++) {
-            const r = up ? size - 1 - step : step;
-            for (let dc = 0; dc < 2; dc++) {
-              const c = col - dc;
-              if (!isFunc[r][c]) grid[r][c] = (bitIdx < allBits.length ? allBits[bitIdx++] : 0) ^ ((r + c) % 2 === 0 ? 1 : 0);
-            }
-          }
-          up = !up;
-        }
-
-        const fmtBits = 0x77c4;
-        for (let i = 0; i <= 5; i++) grid[8][i] = (fmtBits >>> (14 - i)) & 1;
-        grid[8][7] = (fmtBits >>> 8) & 1; grid[8][8] = (fmtBits >>> 7) & 1; grid[7][8] = (fmtBits >>> 6) & 1;
-        for (let i = 9; i < 15; i++) grid[14 - i][8] = (fmtBits >>> (14 - i)) & 1;
-        for (let i = 0; i < 8; i++) grid[8][size - 1 - i] = (fmtBits >>> i) & 1;
-        for (let i = 0; i < 7; i++) grid[size - 7 + i][8] = (fmtBits >>> (14 - i)) & 1;
-
-        const VER_BITS = { 7: 0x07c94, 8: 0x085bc };
-        if (VER_BITS[ver]) {
-          const vb = VER_BITS[ver];
-          for (let i = 0; i < 18; i++) {
-            const bit = (vb >>> i) & 1;
-            grid[Math.floor(i / 3)][size - 11 + (i % 3)] = bit;
-            grid[size - 11 + (i % 3)][Math.floor(i / 3)] = bit;
-          }
-        }
-
-        let rects = "";
-        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (grid[r][c] === 1) rects += `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#0F172A"/>`;
-        return `<svg viewBox="0 0 ${size + 4} ${size + 4}" width="126" height="126" shape-rendering="crispEdges"><rect width="${size + 4}" height="${size + 4}" fill="#FFFFFF"/>${rects}</svg>`;
       }
 
       function evaluatePartCompatibility(stageKey, item, build) {
@@ -2568,13 +2384,9 @@
 
       function getCartTotals() {
         const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-        let discount = 0;
-        if (appliedCoupon && subtotal >= appliedCoupon.minOrder) {
-          discount = appliedCoupon.type === "percent" ? Math.round((subtotal * appliedCoupon.value) / 100) : appliedCoupon.value;
-        }
         const shipping = cart.length === 0 || fulfillmentMode === "pickup" ? 0 : FLAT_SHIPPING_INR;
-        const total = Math.max(0, subtotal - discount + shipping);
-        return { subtotal, discount, shipping, total };
+        const total = Math.max(0, subtotal + shipping);
+        return { subtotal, shipping, total };
       }
 
       function syncFulfillmentUI() {
@@ -2588,8 +2400,8 @@
         document.getElementById("pickupLocationBox").style.display = isPickup ? "block" : "none";
         document.getElementById("custAddressLabel").textContent = isPickup ? "Pickup / Contact Note *" : "Delivery Address *";
         document.getElementById("checkoutSubHeader").textContent = isPickup
-          ? "UPI QR & Razorpay Cards • Free Paltan Bazaar Pickup (₹0)"
-          : "UPI QR & Razorpay Cards • Flat ₹200 Delivery";
+          ? "Razorpay Checkout • Free Paltan Bazaar Pickup (₹0)"
+          : "Razorpay Checkout • Flat ₹200 Delivery";
 
         const addrInput = document.getElementById("custAddress");
         if (addrInput) {
@@ -2600,17 +2412,12 @@
           }
         }
 
-        const { subtotal, discount, shipping, total } = getCartTotals();
+        const { subtotal, shipping, total } = getCartTotals();
         document.getElementById("cartShippingLabel").textContent = isPickup ? "Store Pickup" : "Shipping (Flat)";
         document.getElementById("cartShippingText").textContent = cart.length === 0 ? "₹0" : (isPickup ? "FREE (₹0)" : formatINR(shipping));
         document.getElementById("cartTotalText").textContent = formatINR(total);
         document.getElementById("payModalAmount").textContent = formatINR(total);
         document.getElementById("cartSubtotalText").textContent = formatINR(subtotal);
-        document.getElementById("cartDiscountText").textContent = `-${formatINR(discount)}`;
-
-        if (document.getElementById("checkoutModal").classList.contains("open")) {
-          renderPayChannel();
-        }
       }
 
       function renderCart() {
@@ -2657,7 +2464,6 @@
 
       function showOrderBill(order) {
         const total = order.total;
-        const discount = order.discount || 0;
         const shipping = order.shipping ?? (order.fulfillmentMode === "Store Pickup" ? 0 : FLAT_SHIPPING_INR);
         const baseTaxable = Math.round(total / 1.18);
         const cgst = Math.round((total - baseTaxable) / 2);
@@ -2670,9 +2476,9 @@
               <p style="font-size:12px;color:var(--muted);">Kejriwal Bhawan, Opp. ICICI Bank, G.S. Road, Paltan Bazaar, Guwahati 781008<br>GSTIN: 18AABFT8921K1Z4 • Ph: +91 94768 52503</p>
             </div>
             <div style="text-align:right;">
-              <span style="background:var(--emerald-soft);color:var(--emerald);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;">${order.status.toUpperCase()} • ${order.method}</span>
+              <span style="background:var(--emerald-soft);color:var(--emerald);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;">PAID • ${order.method}</span>
               <div style="font-size:13px;font-weight:800;margin-top:6px;">Bill #${order.id}</div>
-              <div style="font-size:11.5px;color:var(--muted);">Ref: ${order.paymentRef || "N/A"}</div>
+              <div style="font-size:11.5px;color:var(--muted);">Payment ID: ${order.paymentRef || "N/A"}</div>
             </div>
           </div>
           <div style="font-size:13px;margin-bottom:14px;">
@@ -2688,7 +2494,6 @@
           <div style="text-align:right;font-size:13px;display:grid;gap:4px;margin-bottom:18px;">
             <div>Taxable Value: <strong>${formatINR(baseTaxable)}</strong></div>
             <div>CGST (9%): <strong>${formatINR(cgst)}</strong> • SGST (9%): <strong>${formatINR(sgst)}</strong></div>
-            ${discount > 0 ? `<div>Promo Discount: <strong>-${formatINR(discount)}</strong></div>` : ""}
             <div>${order.fulfillmentMode === "Store Pickup" ? "Store Pickup" : "Shipping (Flat)"}: <strong>${shipping === 0 ? "FREE (₹0)" : formatINR(shipping)}</strong></div>
             <div style="font-size:18px;font-weight:900;color:var(--red);">Grand Total: ${formatINR(total)}</div>
           </div>
@@ -2708,59 +2513,165 @@
       function openDrawer(id) { closeAllOverlays(); document.getElementById("globalBackdrop").classList.add("open"); document.getElementById(id).classList.add("open"); }
       function openModal(id) { closeAllOverlays(); document.getElementById("globalBackdrop").classList.add("open"); document.getElementById(id).classList.add("open"); }
 
-      function setPaymentMode(mode) {
-        payMode = mode;
-        document.getElementById("payModeUpiBtn").classList.toggle("active", mode === "UPI");
-        document.getElementById("payModeCardBtn").classList.toggle("active", mode === "RAZORPAY");
-        document.getElementById("upiPaymentSection").style.display = mode === "UPI" ? "grid" : "none";
-        document.getElementById("razorpayPaymentSection").style.display = mode === "RAZORPAY" ? "grid" : "none";
+      async function finalizePaidOrder(razorpayPaymentId, razorpayOrderId) {
+        const name = document.getElementById("custName").value.trim() || "Walk-In Customer";
+        const phone = document.getElementById("custPhone").value.trim() || "+91 94768 52503";
+        const defaultAddr = fulfillmentMode === "pickup" ? PICKUP_ADDRESS : "Guwahati / Assam";
+        const address = document.getElementById("custAddress").value.trim() || defaultAddr;
+        const gstin = document.getElementById("custGstin").value.trim();
+
+        if (customerProfile) {
+          const profileAddr = fulfillmentMode === "pickup" ? (customerProfile.address || "") : address;
+          customerProfile = { ...customerProfile, name, phone, ...(profileAddr ? { address: profileAddr } : {}), gstin };
+          saveState();
+          if (window.tpAuth && window.tpAuth.saveCustomerProfile) {
+            try { await window.tpAuth.saveCustomerProfile(customerProfile); } catch (err) {}
+          }
+        }
+
+        const { shipping, total } = getCartTotals();
+        const orderId = "TP-GHY-" + Math.floor(1000 + Math.random() * 9000);
+        lastOrderId = orderId;
+
+        const orderItems = cart.map((i) => ({ id: i.id, name: i.name, price: i.price, qty: i.qty }));
+        orderItems.forEach((cItem) => {
+          const p = Store.products.find((prod) => prod.id === cItem.id);
+          if (p) p.stock = Math.max(0, p.stock - cItem.qty);
+        });
+
+        const newOrder = {
+          id: orderId,
+          paymentRef: razorpayPaymentId,
+          razorpayOrderId: razorpayOrderId || "",
+          verificationStatus: "Payment Confirmed",
+          date: new Date().toISOString().slice(0, 10),
+          createdAt: Date.now(),
+          customer: name,
+          phone,
+          fulfillmentMode: fulfillmentMode === "pickup" ? "Store Pickup" : "Home Delivery",
+          address,
+          gstin,
+          lineItems: orderItems,
+          shipping,
+          total,
+          method: "Razorpay",
+          status: "New Order"
+        };
+
+        Store.orders.unshift(newOrder);
+        saveState();
+        if (window.tpCloud && window.tpCloud.saveOrderAndDeductStock) {
+          try { await window.tpCloud.saveOrderAndDeductStock(newOrder); } catch (err) {}
+        }
+
+        cart = [];
+        fulfillmentMode = "delivery";
+        renderAllViews();
+        renderCart();
+        showToast(`Payment verified! Order ${orderId} placed.`);
+        showOrderBill(newOrder);
       }
 
-      function renderPayChannel() {
-        const panel = document.getElementById("payChannelDetails");
-        const { total } = getCartTotals();
-        document.getElementById("highValueNotice").style.display = total > 100000 ? "block" : "none";
-        const upiUri = `upi://pay?pa=${STORE_UPI_ID}&pn=TECHNO%20POINT&am=${total}&cu=INR`;
-        panel.innerHTML = `
-          <div class="upi-qr-wrap">
-            <div class="qr-white-box">${buildUpiQrSvg(upiUri)}</div>
-            <div style="flex:1;min-width:190px;">
-              <strong style="display:block;font-size:14px;">Scan UPI QR or Pay via UPI ID</strong>
-              <div style="font-size:12.5px;color:var(--muted);margin:4px 0;">UPI ID: <code style="color:var(--red);font-weight:700;">${STORE_UPI_ID}</code> • Amount: <strong>${formatINR(total)}</strong></div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-                <button type="button" class="btn btn-outline" style="min-height:34px;padding:4px 12px;font-size:12px;" data-action="copy-upi">Copy UPI ID</button>
-                <a href="${upiUri}" class="btn btn-red" style="min-height:34px;padding:4px 12px;font-size:12px;">Open UPI App</a>
-              </div>
-            </div>
-          </div>
-        `;
-      }
+      async function launchRazorpayPopup() {
+        const fb = document.getElementById("razorpayStatusFeedback");
+        const payBtn = document.getElementById("launchRazorpayBtn");
+        fb.style.color = "var(--red)";
+        fb.textContent = "";
 
-      function launchRazorpayPopup() {
-        const { total } = getCartTotals();
-        if (total <= 0) { showToast("Cart is empty"); return; }
-        if (!window.Razorpay || !RAZORPAY_KEY_ID || RAZORPAY_KEY_ID.includes("YourKeyIdHere")) {
-          showToast("Add your Razorpay Key ID (rzp_test_... / rzp_live_...) in index.html first");
+        if (!cart.length) {
+          fb.textContent = "Your cart is empty.";
           return;
         }
-        const name = document.getElementById("custName").value.trim() || "Techno Point Customer";
-        const phone = document.getElementById("custPhone").value.trim() || "+919476852503";
+        const name = document.getElementById("custName").value.trim();
+        const phone = document.getElementById("custPhone").value.trim();
+        const address = document.getElementById("custAddress").value.trim();
+        const gstin = document.getElementById("custGstin").value.trim();
 
-        const rzp = new window.Razorpay({
-          key: RAZORPAY_KEY_ID,
-          amount: Math.round(total * 100),
-          currency: "INR",
-          name: "Techno Point Guwahati",
-          description: "Hardware & Custom PC Order",
-          prefill: { name, contact: phone },
-          theme: { color: "#DC2626" },
-          handler: function (response) {
-            razorpayPaymentId = response.razorpay_payment_id || ("RZP-" + Date.now());
-            document.getElementById("razorpayStatusFeedback").textContent = `✓ Payment captured (${razorpayPaymentId}). Click Confirm Order & Print GST Bill.`;
-            showToast("Razorpay payment captured!");
+        if (!name || !phone || !address) {
+          fb.textContent = "Please fill in your name, mobile number, and address before paying.";
+          return;
+        }
+        if (!window.Razorpay) {
+          fb.textContent = "Razorpay SDK failed to load. Refresh and try again.";
+          return;
+        }
+
+        const { total } = getCartTotals();
+        paymentInFlight = true;
+        payBtn.disabled = true;
+        payBtn.textContent = "Starting secure checkout...";
+
+        try {
+          const orderRes = await fetch("/api/razorpay-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              amountInr: total,
+              customer: { name, phone, address, gstin },
+              fulfillmentMode: fulfillmentMode === "pickup" ? "Store Pickup" : "Home Delivery",
+              items: cart.map((i) => ({ id: i.id, qty: i.qty }))
+            })
+          });
+          const orderData = await orderRes.json();
+          if (!orderRes.ok || !orderData.orderId || !orderData.keyId) {
+            throw new Error(orderData.error || "Could not create Razorpay order on server.");
           }
-        });
-        rzp.open();
+
+          payBtn.textContent = "Opening Razorpay...";
+
+          const rzp = new window.Razorpay({
+            key: orderData.keyId,
+            amount: orderData.amount,
+            currency: orderData.currency || "INR",
+            order_id: orderData.orderId,
+            name: "Techno Point Guwahati",
+            description: fulfillmentMode === "pickup" ? "Store Pickup Order" : "Hardware & Custom PC Order",
+            prefill: { name, contact: phone },
+            notes: { address, gstin, fulfillment: fulfillmentMode },
+            theme: { color: "#DC2626" },
+            handler: async function (response) {
+              fb.style.color = "var(--ink-2)";
+              fb.textContent = "Verifying payment signature with server...";
+              try {
+                const verifyRes = await fetch("/api/razorpay-verify", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(response)
+                });
+                const verifyData = await verifyRes.json();
+                if (!verifyRes.ok || !verifyData.verified) {
+                  throw new Error(verifyData.error || "Payment verification failed.");
+                }
+                fb.style.color = "var(--emerald)";
+                fb.textContent = `Payment verified (${response.razorpay_payment_id}). Placing order...`;
+                await finalizePaidOrder(response.razorpay_payment_id, response.razorpay_order_id);
+              } catch (vErr) {
+                fb.style.color = "var(--red)";
+                fb.textContent = `${vErr.message} No order was placed.`;
+              } finally {
+                paymentInFlight = false;
+                payBtn.disabled = false;
+                payBtn.textContent = "Pay Now with Razorpay";
+              }
+            },
+            modal: {
+              ondismiss: function () {
+                paymentInFlight = false;
+                payBtn.disabled = false;
+                payBtn.textContent = "Pay Now with Razorpay";
+                fb.style.color = "var(--red)";
+                fb.textContent = "Payment was not completed. No order was placed.";
+              }
+            }
+          });
+          rzp.open();
+        } catch (err) {
+          paymentInFlight = false;
+          payBtn.disabled = false;
+          payBtn.textContent = "Pay Now with Razorpay";
+          fb.style.color = "var(--red)";
+          fb.textContent = err.message || "Could not start Razorpay checkout.";
+        }
       }
 
       function renderTrackerOutput(ord, phoneQuery) {
@@ -2801,13 +2712,6 @@
             </div>
           </div>
         `;
-      }
-
-      function validateReferenceString(raw) {
-        const cleaned = String(raw || "").trim().toUpperCase();
-        const isUtr12 = /^\d{12}$/.test(cleaned);
-        const isCode = /^[A-Z0-9-]{6,32}$/.test(cleaned);
-        return { cleaned, valid: isUtr12 || isCode, isUtr12 };
       }
 
       document.addEventListener("submit", async (e) => {
@@ -2945,7 +2849,10 @@
         if (action === "open-wishlist") { renderWishlistAndCompareBadges(); openDrawer("wishlistDrawer"); }
         if (action === "open-compare") { renderCompareModal(); openModal("compareModal"); }
         if (action === "open-cart") { renderCart(); openDrawer("cartDrawer"); }
-        if (action === "close-all") closeAllOverlays();
+        if (action === "close-all") {
+          if (paymentInFlight) return;
+          closeAllOverlays();
+        }
         if (action === "scroll-catalog") {
           if (activeRoute.type !== "home") window.location.hash = "#home";
           document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
@@ -3081,133 +2988,21 @@
           if (cart[idx]) { cart[idx].qty += Number(trigger.dataset.delta); if (cart[idx].qty <= 0) cart.splice(idx, 1); renderCart(); }
         }
         if (action === "cart-remove") { cart.splice(Number(trigger.dataset.idx), 1); renderCart(); }
-        if (action === "apply-coupon") {
-          const code = document.getElementById("couponInput").value.trim().toUpperCase();
-          const found = COUPONS.find((c) => c.code === code);
-          if (!found) showToast("Invalid coupon code");
-          else { appliedCoupon = found; renderCart(); showToast(`Coupon ${found.code} applied!`); }
-        }
 
         if (action === "open-checkout") {
           const { total } = getCartTotals();
-          verifiedRefCode = "";
-          razorpayPaymentId = "";
-          setPaymentMode(total > 100000 ? "RAZORPAY" : "UPI");
+          paymentInFlight = false;
+          document.getElementById("launchRazorpayBtn").disabled = false;
+          document.getElementById("launchRazorpayBtn").textContent = "Pay Now with Razorpay";
           document.getElementById("payModalAmount").textContent = formatINR(total);
-          document.getElementById("paymentRefInput").value = "";
           document.getElementById("razorpayStatusFeedback").textContent = "";
-          document.getElementById("paymentVerifyFeedback").style.color = "#B45309";
-          document.getElementById("paymentVerifyFeedback").textContent = "Scan QR or pay to UPI ID above, then enter your 12-digit UTR and click Verify UTR.";
           applyCustomerProfileToCheckout();
           syncFulfillmentUI();
-          renderPayChannel();
           openModal("checkoutModal");
-        }
-
-        if (action === "select-pay-mode") {
-          setPaymentMode(trigger.dataset.mode || "UPI");
         }
 
         if (action === "launch-razorpay") {
           launchRazorpayPopup();
-        }
-
-        if (action === "copy-upi") {
-          try { await navigator.clipboard.writeText(STORE_UPI_ID); } catch (err) {}
-          showToast(`Copied UPI ID: ${STORE_UPI_ID}`);
-        }
-        if (action === "verify-payment-ref") {
-          const res = validateReferenceString(document.getElementById("paymentRefInput").value);
-          const fb = document.getElementById("paymentVerifyFeedback");
-          if (!res.valid) {
-            verifiedRefCode = "";
-            fb.style.color = "var(--red)";
-            fb.textContent = "Invalid reference format. Enter a 12-digit UPI UTR or a 6–24 character reference ID.";
-            return;
-          }
-          verifiedRefCode = res.cleaned;
-          fb.style.color = "var(--emerald)";
-          fb.textContent = `✓ UTR ${res.cleaned} verified. Ready to submit your order.`;
-          showToast("UPI UTR verified");
-        }
-        if (action === "complete-payment") {
-          const name = document.getElementById("custName").value.trim() || "Walk-In Customer";
-          const phone = document.getElementById("custPhone").value.trim() || "+91 94768 52503";
-          const defaultAddr = fulfillmentMode === "pickup" ? PICKUP_ADDRESS : "Guwahati / Assam";
-          const address = document.getElementById("custAddress").value.trim() || defaultAddr;
-          const gstin = document.getElementById("custGstin").value.trim();
-
-          let finalRef = "";
-          let isVerified = false;
-
-          if (payMode === "RAZORPAY") {
-            if (!razorpayPaymentId) { showToast("Complete Razorpay payment first"); return; }
-            finalRef = razorpayPaymentId;
-            isVerified = true;
-          } else {
-            const check = validateReferenceString(document.getElementById("paymentRefInput").value);
-            if (!check.valid) { showToast("Enter & verify a valid 12-digit UPI UTR ID"); return; }
-            finalRef = check.cleaned;
-            isVerified = verifiedRefCode === check.cleaned;
-          }
-
-          if (customerProfile) {
-            const profileAddr = fulfillmentMode === "pickup" ? (customerProfile.address || "") : address;
-            customerProfile = { ...customerProfile, name, phone, ...(profileAddr ? { address: profileAddr } : {}), gstin };
-            saveState();
-            if (window.tpAuth && window.tpAuth.saveCustomerProfile) {
-              try { await window.tpAuth.saveCustomerProfile(customerProfile); } catch (err) {}
-            }
-          }
-
-          const payBtn = document.getElementById("completePayBtn");
-          payBtn.disabled = true;
-          payBtn.textContent = "Placing Order...";
-
-          const { discount, shipping, total } = getCartTotals();
-          const orderId = "TP-GHY-" + Math.floor(1000 + Math.random() * 9000);
-          lastOrderId = orderId;
-
-          cart.forEach((cItem) => {
-            const p = Store.products.find((prod) => prod.id === cItem.id);
-            if (p) p.stock = Math.max(0, p.stock - cItem.qty);
-          });
-
-          const newOrder = {
-            id: orderId,
-            paymentRef: finalRef,
-            verificationStatus: isVerified ? "Verified Reference" : "Submitted Reference",
-            date: new Date().toISOString().slice(0, 10),
-            createdAt: Date.now(),
-            customer: name,
-            phone,
-            fulfillmentMode: fulfillmentMode === "pickup" ? "Store Pickup" : "Home Delivery",
-            address,
-            gstin,
-            lineItems: cart.map((i) => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
-            discount,
-            shipping,
-            total,
-            method: payMode === "RAZORPAY" ? "Razorpay" : "UPI",
-            status: "New Order"
-          };
-
-          Store.orders.unshift(newOrder);
-          saveState();
-          if (window.tpCloud && window.tpCloud.saveOrderAndDeductStock) {
-            try { await window.tpCloud.saveOrderAndDeductStock(newOrder); } catch (err) {}
-          }
-
-          payBtn.disabled = false;
-          payBtn.textContent = "Confirm Order & Print GST Bill";
-          renderAllViews();
-          cart = [];
-          appliedCoupon = null;
-          fulfillmentMode = "delivery";
-          verifiedRefCode = "";
-          razorpayPaymentId = "";
-          renderCart();
-          showOrderBill(newOrder);
         }
       });
 
